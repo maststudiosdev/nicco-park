@@ -21,7 +21,7 @@ const HOW = [
   { h: 'Post or upload', s: 'Tag #NiccoMoments on Instagram, or upload here straight from your phone.' },
   { h: 'We ask, then feature', s: 'For Instagram posts we ask your permission in a reply first. Every photo is reviewed by a person.' },
   { h: 'Always credited', s: 'Your name or handle stays on your photo, wherever we use it.' },
-  { h: 'Win the next day out', s: 'One Moment of the month wins four Three Parks Combo tickets.' },
+  { h: 'Win the next day out', s: 'One Moment of the month wins four Parks Package tickets.' },
 ]
 
 export default async function MomentsPage({ params }: Props) {
@@ -44,7 +44,7 @@ export default async function MomentsPage({ params }: Props) {
         <div className="rounded-[24px] bg-yellow p-5 text-ink md:p-7">
           <span className="eyebrow">{t("Moment of the month")}</span>
           <p className="display mt-2 text-[32px]">{t("Theme: Winter thrills")}</p>
-          <p className="mt-2">{t("Best photo wins a free family day out: four Three Parks Combo tickets.")}</p>
+          <p className="mt-2">{t("Best photo wins a free family day out: four Parks Package tickets.")}</p>
           <a href="#share" className="mt-4 flex min-h-13 items-center justify-center rounded-2xl bg-ink font-bold text-white">
             {t("Share your moment")}
           </a>

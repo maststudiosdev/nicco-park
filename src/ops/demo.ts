@@ -38,7 +38,7 @@ export async function seedOpsDemo(catalog: Catalog, log: (m: string) => void = (
 
   async function order(createdAt: Date, extra: { campaign?: string; variant?: string; channel?: string; student?: boolean } = {}) {
     const visit = addDays(createdAt, 1 + Math.floor(r() * 12))
-    const ticket = pick(['two', 'two', 'three', 'dry', 'dry', 'water', 'snow']) as Cart['ticket']
+    const ticket = pick(['pkg', 'pkg', 'pkg', 'dry', 'dry', 'dry']) as Cart['ticket']
     const cart: Cart = {
       date: toISODate(visit),
       ticket,
@@ -77,7 +77,7 @@ export async function seedOpsDemo(catalog: Catalog, log: (m: string) => void = (
   /* Two A/B tests on offer landing pages. B converts better on Fun Fest; Students is a near tie. */
   const tests: { campaign: string; rate: Record<string, number>; visitors: number; student?: boolean }[] = [
     { campaign: 'offer:fun-fest', rate: { a: 0.028, b: 0.043 }, visitors: 1400 },
-    { campaign: 'offer:school-groups', rate: { a: 0.035, b: 0.037 }, visitors: 900 },
+    { campaign: 'offer:student-offer', rate: { a: 0.035, b: 0.037 }, visitors: 900 },
   ]
   for (const tst of tests) {
     for (const variant of ['a', 'b']) {

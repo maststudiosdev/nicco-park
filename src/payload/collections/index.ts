@@ -184,7 +184,7 @@ export const Pages: CollectionConfig = {
 
 const offerCategories = [
   { label: 'Families', value: 'families' },
-  { label: 'Schools', value: 'students' },
+  { label: 'Students', value: 'students' },
   { label: 'With ID', value: 'id' },
   { label: 'Seasonal', value: 'season' },
 ]
@@ -231,7 +231,7 @@ export const Offers: CollectionConfig = {
                 },
               ],
             },
-            { name: 'deal', type: 'text', localized: true, required: true, admin: { description: 'The headline deal, e.g. "20% off · from ₹480".' } },
+            { name: 'deal', type: 'text', localized: true, required: true, admin: { description: 'The headline deal, e.g. "20% off · ₹400 / ₹1,040".' } },
             { name: 'terms', type: 'textarea', localized: true },
             {
               type: 'row',
@@ -335,7 +335,7 @@ export const Tickets: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'code', type: 'text', required: true, unique: true, admin: { width: '33%', description: 'Short id used in links: dry, water, snow, two, three.' } },
+        { name: 'code', type: 'text', required: true, unique: true, admin: { width: '33%', description: 'Short id used in links: dry, pkg.' } },
         { name: 'semnoxProductId', type: 'text', admin: { width: '33%', description: 'Product id in Semnox.' } },
         { name: 'popular', type: 'checkbox', admin: { width: '33%' } },
       ],
@@ -484,7 +484,7 @@ export const Rides: CollectionConfig = {
           admin: { width: '25%' },
           options: [
             { label: 'In the Dry Park ticket', value: 'day' },
-            { label: 'In the Water Park ticket', value: 'package' },
+            { label: 'In the Parks Package', value: 'package' },
             { label: 'Paid at the ride', value: 'pay' },
           ],
         },
@@ -596,7 +596,7 @@ export const Crews: CollectionConfig = {
     { name: 'label', type: 'text', localized: true, required: true },
     { name: 'title', type: 'text', localized: true },
     { name: 'image', type: 'upload', relationTo: 'media' },
-    { name: 'ticket', type: 'text', localized: true, admin: { description: 'Best ticket line, e.g. "Any Two Parks Combo · ₹1,200".' } },
+    { name: 'ticket', type: 'text', localized: true, admin: { description: 'Best ticket line, e.g. "Parks Package · ₹1,300".' } },
     linkField('cta', 'Button', true),
     { name: 'steps', type: 'array', fields: [{ name: 'time', type: 'text', localized: true }, { name: 'what', type: 'text', localized: true }] },
     orderField,

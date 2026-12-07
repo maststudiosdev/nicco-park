@@ -68,7 +68,7 @@ export const HeroBlock: Block = {
         { name: 'title', type: 'text', localized: true, required: true },
         { name: 'body', type: 'textarea', localized: true },
         { name: 'image', type: 'upload', relationTo: 'media' },
-        { name: 'price', type: 'text', localized: true, admin: { description: 'Shown on the round sticker, e.g. "Tickets from ₹600".' } },
+        { name: 'price', type: 'text', localized: true, admin: { description: 'Shown on the round sticker, e.g. "Tickets from ₹500".' } },
         linkField('cta', 'Main button', true),
         linkField('secondary', 'Second link'),
         { name: 'isBrandHeadline', type: 'checkbox', label: 'Use the "Ride. Splash. Strike." headline (page H1)' },

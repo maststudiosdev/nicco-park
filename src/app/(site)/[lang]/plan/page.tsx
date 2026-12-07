@@ -98,7 +98,7 @@ export default async function PlanPage({ params }: Props) {
           </div>
           <div className="col-span-2 rounded-2xl bg-dry p-4 text-white md:col-span-2 md:row-span-2">
             <strong className="display block text-[26px] md:text-[30px]">{t("Dry Park")}</strong>
-            <span className="text-sm">{t("Cyclone · Sky Diver · Pirate Ship · Moon Racker · Eiffel Tower · MiG-21 · Children's Corner · Toy Train loop")}</span>
+            <span className="text-sm">{t("Cyclone · Sky Diver · Pirate Ship · Moon Raker · Eiffel Tower · MiG-21 · Children's Corner · Toy Train loop")}</span>
           </div>
           <div className="rounded-2xl bg-bowl p-4 text-white md:col-span-2">
             <strong className="display block text-[24px]">{t("Super Bowl")}</strong>

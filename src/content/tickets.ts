@@ -4,60 +4,32 @@ import type { Extra, Ticket } from './types'
 export const tickets: Ticket[] = [
   {
     id: 'dry',
-    name: 'Dry Park',
+    name: 'Entry + Dry Park All Rides',
     shortName: 'Dry Park',
-    price: 700,
-    funFestPrice: 595,
-    summary: 'Entry + all Dry Park rides',
-    description: 'All Dry Park rides are included, from the Cyclone and the Skyloop to the Toy Train. The Bull Ride is paid at the ride.',
-    includes: ['Entry + all Dry Park rides', 'Cyclone, Skyloop and Sky Diver included'],
-    excludes: ['Water Park, Snow Park', 'Bull Ride (paid at the ride)'],
+    price: 500,
+    studentPrice: 400,
+    funFestPrice: 425,
+    summary: 'Entry + 29 Dry Park rides',
+    description:
+      'Fast Track entry plus 29 rides and attractions, from the Cyclone and the Skyloop to the Toy Train. Wet-O-Wild is not included.',
+    includes: ['Entry + 29 rides and attractions', 'Cyclone, Skyloop, Sky Diver and Shoot the Bhoot included', 'Fast Track entry'],
+    excludes: ['Wet-O-Wild Water Park', 'Bull Ride, Game Zone and Fun Games'],
+    fastTrack: 'Fast Track entry',
   },
   {
-    id: 'water',
-    name: 'Water Park',
-    shortName: 'Water Park',
-    price: 700,
-    funFestPrice: 595,
-    summary: 'A full day at Wet-O-Wild',
-    description: 'A full day at Wet-O-Wild: the slides, the wave pool and the splash zones.',
-    includes: ['Full day at Wet-O-Wild', 'Every slide, the wave pool and Pirate Bay'],
-    excludes: ['Dry Park rides, Snow Park'],
-  },
-  {
-    id: 'snow',
-    name: 'Snow Park',
-    shortName: 'Snow Park',
-    price: 600,
-    funFestPrice: 510,
-    summary: 'Entry to Snow Park',
-    description: 'Entry to Nicco’s Snow Park, Kolkata’s largest snow park.',
-    includes: ['Entry to Snow Park'],
-    excludes: ['Dry Park rides, Water Park'],
-  },
-  {
-    id: 'two',
-    name: 'Any Two Parks Combo',
-    shortName: 'Any 2 Parks',
-    price: 1200,
-    funFestPrice: 1020,
+    id: 'pkg',
+    name: 'Parks Package',
+    shortName: 'Parks Package',
+    price: 1300,
+    studentPrice: 1040,
+    funFestPrice: 1105,
     popular: true,
-    choose: 2,
-    summary: 'Any two of Dry Park, Water Park and Snow Park',
-    description: 'Pick any two parks for the same day: Dry Park, Water Park or Snow Park.',
-    includes: ['Any two parks, same day', 'You choose the two when you book'],
-    excludes: ['Bull Ride (paid at the ride)'],
-  },
-  {
-    id: 'three',
-    name: 'Three Parks Combo',
-    shortName: 'All 3 Parks',
-    price: 1600,
-    funFestPrice: 1360,
-    summary: 'Dry Park + Water Park + Snow Park',
-    description: 'All three parks in one day: every Dry Park ride, a full day at Wet-O-Wild and entry to Snow Park.',
-    includes: ['Every Dry Park ride', 'Full day at Wet-O-Wild', 'Entry to Snow Park'],
-    excludes: ['Bull Ride (paid at the ride)'],
+    summary: 'Dry Park rides + Wet-O-Wild',
+    description:
+      'Fast Track entry, the Dry Park rides and Wet-O-Wild Water Park with its rides. Last entry with the Parks Package is 5 PM.',
+    includes: ['Entry + the Dry Park rides', 'Wet-O-Wild Water Park and its rides', 'Fast Track entry'],
+    excludes: ['Bull Ride, Game Zone and Fun Games', 'Super Bowl, food, lockers, towels and swimwear'],
+    fastTrack: 'Fast Track entry',
   },
 ]
 
@@ -96,4 +68,4 @@ export const bowlRates = [
 
 export const laneTimes = ['1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM', '8:00 PM']
 
-export const MIN_PRICE = 600
+export const MIN_PRICE = 400

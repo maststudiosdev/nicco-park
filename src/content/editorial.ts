@@ -2,15 +2,11 @@ import { media } from './media'
 import type { Crew, Faq, FoodOutlet, Moment, Occasion, Offer, ParkEvent, Route, Tip, Venue } from './types'
 
 export const offers: Offer[] = [
-  { tag: 'Schools', category: 'students', name: 'School groups', deal: '20% off for 25+ students', terms: 'For school groups of 25 or more students, with a letter from the school principal.', status: 'Live', theme: 'dry', cta: { label: 'Plan a school trip', href: '/groups' } },
-  { tag: 'Senior citizens', category: 'id', name: 'Senior citizens', deal: '₹100 off', terms: 'For senior citizens, on park tickets.', status: 'Live', theme: 'ink', cta: { label: 'Plan your visit', href: '/plan' } },
-  { tag: 'NGOs', category: 'id', name: 'NGOs', deal: '20% off with a letter', terms: 'For NGOs, on park tickets. An official NGO letter is required.', status: 'Live', theme: 'ink', cta: { label: 'Send an enquiry', href: '/groups' } },
-  { tag: 'Everyone', category: 'season', name: 'Fun Fest', deal: '15% off · from ₹510', terms: 'On selected dates through the season. Watch WhatsApp for the next window.', status: 'Live', theme: 'yellow', cta: { label: 'See Fun Fest dates', href: '/book' } },
-  { tag: 'Government staff', category: 'id', name: 'Government employees', deal: 'Special price with ID', terms: 'For government employees. Bring valid ID to the gate.', status: 'Live', theme: 'ink', cta: { label: 'Book with ID offer', href: '/book' } },
-  { tag: 'Families', category: 'families', name: 'Little ones go free', deal: 'Under 80 cm: free', terms: 'On every ticket, every day. No ticket needed, we measure at the gate.', status: 'Always', theme: 'mint', cta: { label: 'Book a family day', href: '/book' } },
+  { tag: 'Students', category: 'students', name: 'Student offer', deal: '20% off · ₹400 / ₹1,040', terms: 'Dry Park or the Parks Package. Bring your student ID card and show it at the ticket counter.', status: 'Live', theme: 'dry', cta: { label: 'Book student tickets', href: '/book?student=1' } },
+  { tag: 'Everyone', category: 'season', name: 'Fun Fest', deal: '15% off · ₹425 / ₹1,105', terms: 'Dry Park or the Parks Package, on selected dates through the season. Watch WhatsApp for the next window.', status: 'Live', theme: 'yellow', cta: { label: 'See Fun Fest dates', href: '/book' } },
+  { tag: 'Families', category: 'families', name: 'Little ones go free', deal: 'Under 80 cm: free', terms: 'On every ticket, every day. No ticket needed, we measure at the gate. Children must be with an adult.', status: 'Always', theme: 'mint', cta: { label: 'Book a family day', href: '/book' } },
   { tag: 'Seasonal', category: 'season', name: 'Summer offer', deal: 'Returns in April', terms: 'Beat the heat at Wet-O-Wild. Join the WhatsApp list to hear first.', status: 'Coming', theme: 'wet', cta: { label: 'Get notified', href: '#offers-signup' } },
   { tag: 'Seasonal', category: 'season', name: 'Monsoon Masti', deal: 'Returns in July', terms: 'Rainy-season prices at Wet-O-Wild.', status: 'Coming', theme: 'wet', cta: { label: 'Get notified', href: '#offers-signup' } },
-  { tag: 'Regulars', category: 'families', name: 'Annual Fun Card', deal: '₹3,000 a year', terms: 'One card for repeat visits through the year. [Visit rules to confirm]', status: 'Live', theme: 'bowl', cta: { label: 'See the card', href: '/offers' } },
 ]
 
 export const events: ParkEvent[] = [
@@ -28,12 +24,12 @@ export const events: ParkEvent[] = [
 export const homeHighlights: ParkEvent[] = [events[1], events[7], events[4], events[8]]
 
 export const crews: Crew[] = [
-  { id: 'kids', label: 'Family with little ones', title: 'A splashy day with little ones', image: media('piratesbay', 'Children playing at Pirate Bay splash zone'), ticket: 'Any Two Parks Combo · ₹1,200 (under 80 cm free)', cta: { label: 'Book this day', href: '/book?ticket=two' },
+  { id: 'kids', label: 'Family with little ones', title: 'A splashy day with little ones', image: media('piratesbay', 'Children playing at Pirate Bay splash zone'), ticket: 'Parks Package · ₹1,300 (under 80 cm free)', cta: { label: 'Book this day', href: '/book?ticket=pkg' },
     steps: [{ time: '10:45 AM', what: 'Toy Train, Caterpillar and the Crazy Tea Party while queues are short' }, { time: '12:30 PM', what: 'Lunch at the food court, then sunscreen top-up' }, { time: '1:30 PM', what: 'Pirate Bay splash zone and the wave pool at Wet-O-Wild' }] },
-  { id: 'college', label: 'College gang', title: 'Scream, splash, strike', image: media('watercoaster', 'Rider on the Water Coaster'), ticket: 'Any Two Parks Combo · ₹1,200', cta: { label: 'Book this day', href: '/book?ticket=two' },
+  { id: 'college', label: 'College gang', title: 'Scream, splash, strike', image: media('watercoaster', 'Rider on the Water Coaster'), ticket: 'Parks Package · ₹1,300', cta: { label: 'Book this day', href: '/book?ticket=pkg' },
     steps: [{ time: '10:45 AM', what: 'Cyclone, Sky Diver and the Bull Ride, back to back' }, { time: '1:00 PM', what: 'Tornado Funnel, Thunder Bowl and Aqua Drop at Wet-O-Wild' }, { time: '5:30 PM', what: 'Bowling and air hockey at Super Bowl till close' }] },
-  { id: 'couples', label: 'Couples', title: 'Slow afternoon, neon evening', image: media('paddle', 'A paddle boat on the lake'), ticket: 'Dry Park · ₹700 + bowling ₹250', cta: { label: 'Book this day', href: '/book?ticket=dry' },
-    steps: [{ time: '2:00 PM', what: 'Paddle boat across the lake and the Eiffel Tower views' }, { time: '4:30 PM', what: 'Pirate Ship and Moon Racker for a little adrenaline' }, { time: '6:30 PM', what: 'A lane for two at Super Bowl, with DJ music' }] },
+  { id: 'couples', label: 'Couples', title: 'Slow afternoon, neon evening', image: media('paddle', 'A paddle boat on the lake'), ticket: 'Dry Park · ₹500 + bowling ₹250', cta: { label: 'Book this day', href: '/book?ticket=dry' },
+    steps: [{ time: '2:00 PM', what: 'Paddle boat across the lake and the Eiffel Tower views' }, { time: '4:30 PM', what: 'Pirate Ship and the Cyclone for a little adrenaline' }, { time: '6:30 PM', what: 'A lane for two at Super Bowl, with DJ music' }] },
   { id: 'groups', label: 'Birthday or office', title: 'Birthdays, offices and schools', image: media('bowl3', 'Seating lounge at Super Bowl'), ticket: 'Venues for 50 to 5,000 guests', cta: { label: 'Plan a group day', href: '/groups' },
     steps: [{ time: 'Venue', what: 'Halls, lawns or the whole water park, with parking on site' }, { time: 'Food', what: 'Menus from the park kitchens, veg and non-veg' }, { time: 'Fun', what: 'Ride wristbands for every guest, or a bowling tournament' }] },
 ]
@@ -71,17 +67,15 @@ export const venues: Venue[] = [
 ]
 
 export const faqs: Faq[] = [
-  { q: 'What are the opening hours?', a: 'Gates open at 10:30 AM and rides start at 10:45 AM. Ticket counters close at 6:45 PM, rides run till 7:30 PM and the food court till 8 PM. Wet-O-Wild opens at 10:30 AM and takes its last entry at 5 PM.' },
+  { q: 'What are the opening hours?', a: 'Gates open at 10:30 AM and rides start at 10:45 AM. Ticket counters close at 6:45 PM, rides run till 7:30 PM and the food court till 8 PM. Wet-O-Wild opens at 11 AM, takes its last entry at 4 PM and closes at 5 PM. Last entry with the Parks Package is 5 PM.' },
   { q: 'Is the park open on holidays?', a: 'Yes, every day including Sundays and public holidays. The only closure is Dol Yatra (Holi).' },
-  { q: 'Do children need a ticket?', a: 'Children under 80 cm tall enter free. Anyone 80 cm or taller needs a ticket at the standard price.' },
+  { q: 'Do children need a ticket?', a: 'Children under 80 cm tall enter free. Anyone 80 cm or taller needs a ticket at the standard price. Children must be with an adult.' },
   { q: 'Why are tickets priced by height?', a: 'Tickets are priced by height, not age, so the rule is clear and the same for everyone.' },
-  { q: 'What is included with the Dry Park ticket?', a: 'All Dry Park rides are included. The Bull Ride is paid separately.' },
-  { q: 'What do the combo tickets include?', a: 'The Any Two Parks Combo (₹1,200) covers any two of Dry Park, Water Park and Snow Park on the same day. The Three Parks Combo (₹1,600) covers all three. The Bull Ride is paid separately.' },
+  { q: 'What is included with the Dry Park ticket?', a: 'Fast Track entry plus 29 rides and attractions. Wet-O-Wild, the Bull Ride, the Game Zone and Fun Games are paid separately.' },
+  { q: 'What does the Parks Package include?', a: 'The Parks Package (₹1,300) covers Fast Track entry, the Dry Park rides and Wet-O-Wild Water Park with its rides. The Bull Ride, Game Zone, Fun Games, food, lockers, towels and swimwear are paid separately, and Super Bowl is separate.' },
   { q: 'Do ticket prices go up at weekends?', a: 'No. Ticket prices are the same every day of the week.' },
-  { q: 'Are there discounts for students or senior citizens?', a: 'Senior citizens get ₹100 off. School groups of 25 or more students get 20% off with a letter from the school principal. There is no standard discount for individual students.' },
-  { q: 'Are there discounts for NGOs?', a: 'Yes. NGOs get 20% off park tickets with an official NGO letter.' },
-  { q: 'How much is the Annual Fun Card?', a: 'The Annual Fun Card costs ₹3,000.' },
-  { q: 'Can I change my date?', a: 'Yes, free of charge until midnight on the day before your visit. Online tickets are non-refundable and non-transferable.' },
+  { q: 'Is there a student discount?', a: 'Yes. Students get 20% off: ₹400 for Dry Park and ₹1,040 for the Parks Package. Bring your student ID card and show it at the ticket counter.' },
+  { q: 'Can I change my date?', a: 'Yes, free of charge until midnight on the day before your visit. Moving up from Dry Park to the Parks Package, or fixing a wrong ticket, means paying the difference. Tickets are non-refundable and non-transferable.' },
   { q: 'Can I book for today?', a: 'Online booking closes the night before. You can still buy at the gate on the day.' },
   { q: 'Where do I show my ticket?', a: 'Show your booking confirmation, on your phone or printed, with a valid ID at the Online Booking Counter near the Main Gate to collect your wristbands.' },
   { q: 'Is there parking?', a: 'Yes, for about 300 cars. Parking charges apply.' },
@@ -90,7 +84,7 @@ export const faqs: Faq[] = [
 
 export const food: FoodOutlet[] = [
   { name: 'Food Court', where: 'Dry Park · 11 AM – 8 PM', blurb: 'Seats up to 250. South Indian, Chinese, rolls, samosas and veg and non-veg thalis.', tone: 'yellow' },
-  { name: 'Beach Café', where: 'Wet-O-Wild · 11 AM – 6 PM', blurb: 'Pure vegetarian: chole bhature, chowmein, dosas and quick bites.', tone: 'wet' },
+  { name: 'Beach Café', where: 'Wet-O-Wild · 11 AM – 5 PM', blurb: 'Pure vegetarian: chole bhature, chowmein, dosas and quick bites.', tone: 'wet' },
   { name: 'Lakeside Café', where: 'By the lake', blurb: 'Indoor or open-air seating for a meal or a relaxed break.', tone: 'neutral' },
   { name: 'Xpress Bytes', where: 'Fast food', blurb: 'Fast-food favourites in an outlet styled like an express train.', tone: 'yellow' },
   { name: 'Momo Stop', where: 'In a double-decker bus', blurb: 'A quirky stop for a quick bite between rides.', tone: 'neutral' },
@@ -103,7 +97,8 @@ export const tips: Tip[] = [
   { title: 'Collect your wristbands', body: 'Show your booking confirmation and a valid ID at the Online Booking Counter near the Main Gate.' },
   { title: 'Under 80 cm go free', body: '80 cm and taller pay the standard price. We measure at the gate.' },
   { title: 'One entry per ticket', body: 'Re-entry isn’t allowed, so bring everything you need.' },
-  { title: 'For Wet-O-Wild', body: 'Lockers and swimwear are available to rent inside.' },
+  { title: 'For Wet-O-Wild', body: 'Lockers, towels and swimwear are available to rent inside. Sarees, dupattas, burkhas, long pants, shirts, jeans, denim and cargos aren’t allowed on water rides or in the pools.' },
+  { title: 'Leave these at home', body: 'Outside food and drinks, alcohol and pets aren’t allowed in the park.' },
   { title: 'Parking', body: 'Space for about 300 cars. Parking charges apply.' },
   { title: 'First aid', body: 'First Aid Centres at the Dry Park, the Water Park and the Snow Park.' },
   { title: 'No colours', body: 'Carrying or wearing colours isn’t allowed in the park.' },
@@ -142,7 +137,7 @@ export const heroSlides: HeroSlide[] = [
     body: 'Big rides, cool splashes, snowy adventures and neon bowling lanes. Eastern India’s first and largest amusement park, across 40 acres in Salt Lake.',
     image: media('cyclone', 'Riders on the Cyclone wooden roller coaster'),
     tone: 'ink',
-    price: 'Tickets from ₹600',
+    price: 'Tickets from ₹500',
     cta: { label: 'Pick your date', href: '/book' },
     secondary: { label: 'Explore the worlds', href: '/worlds/dry-park' },
   },
@@ -151,12 +146,12 @@ export const heroSlides: HeroSlide[] = [
     tab: 'Fun Fest',
     eyebrow: 'Offer · Live now',
     title: 'Fun Fest: 15% off',
-    body: 'Every park ticket and combo at 15% off on selected dates: Dry Park or Water Park for ₹595, all three parks for ₹1,360.',
+    body: 'Dry Park and the Parks Package at 15% off on selected dates: ₹425 for Dry Park, ₹1,105 for the Parks Package.',
     image: media('crazyriver', 'Friends on a tube at Crazy River'),
     tone: 'wet',
     badge: 'Limited dates',
-    price: 'Three Parks Combo ₹1,360',
-    cta: { label: 'Grab the offer', href: '/book?ticket=three' },
+    price: 'Parks Package ₹1,105',
+    cta: { label: 'Grab the offer', href: '/book?ticket=pkg' },
     secondary: { label: 'All offers', href: '/offers' },
   },
   {
@@ -168,7 +163,7 @@ export const heroSlides: HeroSlide[] = [
     image: media('event2', 'Evening celebration on the park lawns'),
     tone: 'alert',
     badge: 'Book early',
-    price: 'From ₹600',
+    price: 'From ₹500',
     cta: { label: 'Book your date', href: '/book' },
     secondary: { label: "What's on", href: '/whats-on' },
   },
@@ -177,11 +172,11 @@ export const heroSlides: HeroSlide[] = [
     tab: 'Wet-O-Wild',
     eyebrow: 'Wet-O-Wild water park',
     title: 'Six acres of splash',
-    body: 'Tornado Funnel, the wave pool and the new Aqua Drop. Every slide is in the Water Park ticket, or add another park with a combo.',
+    body: 'Tornado Funnel, the wave pool and the new Aqua Drop. Every slide is in the Parks Package, along with the Dry Park rides.',
     image: media('funnel', 'The Tornado Funnel water ride'),
     tone: 'wet',
-    price: 'Water Park ₹700',
-    cta: { label: 'Book Water Park', href: '/book?ticket=water' },
+    price: 'Parks Package ₹1,300',
+    cta: { label: 'Book the Parks Package', href: '/book?ticket=pkg' },
     secondary: { label: 'See the slides', href: '/worlds/wet-o-wild' },
   },
   {
@@ -201,11 +196,9 @@ export const heroSlides: HeroSlide[] = [
     tab: 'Snow Park',
     eyebrow: 'Now open',
     title: 'Snow Park is open',
-    body: 'Kolkata’s largest snow park: snow slides, rock climbing, a Snow Merry-Go-Round and a disco zone. Book it alone or in a combo.',
+    body: 'Kolkata’s largest snow park: snow slides, rock climbing, a Snow Merry-Go-Round and a disco zone.',
     tone: 'snow',
     badge: 'New',
-    price: 'Snow Park ₹600',
-    cta: { label: 'Book Snow Park', href: '/book?ticket=snow' },
-    secondary: { label: 'See Snow Park', href: '/worlds/snow-park' },
+    cta: { label: 'See Snow Park', href: '/worlds/snow-park' },
   },
 ]

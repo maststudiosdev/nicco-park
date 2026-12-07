@@ -218,7 +218,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
     const image = await mediaId(OFFER_IMAGE[o.category])
     const variants = [{ key: 'a', name: 'Offer name as headline', weight: 50, headline: o.name, subhead: o.terms, image, tone: 'coral', ctaLabel: o.cta.label, ctaHref: o.cta.href }]
     // Two live offers start with an A/B test so the dashboard has something to show.
-    if (o.name === 'School groups' || o.name === 'Fun Fest')
+    if (o.name === 'Student offer' || o.name === 'Fun Fest')
       variants.push({ key: 'b', name: 'Deal as headline', weight: 50, headline: o.deal, subhead: o.terms, image, tone: 'yellow', ctaLabel: o.cta.label, ctaHref: o.cta.href })
     const offerDoc = await create('offers', {
       name: o.name,
@@ -318,7 +318,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
   await updateGlobal('assistant', {
     enabled: true,
     provider: 'faq',
-    suggestions: [{ text: 'What are the opening hours?' }, { text: 'What do the combo tickets include?' }, { text: 'Do children need a ticket?' }, { text: 'Can I change my date?' }],
+    suggestions: [{ text: 'What are the opening hours?' }, { text: 'What does the Parks Package include?' }, { text: 'Do children need a ticket?' }, { text: 'Can I change my date?' }],
   })
   await updateGlobal('bowling', { rates: bowlRates, laneTimes: laneTimes.map((time) => ({ time })) })
 

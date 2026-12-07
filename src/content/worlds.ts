@@ -13,10 +13,10 @@ export const worlds: World[] = [
     card: {
       image: media('skydiver', 'The Sky Diver tower'),
       blurb: 'The Cyclone, the Skyloop spinning coaster, a 56-foot Sky Diver and gentle rides for little ones.',
-      priceLine: 'From ₹700',
+      priceLine: 'From ₹500',
     },
-    cta: { label: 'Book Dry Park · ₹700', href: '/book?ticket=dry' },
-    tabCta: { label: 'Buy tickets', sub: 'Dry Park ₹700', href: '/book?ticket=dry' },
+    cta: { label: 'Book Dry Park · ₹500', href: '/book?ticket=dry' },
+    tabCta: { label: 'Buy tickets', sub: 'Dry Park ₹500', href: '/book?ticket=dry' },
     facts: [
       { k: 'Rides open', v: '10:45 AM – 7:30 PM' },
       { k: 'Rides and attractions', v: '29+' },
@@ -36,15 +36,15 @@ export const worlds: World[] = [
     card: {
       image: media('funnel', 'The Tornado Funnel water ride'),
       blurb: 'Tornado Funnel, Thunder Bowl, a wave pool and the new Aqua Drop on six acres.',
-      priceLine: 'From ₹700',
+      priceLine: 'Parks Package ₹1,300',
     },
-    cta: { label: 'Book Water Park · ₹700', href: '/book?ticket=water' },
-    tabCta: { label: 'Buy tickets', sub: 'Water Park ₹700', href: '/book?ticket=water' },
+    cta: { label: 'Book the Parks Package · ₹1,300', href: '/book?ticket=pkg' },
+    tabCta: { label: 'Buy tickets', sub: 'Parks Package ₹1,300', href: '/book?ticket=pkg' },
     facts: [
-      { k: 'Last entry', v: '5:00 PM' },
-      { k: 'Facilities open', v: '10:30 AM – 6:00 PM' },
-      { k: 'Beach Café', v: '11:00 AM – 6:00 PM' },
-      { k: 'Lockers & swimwear', v: 'Rent inside' },
+      { k: 'Last entry', v: '4:00 PM' },
+      { k: 'Open', v: '11:00 AM – 5:00 PM' },
+      { k: 'Beach Café', v: '11:00 AM – 5:00 PM' },
+      { k: 'Lockers, towels & swimwear', v: 'Rent inside' },
     ],
     ridesTitle: 'Slides, pools and splash zones',
   },
@@ -79,14 +79,12 @@ export const worlds: World[] = [
     lede: 'Kolkata’s largest snow park: an indoor world of snow slides, rock climbing, a Snow Merry-Go-Round and a disco zone, beneath an Aurora Borealis-inspired sky.',
     card: {
       blurb: 'Snow slides, rock climbing, a Snow Merry-Go-Round and a disco zone, indoors in Kolkata.',
-      priceLine: 'From ₹600',
+      priceLine: '[Tickets to confirm]',
     },
-    cta: { label: 'Book Snow Park · ₹600', href: '/book?ticket=snow' },
-    tabCta: { label: 'Buy tickets', sub: 'Snow Park ₹600', href: '/book?ticket=snow' },
+    cta: { label: 'Plan your visit', href: '/plan' },
+    tabCta: { label: 'Buy tickets', sub: 'Dry Park ₹500', href: '/book?ticket=dry' },
     facts: [
-      { k: 'Ticket', v: '₹600 per person' },
-      { k: 'Two parks', v: '₹1,200 combo' },
-      { k: 'All three parks', v: '₹1,600 combo' },
+      { k: 'Tickets', v: '[Not sold online yet, to confirm]' },
       { k: 'Jackets, shoes and gloves', v: 'Counter on the first floor' },
     ],
   },
@@ -115,7 +113,7 @@ export const rides: Ride[] = [
   r('dry', 'Cyclone', 'thrill', 'cyclone', 'India’s biggest wooden roller coaster: 750 m of sharp turns and steep drops.', 'day'),
   r('dry', 'Skyloop', 'thrill', null, 'Kolkata’s first spinning roller coaster: 392 m of twists, inversions and spirals in free-spinning cars.', 'day'),
   r('dry', 'Sky Diver', 'thrill', 'skydiver', 'A 56-foot tower ride with 16 seats: up for the view, then back down to earth.', 'day'),
-  r('dry', 'Moon Racker', 'thrill', 'moon', 'A mini roller coaster with twists, turns and surprises.', 'day'),
+  r('dry', 'Moon Raker', 'thrill', 'moon', 'A mini roller coaster with twists, turns and surprises.', 'day', 'maintenance'),
   r('dry', 'Pirate Ship', 'thrill', 'pirate', 'A pendulum that swings higher with every pass.', 'day'),
   r('dry', 'Bull Ride', 'thrill', 'bull', 'Take the bull by the horns. How long can you last?', 'pay'),
   r('dry', 'Twist & Turn', 'thrill', 'twist', 'Spins, turns and sudden changes of direction.', 'day'),
@@ -127,7 +125,7 @@ export const rides: Ride[] = [
   r('dry', 'Family Carousel', 'family', 'carousel', '64 horses in different sizes on a timeless favourite.', 'day'),
   r('dry', 'Cable Car', 'family', null, 'Eight gondolas, four seats each, with a view over the whole park.', 'day'),
   r('dry', 'Crazy Tea Party', 'family', 'teaparty', 'Spinning teacups for the whole family.', 'day'),
-  r('dry', 'Spider Wheel', 'family', 'spider', 'Eight gondolas on a 36-foot wheel, 32 riders a trip.', 'day'),
+  r('dry', 'Spider Wheel', 'family', 'spider', 'Eight gondolas on a 36-foot wheel, 32 riders a trip.', 'day', 'maintenance'),
   r('dry', 'Paddle Boat', 'family', 'paddle', 'A slow loop across the lake.', 'day'),
   r('dry', 'Cruiser', 'family', null, 'One more ride to add to your day.', 'day'),
   r('dry', 'Mirror Maze', 'family', 'mirror', 'Find your way out before your friends do.', 'day'),
@@ -167,7 +165,7 @@ export const rideKindLabel: Record<Ride['kind'], string> = {
 
 export const rideAccessLabel: Record<Ride['access'], string> = {
   day: 'In the Dry Park ticket',
-  package: 'In the Water Park ticket',
+  package: 'In the Parks Package',
   pay: 'Pay at the ride',
 }
 
