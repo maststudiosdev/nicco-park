@@ -4066,7 +4066,7 @@ export interface Offer {
 export interface Ticket {
   id: number;
   /**
-   * Short id used in links: dry, meal, pkg.
+   * Short id used in links: dry, pkg, ff-dry…
    */
   code: string;
   /**
@@ -4082,6 +4082,18 @@ export interface Ticket {
   price: number;
   studentPrice?: number | null;
   funFestPrice?: number | null;
+  /**
+   * Price before the offer, shown struck through.
+   */
+  wasPrice?: number | null;
+  /**
+   * Offer label on the card, e.g. "Students 20% off".
+   */
+  offer?: string | null;
+  /**
+   * The ticket's page on tickets.niccoparks.com. Every Buy button for this ticket opens it.
+   */
+  bookingUrl?: string | null;
   summary?: string | null;
   description?: string | null;
   includes?:
@@ -14486,6 +14498,9 @@ export interface TicketsSelect<T extends boolean = true> {
   price?: T;
   studentPrice?: T;
   funFestPrice?: T;
+  wasPrice?: T;
+  offer?: T;
+  bookingUrl?: T;
   summary?: T;
   description?: T;
   includes?:

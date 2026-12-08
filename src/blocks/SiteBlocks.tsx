@@ -3,9 +3,10 @@
  * worlds, numbers, moments, guides). The CMS block sets the headings, colour
  * and which items to show; the items themselves come from their collections.
  */
-import { ArrowRight, Ban, CalendarDays, Check, ShieldCheck, Snowflake, Sparkles, Star, Ticket, TriangleAlert, Upload } from 'lucide-react'
+import { ArrowRight, Ban, CalendarDays, ShieldCheck, Snowflake, Sparkles, Star, Ticket, TriangleAlert, Upload } from 'lucide-react'
 import { CrewPlanner } from '@/components/home/CrewPlanner'
 import { PostCard } from '@/components/journal/PostCard'
+import { TicketCardGrid } from '@/components/tickets/TicketCardGrid'
 import { WhatsappIcon } from '@/components/ui/icons'
 import { Img } from '@/components/ui/Img'
 import { SiteLink } from '@/components/ui/SiteLink'
@@ -68,8 +69,6 @@ export function TickerSection({ block, t }: { block: BlockOf<'ticker'>; t: T }) 
   )
 }
 
-const TICKET_BAND: Record<string, string> = { dry: 'bg-dry text-white', meal: 'bg-coral text-white', pkg: 'bg-ink text-yellow' }
-
 export async function TicketCardsSection({ block, lang, t, id }: { block: BlockOf<'ticketCards'>; lang: Lang; t: T; id: string }) {
   const all = await getTickets(lang)
   const want = pick(block.tickets, 'code')
@@ -91,46 +90,7 @@ export async function TicketCardsSection({ block, lang, t, id }: { block: BlockO
             </SiteLink>
           }
         />
-        {/* Phones and tablets swipe; three columns only once there is room for the big prices. */}
-        <div className="rail -mx-4 px-4 pt-3 md:[grid-auto-columns:46%] lg:mx-0 lg:grid lg:grid-flow-row lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0">
-          {shown.map((x) => (
-            <article
-              key={x.id}
-              className={'relative flex flex-col overflow-hidden rounded-[24px] border-2 border-ink text-ink ' + (x.popular ? 'bg-yellow shadow-[8px_8px_0_0_var(--ink)] lg:-translate-y-2' : 'bg-white')}
-            >
-              <div className={`flex min-h-14 items-center justify-between gap-2 px-6 py-3 ${TICKET_BAND[x.id] ?? 'bg-ink text-white'}`}>
-                <h3 className="text-lg leading-tight font-bold">{t(x.name)}</h3>
-                {x.popular && <span className="flex-none rounded-full bg-yellow px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-ink">{t('Most popular')}</span>}
-              </div>
-              <div className="flex flex-1 flex-col gap-3 p-6">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <p className="display text-[52px] leading-none md:text-[60px]">{inr(x.price)}</p>
-                  {x.studentPrice && <span className="text-sm font-semibold text-ink-2">{t('Students {price}', { price: inr(x.studentPrice) })}</span>}
-                </div>
-                {/* The perforation: notches sit on the dashed line, wherever it falls. */}
-                <div className={'relative border-t-2 border-dashed pt-4 ' + (x.popular ? 'border-ink' : 'border-[#C9CFD6]')}>
-                  <span aria-hidden="true" className="ticket-notch -top-3.5 -left-[38px] border-r-2 border-ink" />
-                  <span aria-hidden="true" className="ticket-notch -top-3.5 -right-[38px] border-l-2 border-ink" />
-                  <ul className="flex flex-col gap-2">
-                    {x.includes.map((inc) => (
-                      <li key={inc} className="flex gap-2 leading-snug">
-                        <Check size={18} strokeWidth={2.8} aria-hidden="true" className={'mt-0.5 flex-none ' + (x.popular ? 'text-ink' : 'text-dry')} />
-                        {t(inc)}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <SiteLink
-                  href={`/book?ticket=${x.id}`}
-                  className={'mt-auto flex min-h-14 items-center justify-center gap-2 rounded-2xl px-4 text-center leading-tight font-bold transition ' + (x.popular ? 'bg-ink text-white hover:bg-black' : 'bg-yellow text-ink hover:brightness-95')}
-                >
-                  <Ticket size={18} aria-hidden="true" className="flex-none" />
-                  {t('Buy {name}', { name: t(x.shortName) })}
-                </SiteLink>
-              </div>
-            </article>
-          ))}
-        </div>
+        <TicketCardGrid tickets={shown} />
       </div>
     </section>
   )

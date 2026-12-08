@@ -64,7 +64,7 @@ export async function parkSchema(lang: Lang, t: T) {
         name: t(tk.name),
         price: tk.price,
         priceCurrency: 'INR',
-        url: absUrl(`/book?ticket=${tk.id}`, lang),
+        url: tk.bookingUrl ?? absUrl(`/book?ticket=${tk.id}`, lang),
         availability: 'https://schema.org/InStock',
         seller: { '@id': org },
       })),

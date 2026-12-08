@@ -10,6 +10,7 @@ import { SiteLink } from '@/components/ui/SiteLink'
 import type { JournalBlock } from '@/content/journal'
 import { isLang, LANGS, type Lang } from '@/i18n/config'
 import type { T } from '@/i18n/translate'
+import { buyUrl } from '@/lib/booking/live'
 import { getOffers, getPost, getPosts, getT, getTickets, isPreview } from '@/lib/cms'
 import { inr } from '@/lib/format'
 import { absUrl, alternates, jsonLd, SITE_URL } from '@/lib/seo'
@@ -325,13 +326,13 @@ export default async function PostPage({ params }: Props) {
               <ul className="divide-y divide-line">
                 {tickets.map((tk) => (
                   <li key={tk.id}>
-                    <SiteLink href={`/book?ticket=${tk.id}`} className="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-ground">
+                    <a href={buyUrl(tk)} className="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-ground">
                       <span className="min-w-0">
                         <strong className="block">{t(tk.name)}</strong>
                         <span className="text-sm text-muted">{t(tk.summary)}</span>
                       </span>
                       <span className="flex-none text-lg font-bold">{inr(tk.price)}</span>
-                    </SiteLink>
+                    </a>
                   </li>
                 ))}
               </ul>

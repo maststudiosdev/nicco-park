@@ -1,48 +1,100 @@
 import { media } from './media'
 import type { Extra, Ticket } from './types'
 
+/**
+ * The six tickets sold on the official ticketing site, tickets.niccoparks.com
+ * (the source of truth). Names, prices and inclusions match it. Every Buy
+ * button opens `bookingUrl`, the ticket's own product page there.
+ */
+const LIVE = 'https://tickets.niccoparks.com/product/'
+const DRY_EXCLUDES = ['Wet-O-Wild water park', 'Game Zone, Fun Games, Bull Ride, food, lockers, towels and swimwear are paid inside', 'Super Bowl is separate']
+const PKG_EXCLUDES = ['Game Zone, Fun Games, Bull Ride, food, lockers, towels and swimwear are paid inside', 'Super Bowl is separate']
+
 export const tickets: Ticket[] = [
   {
     id: 'dry',
-    name: 'Dry Park Day',
+    name: 'Fast Track Entry + Dry Park All Rides',
     shortName: 'Dry Park',
     price: 500,
-    studentPrice: 400,
-    funFestPrice: 425,
-    summary: 'Entry + 16 rides',
+    summary: 'Entry + 29 rides, with Fast Track',
     description:
-      '16 rides included: Moon Racker, Pirate Ship, Spider Wheel, Toy Train, Mirror Maze and more. Fast Track entry at the gate.',
-    includes: ['Entry + 16 rides, incl. Moon Racker and Pirate Ship', 'Fast Track entry at the gate'],
-    excludes: ['Wet-O-Wild, Bull Ride, games'],
-    fastTrack: 'Fast Track entry at the gate',
-  },
-  {
-    id: 'meal',
-    name: 'Dry Park + Meal',
-    shortName: 'Dry Park + Meal',
-    price: 750,
-    summary: 'Entry + 16 rides + Chinese combo',
-    description: 'Everything in Dry Park Day, plus a Chinese combo meal, veg or non-veg.',
-    includes: ['Entry + 16 rides', 'Chinese combo meal, veg or non-veg'],
-    excludes: ['Wet-O-Wild'],
+      'Park entry and 29 rides and attractions. Fast Track at the park entry, Sky Loop, Sky Diver, Striking Car, Cable Car and River Cave. Wet-O-Wild is not included.',
+    includes: ['Park entry + 29 rides and attractions', 'Fast Track: park entry, Sky Loop, Sky Diver, Striking Car, Cable Car, River Cave'],
+    excludes: DRY_EXCLUDES,
+    fastTrack: 'Fast Track: park entry, Sky Loop, Sky Diver, Striking Car, Cable Car, River Cave',
+    bookingUrl: `${LIVE}fast-track-entry-dry-park-all-rides/`,
   },
   {
     id: 'pkg',
-    name: 'Parks Package',
+    name: 'Fast Track Parks Package',
     shortName: 'Parks Package',
     price: 1300,
-    studentPrice: 1040,
-    funFestPrice: 1105,
     popular: true,
-    summary: 'All dry rides + Wet-O-Wild',
+    summary: 'Entry + 30 rides + Wet-O-Wild, with Fast Track',
     description:
-      'Every Dry Park ride plus a full day at Wet-O-Wild. Fast Track on Sky Loop, Sky Diver, Striking Car, Cable Car and River Cave.',
+      'Park entry, 30 rides and attractions, and Wet-O-Wild water park. Fast Track at the park entry, Sky Loop, Sky Diver, Striking Car, Cable Car and River Cave. Last entry on this package is 5:00 PM.',
     includes: [
-      'Every Dry Park ride',
-      'Full day at Wet-O-Wild',
-      'Fast Track: gate, Sky Loop, Sky Diver, Striking Car, Cable Car, River Cave',
+      'Park entry + 30 rides and attractions',
+      'Wet-O-Wild water park',
+      'Fast Track: park entry, Sky Loop, Sky Diver, Striking Car, Cable Car, River Cave',
+      'Last entry 5:00 PM',
     ],
-    excludes: ['Bull Ride, Shoot the Bhoot, VR theatre, games'],
+    excludes: PKG_EXCLUDES,
+    fastTrack: 'Fast Track: park entry, Sky Loop, Sky Diver, Striking Car, Cable Car, River Cave',
+    bookingUrl: `${LIVE}fast-track-parks-package/`,
+  },
+  {
+    id: 'ff-dry',
+    name: 'FUN FEST Entry + Dry Park All Rides',
+    shortName: 'Fun Fest Dry Park',
+    price: 425,
+    wasPrice: 500,
+    offer: 'Fun Fest 15% off',
+    summary: 'Entry + 29 rides, Fun Fest price',
+    description: 'Park entry and 29 rides and attractions at the Fun Fest price. Wet-O-Wild is not included.',
+    includes: ['Park entry + 29 rides and attractions'],
+    excludes: DRY_EXCLUDES,
+    bookingUrl: `${LIVE}fun-fest-entry-dry-park-all-rides/`,
+  },
+  {
+    id: 'ff-pkg',
+    name: 'FUN FEST Parks Package',
+    shortName: 'Fun Fest Parks Package',
+    price: 1105,
+    wasPrice: 1300,
+    offer: 'Fun Fest 15% off',
+    summary: 'Entry + 30 rides + Wet-O-Wild, Fun Fest price',
+    description: 'Park entry, 30 rides and attractions, and Wet-O-Wild water park at the Fun Fest price. Last entry on this package is 5:00 PM.',
+    includes: ['Park entry + 30 rides and attractions', 'Wet-O-Wild water park', 'Last entry 5:00 PM'],
+    excludes: PKG_EXCLUDES,
+    bookingUrl: `${LIVE}fun-fest-parks-package/`,
+  },
+  {
+    id: 'st-dry',
+    name: 'Student Offer Entry + Dry Park All Rides',
+    shortName: 'Student Dry Park',
+    price: 400,
+    wasPrice: 500,
+    offer: 'Students 20% off',
+    summary: 'Entry + 29 rides, student price',
+    description: 'Park entry and 29 rides and attractions at the student price. Bring your student ID card and show it at the ticket counter. Wet-O-Wild is not included.',
+    includes: ['Park entry + 29 rides and attractions', 'Show your student ID card at the ticket counter'],
+    excludes: DRY_EXCLUDES,
+    bookingUrl: `${LIVE}student-offer-entry-only/`,
+  },
+  {
+    id: 'st-pkg',
+    name: 'Student Offer Parks Package',
+    shortName: 'Student Parks Package',
+    price: 1040,
+    wasPrice: 1300,
+    offer: 'Students 20% off',
+    summary: 'Entry + 30 rides + Wet-O-Wild, student price',
+    description:
+      'Park entry, 30 rides and attractions, and Wet-O-Wild water park at the student price. Bring your student ID card and show it at the ticket counter. Last entry on this package is 5:00 PM.',
+    includes: ['Park entry + 30 rides and attractions', 'Wet-O-Wild water park', 'Show your student ID card at the ticket counter'],
+    excludes: PKG_EXCLUDES,
+    bookingUrl: `${LIVE}student-offer-parks-package/`,
   },
 ]
 
