@@ -37,10 +37,17 @@ export type SiteSettings = {
 
 /** Payload collection `tickets`. */
 export type Ticket = {
-  id: 'dry' | 'meal' | 'pkg'
+  /** Short id used in links: dry, pkg, ff-dry, ff-pkg, st-dry, st-pkg. */
+  id: string
   name: string
   shortName: string
   price: number
+  /** Price before the offer, shown struck through. */
+  wasPrice?: number
+  /** Offer label on the card, e.g. "Students 20% off". */
+  offer?: string
+  /** The ticket's product page on tickets.niccoparks.com. Buy buttons open it. */
+  bookingUrl?: string
   studentPrice?: number
   funFestPrice?: number
   summary: string

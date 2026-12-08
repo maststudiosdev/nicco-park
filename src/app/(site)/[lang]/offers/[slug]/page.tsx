@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const FALLBACK: LayoutBlock[] = [
-  { blockType: 'ticketCards', eyebrow: 'Tickets', heading: "Three tickets. That's it.", intro: 'Prices include taxes. Children under 80 cm go free.', tone: 'cream' },
+  { blockType: 'ticketCards', eyebrow: 'Tickets', heading: 'Six tickets. Pick yours.', intro: 'Prices include taxes. Children under 80 cm go free.', tone: 'cream' },
   { blockType: 'faq', heading: 'Good to know' },
 ]
 

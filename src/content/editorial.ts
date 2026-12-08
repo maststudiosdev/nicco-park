@@ -126,7 +126,7 @@ export const heroSlides: HeroSlide[] = [
     image: media('cyclone', 'Riders on the Cyclone wooden roller coaster'),
     tone: 'ink',
     price: 'Tickets from ₹400',
-    cta: { label: 'Pick your date', href: '/book' },
+    cta: { label: 'Buy tickets', href: '/book' },
     secondary: { label: 'Explore the worlds', href: '/worlds/dry-park' },
   },
   {

@@ -170,7 +170,7 @@ export function HeroTicket({ slides, autoplayMs }: { slides: Slide[]; autoplayMs
           <Headline slide={lead} slides={slides} i={slides.indexOf(lead)} size="md" />
           {lead.body && <p className="mt-4 max-w-[520px] text-lg text-ink-2">{t(lead.body)}</p>}
           <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-bold text-yellow">
-            <Ticket size={16} aria-hidden="true" /> {t('Pick your date below. QR on WhatsApp in seconds.')}
+            <Ticket size={16} aria-hidden="true" /> {t('Pick your ticket below. Book by the day before.')}
           </p>
         </div>
         {deals.length > 0 && (

@@ -335,7 +335,7 @@ export const Tickets: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'code', type: 'text', required: true, unique: true, admin: { width: '33%', description: 'Short id used in links: dry, meal, pkg.' } },
+        { name: 'code', type: 'text', required: true, unique: true, admin: { width: '33%', description: 'Short id used in links: dry, pkg, ff-dry…' } },
         { name: 'semnoxProductId', type: 'text', admin: { width: '33%', description: 'Product id in Semnox.' } },
         { name: 'popular', type: 'checkbox', admin: { width: '33%' } },
       ],
@@ -354,6 +354,19 @@ export const Tickets: CollectionConfig = {
         { name: 'studentPrice', type: 'number', admin: { width: '33%' } },
         { name: 'funFestPrice', type: 'number', admin: { width: '33%' } },
       ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'wasPrice', type: 'number', admin: { width: '33%', description: 'Price before the offer, shown struck through.' } },
+        { name: 'offer', type: 'text', localized: true, admin: { width: '67%', description: 'Offer label on the card, e.g. "Students 20% off".' } },
+      ],
+    },
+    {
+      name: 'bookingUrl',
+      type: 'text',
+      validate: (v: unknown) => !v || (typeof v === 'string' && /^https:\/\//.test(v)) || 'Use a full https:// link.',
+      admin: { description: 'The ticket\'s page on tickets.niccoparks.com. Every Buy button for this ticket opens it.' },
     },
     { name: 'summary', type: 'text', localized: true },
     { name: 'description', type: 'textarea', localized: true },

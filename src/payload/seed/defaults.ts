@@ -80,7 +80,7 @@ export function homeLayout(x: { slides: unknown[]; mosaic: Id[]; ticker: typeof 
   return [
     { blockType: 'hero', style: 'framed', autoplaySeconds: 6.5, showBookingBox: true, slides: x.slides, mosaic: x.mosaic },
     { blockType: 'ticker', tone: 'yellow', items: x.ticker },
-    { blockType: 'ticketCards', eyebrow: 'Tickets', heading: "Three tickets. That's it.", intro: 'Prices include taxes. Children under 80 cm go free.', tone: 'cream' },
+    { blockType: 'ticketCards', eyebrow: 'Tickets', heading: 'Six tickets. Pick yours.', intro: 'Prices include taxes. Children under 80 cm go free.', tone: 'cream' },
     { blockType: 'eventsRail', eyebrow: "What's on", heading: 'Coming up at Nicco', intro: 'Pick an event, pick your day, and you are in.', tone: 'wet', events: x.highlights },
     { blockType: 'worldsGrid', eyebrow: 'Ride · Splash · Strike · Freeze', heading: 'Four worlds. One gate.' },
     {
