@@ -373,3 +373,15 @@ disk (back up `data/` nightly). For serverless hosting (Vercel), point
 `DATABASE_URL` / `OPS_DATABASE_URL` at **Turso** (libSQL), or switch the CMS
 to Postgres with `@payloadcms/db-postgres`; store uploads in S3/R2 with
 `@payloadcms/storage-s3`.
+
+
+## Selling tickets through tickets.niccoparks.com
+
+Until the ticketing API is connected, the website does not sell tickets itself. It helps a visitor choose a ticket, and every buy button opens that ticket's page on **tickets.niccoparks.com**, where they pick the date and number of visitors and pay.
+
+- **The switch:** Integrations → Ticketing → *How visitors buy* → "Send visitors to the ticketing site". The other choices bring back the website's own date picker, cart and payment page.
+- **Each ticket's links:** Tickets → open a ticket → *Booking page: standard price / student price / Fun Fest price*. Paste the product page address from the ticketing site. If a link is empty, the button opens the ticketing site's home page.
+- **Buttons you write yourself:** in any section, banner or offer, set the link to `/book?ticket=dry` or `/book?ticket=pkg` (add `&student=1` or `&offer=funfest` for those prices). The site turns it into the right ticketing-site page. A plain `/book` opens the ticket chooser on Tickets & offers.
+- **Offers:** an offer whose button is `/book?student=1` or `/book?offer=funfest` shows one button per ticket at that price.
+- **What is switched off:** the home page date picker and guest counter, the booking and payment pages, add-ons, online lane booking and the My Nicco booking screen. Old links to those pages are forwarded.
+- **Measuring:** each hand-over click is recorded (Operations → campaigns, and "begin checkout" in Google Analytics). Purchases happen on the ticketing site, so they can only be counted if the same tracking tags are installed there.

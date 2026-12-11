@@ -80,7 +80,7 @@ export const journal: JournalPost[] = [
       { type: 'tip', text: 'The park is closed only on Dol Yatra (Holi). Colours are not allowed in the park around Holi.' },
       { type: 'h2', text: 'When to book' },
       { type: 'p', text: 'Online booking closes the night before your visit, so book by then. You can still buy at the gate on the day, but you will skip the counter queue with a QR ticket.' },
-      { type: 'cta', text: 'Found your day? See live availability for the next three months.', label: 'Pick a date', href: '/book' },
+      { type: 'cta', text: 'Found your day? Choose your ticket and book it online.', label: 'Choose a ticket', href: '/book' },
     ],
     faqs: [
       { q: 'What is the least crowded time at Nicco Park?', a: 'Weekday mornings, right when the gates open at 10:30 AM, especially from November to February outside Christmas week.' },
@@ -274,7 +274,7 @@ export const journal: JournalPost[] = [
       { type: 'h2', text: 'Book your lane' },
       { type: 'p', text: 'Pick a start time online and skip the wait at the counter. You can add a lane to any Nicco Park ticket in the same booking.' },
       { type: 'tip', text: 'Super Bowl has hosted the Merchant’s Cup, the Cyber Cup, The Telegraph inter-school tournament and the Kolkata Bowling Championship.' },
-      { type: 'cta', text: 'Lanes go fast on weekend evenings.', label: 'Book a lane', href: '/worlds/super-bowl#lane' },
+      { type: 'cta', text: 'Lanes go fast on weekend evenings.', label: 'Lanes and rates', href: '/worlds/super-bowl#lane' },
     ],
     faqs: [
       { q: 'How much does bowling cost at Nicco Park?', a: 'Entry to Super Bowl is ₹100 and one game of bowling is ₹250.' },

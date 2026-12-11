@@ -15,6 +15,11 @@ export const tickets: Ticket[] = [
     includes: ['Entry + 29 rides and attractions', 'Cyclone, Skyloop, Sky Diver and Shoot the Bhoot included', 'Fast Track entry'],
     excludes: ['Wet-O-Wild Water Park', 'Bull Ride, Game Zone and Fun Games'],
     fastTrack: 'Fast Track entry',
+    links: {
+      standard: 'https://tickets.niccoparks.com/product/fast-track-entry-dry-park-all-rides/',
+      student: 'https://tickets.niccoparks.com/product/student-offer-entry-only/',
+      funFest: 'https://tickets.niccoparks.com/product/fun-fest-entry-dry-park-all-rides/',
+    },
   },
   {
     id: 'pkg',
@@ -30,6 +35,11 @@ export const tickets: Ticket[] = [
     includes: ['Entry + the Dry Park rides', 'Wet-O-Wild Water Park and its rides', 'Fast Track entry'],
     excludes: ['Bull Ride, Game Zone and Fun Games', 'Super Bowl, food, lockers, towels and swimwear'],
     fastTrack: 'Fast Track entry',
+    links: {
+      standard: 'https://tickets.niccoparks.com/product/fast-track-parks-package/',
+      student: 'https://tickets.niccoparks.com/product/student-offer-parks-package/',
+      funFest: 'https://tickets.niccoparks.com/product/fun-fest-parks-package/',
+    },
   },
 ]
 

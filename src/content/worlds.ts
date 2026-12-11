@@ -61,8 +61,8 @@ export const worlds: World[] = [
       blurb: 'Four lanes, four pool tables, air hockey and weekend DJ sessions under one roof.',
       priceLine: '₹250 a game',
     },
-    cta: { label: 'Book a lane', href: '#lane' },
-    tabCta: { label: 'Book a lane', sub: '₹250 a game', href: '/worlds/super-bowl#lane' },
+    cta: { label: 'Lanes and rates', href: '#lane' },
+    tabCta: { label: 'Super Bowl', sub: '₹250 a game', href: '/worlds/super-bowl#lane' },
     facts: [
       { k: 'Open', v: '1:00 – 9:00 PM' },
       { k: 'Indoor space', v: '8,000 sq. ft.' },

@@ -3,7 +3,7 @@ import type { Crew, Faq, FoodOutlet, Moment, Occasion, Offer, ParkEvent, Route, 
 
 export const offers: Offer[] = [
   { tag: 'Students', category: 'students', name: 'Student offer', deal: '20% off · ₹400 / ₹1,040', terms: 'Dry Park or the Parks Package. Bring your student ID card and show it at the ticket counter.', status: 'Live', theme: 'dry', cta: { label: 'Book student tickets', href: '/book?student=1' } },
-  { tag: 'Everyone', category: 'season', name: 'Fun Fest', deal: '15% off · ₹425 / ₹1,105', terms: 'Dry Park or the Parks Package, on selected dates through the season. Watch WhatsApp for the next window.', status: 'Live', theme: 'yellow', cta: { label: 'See Fun Fest dates', href: '/book' } },
+  { tag: 'Everyone', category: 'season', name: 'Fun Fest', deal: '15% off · ₹425 / ₹1,105', terms: 'Dry Park or the Parks Package, on selected dates through the season. Watch WhatsApp for the next window.', status: 'Live', theme: 'yellow', cta: { label: 'Book Fun Fest tickets', href: '/book?offer=funfest' } },
   { tag: 'Families', category: 'families', name: 'Little ones go free', deal: 'Under 80 cm: free', terms: 'On every ticket, every day. No ticket needed, we measure at the gate. Children must be with an adult.', status: 'Always', theme: 'mint', cta: { label: 'Book a family day', href: '/book' } },
   { tag: 'Seasonal', category: 'season', name: 'Summer offer', deal: 'Returns in April', terms: 'Beat the heat at Wet-O-Wild. Join the WhatsApp list to hear first.', status: 'Coming', theme: 'wet', cta: { label: 'Get notified', href: '#offers-signup' } },
   { tag: 'Seasonal', category: 'season', name: 'Monsoon Masti', deal: 'Returns in July', terms: 'Rainy-season prices at Wet-O-Wild.', status: 'Coming', theme: 'wet', cta: { label: 'Get notified', href: '#offers-signup' } },
@@ -75,7 +75,7 @@ export const faqs: Faq[] = [
   { q: 'What does the Parks Package include?', a: 'The Parks Package (₹1,300) covers Fast Track entry, the Dry Park rides and Wet-O-Wild Water Park with its rides. The Bull Ride, Game Zone, Fun Games, food, lockers, towels and swimwear are paid separately, and Super Bowl is separate.' },
   { q: 'Do ticket prices go up at weekends?', a: 'No. Ticket prices are the same every day of the week.' },
   { q: 'Is there a student discount?', a: 'Yes. Students get 20% off: ₹400 for Dry Park and ₹1,040 for the Parks Package. Bring your student ID card and show it at the ticket counter.' },
-  { q: 'Can I change my date?', a: 'Yes, free of charge until midnight on the day before your visit. Moving up from Dry Park to the Parks Package, or fixing a wrong ticket, means paying the difference. Tickets are non-refundable and non-transferable.' },
+  { q: 'Can I change or cancel my ticket?', a: 'Tickets are non-refundable and non-transferable.' },
   { q: 'Can I book for today?', a: 'Online booking closes the night before. You can still buy at the gate on the day.' },
   { q: 'Where do I show my ticket?', a: 'Show your booking confirmation, on your phone or printed, with a valid ID at the Online Booking Counter near the Main Gate to collect your wristbands.' },
   { q: 'Is there parking?', a: 'Yes, for about 300 cars. Parking charges apply.' },
@@ -138,7 +138,7 @@ export const heroSlides: HeroSlide[] = [
     image: media('cyclone2', 'Riders on the Cyclone wooden roller coaster'),
     tone: 'ink',
     price: 'Tickets from ₹500',
-    cta: { label: 'Pick your date', href: '/book' },
+    cta: { label: 'Choose your ticket', href: '/book' },
     secondary: { label: 'Explore the worlds', href: '/worlds/dry-park' },
   },
   {
@@ -151,7 +151,7 @@ export const heroSlides: HeroSlide[] = [
     tone: 'wet',
     badge: 'Limited dates',
     price: 'Parks Package ₹1,105',
-    cta: { label: 'Grab the offer', href: '/book?ticket=pkg' },
+    cta: { label: 'Grab the offer', href: '/book?ticket=pkg&offer=funfest' },
     secondary: { label: 'All offers', href: '/offers' },
   },
   {
@@ -188,7 +188,7 @@ export const heroSlides: HeroSlide[] = [
     image: media('bowling2', 'Friends bowling at Super Bowl'),
     tone: 'bowl',
     price: '₹250 a game',
-    cta: { label: 'Book a lane', href: '/worlds/super-bowl#lane' },
+    cta: { label: 'Lanes and rates', href: '/worlds/super-bowl#lane' },
     secondary: { label: 'Rate card', href: '/worlds/super-bowl' },
   },
   {

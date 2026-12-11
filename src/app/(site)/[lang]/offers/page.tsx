@@ -1,8 +1,10 @@
 import { BadgeCheck } from 'lucide-react'
 import type { Metadata } from 'next'
+import { HandoverNote } from '@/components/booking/BuyButtons'
 import { OfferList } from '@/components/offers/OfferBoard'
 import { SiteLink } from '@/components/ui/SiteLink'
-import { getOffers, getTickets, getT } from '@/lib/cms'
+import { getOffers, getSiteData, getTickets, getT } from '@/lib/cms'
+import { bookHref } from '@/lib/booking/handover'
 import { inr } from '@/lib/format'
 import { isLang, type Lang } from '@/i18n/config'
 import { alternates } from '@/lib/seo'
@@ -23,7 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function OffersPage({ params }: Props) {
   const lang = (await params).lang as Lang
   const t = await getT(lang)
-  const [tickets, offers] = await Promise.all([getTickets(lang), getOffers(lang)])
+  const [tickets, offers, site] = await Promise.all([getTickets(lang), getOffers(lang), getSiteData(lang)])
+  const handover = site.ticketing.mode === 'linkout'
+  const buy = 'inline-flex min-h-11 items-center rounded-xl bg-yellow px-3.5 font-bold text-ink transition hover:brightness-95'
   const hasStudent = tickets.some((tk) => tk.studentPrice)
   return (
     <>
@@ -38,15 +42,16 @@ export default async function OffersPage({ params }: Props) {
             </p>
           </div>
           <SiteLink href="/book" className="inline-flex min-h-14 w-full items-center justify-center rounded-2xl bg-ink px-7 font-bold text-white sm:w-auto">
-            {t("Pick a date")}
+            {t(handover ? "Choose a ticket" : "Pick a date")}
           </SiteLink>
         </div>
       </section>
 
-      <section aria-labelledby="m-h" className="wrap pt-12 md:pt-16">
-        <h2 id="m-h" className="h2 mb-5">
+      <section id="tickets" aria-labelledby="m-h" className="wrap scroll-mt-32 pt-12 md:pt-16">
+        <h2 id="m-h" className="h2 mb-2">
           {t("Prices at a glance")}
         </h2>
+        <p className="mb-5 text-lg text-ink-2">{t("Tap a price to book that ticket.")}</p>
         {/* Table from tablet up; one card per ticket on phones. */}
         <div className="hidden overflow-hidden rounded-[22px] border-2 border-ink md:block">
           <table className="w-full border-collapse text-[17px]">
@@ -72,9 +77,17 @@ export default async function OffersPage({ params }: Props) {
                     <strong className="block">{t(tk.name)}</strong>
                     <span className="text-sm font-normal text-muted">{t(tk.summary)}</span>
                   </th>
-                  <td className="px-5 py-4.5 font-bold">{inr(tk.price)}</td>
-                  {hasStudent && <td className={'px-5 py-4.5 ' + (tk.studentPrice ? 'font-bold text-dry' : 'text-muted')}>{tk.studentPrice ? inr(tk.studentPrice) : '—'}</td>}
-                  <td className={'px-5 py-4.5 ' + (tk.funFestPrice ? 'font-bold text-dry' : 'text-muted')}>{tk.funFestPrice ? inr(tk.funFestPrice) : '—'}</td>
+                  <td className="px-5 py-3.5">
+                    <SiteLink href={bookHref(tk.id)} className={buy}>{inr(tk.price)}</SiteLink>
+                  </td>
+                  {hasStudent && (
+                    <td className="px-5 py-3.5 text-muted">
+                      {tk.studentPrice ? <SiteLink href={bookHref(tk.id, 'student')} className={buy}>{inr(tk.studentPrice)}</SiteLink> : '—'}
+                    </td>
+                  )}
+                  <td className="px-5 py-3.5 text-muted">
+                    {tk.funFestPrice ? <SiteLink href={bookHref(tk.id, 'funFest')} className={buy}>{inr(tk.funFestPrice)}</SiteLink> : '—'}
+                  </td>
                 </tr>
               ))}
               <tr className="border-t border-line">
@@ -95,14 +108,16 @@ export default async function OffersPage({ params }: Props) {
               <strong className="block text-lg">{t(tk.name)}</strong>
               <span className="text-sm text-muted">{t(tk.summary)}</span>
               <dl className={'mt-3 grid gap-2 ' + (hasStudent ? 'grid-cols-3' : 'grid-cols-2')}>
-                {[
-                  ['Standard', tk.price],
-                  ...(hasStudent ? [['Student', tk.studentPrice]] : []),
-                  ['Fun Fest', tk.funFestPrice],
-                ].map(([k, v]) => (
-                  <div key={k as string}>
-                    <dt className="text-xs text-muted">{t(k as string)}</dt>
-                    <dd className={'font-bold ' + (v && k !== 'Standard' ? 'text-dry' : '')}>{v ? inr(v as number) : '—'}</dd>
+                {(
+                  [
+                    ['Standard', tk.price, 'standard'],
+                    ...(hasStudent ? [['Student', tk.studentPrice, 'student'] as const] : []),
+                    ['Fun Fest', tk.funFestPrice, 'funFest'],
+                  ] as const
+                ).map(([k, v, type]) => (
+                  <div key={k}>
+                    <dt className="mb-1 text-xs text-muted">{t(k)}</dt>
+                    <dd className="font-bold">{v ? <SiteLink href={bookHref(tk.id, type)} className={buy + ' w-full justify-center px-2'}>{inr(v)}</SiteLink> : '—'}</dd>
                   </div>
                 ))}
               </dl>
@@ -114,6 +129,7 @@ export default async function OffersPage({ params }: Props) {
             <p className="mt-2 font-bold text-dry">{t("Free on every ticket")}</p>
           </div>
         </div>
+        <HandoverNote className="mt-3 text-ink-2" />
         <p className="mt-4 flex items-center gap-2.5 rounded-2xl bg-dry-soft px-4 py-3.5 font-semibold text-dry-ink">
           <BadgeCheck size={20} aria-hidden="true" className="flex-none" />
           {t("Best price promise: you'll never find a Nicco ticket cheaper anywhere else.")}

@@ -9,7 +9,9 @@ import { useLang } from '@/i18n/LangProvider'
 import { useSiteData } from '@/lib/site-data'
 import { dayMonth, weekdayShort } from '@/i18n/translate'
 import { useCart } from '@/lib/booking/cart-context'
+import { bookHref } from '@/lib/booking/handover'
 import { addDays, fromISODate, inr, startOfToday, toISODate } from '@/lib/format'
+import { HandoverNote } from '../booking/BuyButtons'
 import { DatePicker } from '../booking/DatePicker'
 import { SiteLink, staticHref } from '../ui/SiteLink'
 import { Stepper } from '../ui/Stepper'
@@ -26,7 +28,10 @@ const TABS = [
  * three months. "Buy tickets" carries everything into the booking page.
  */
 export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
-  const { tickets } = useSiteData().catalog
+  const site = useSiteData()
+  const { tickets } = site.catalog
+  // While booking is handed over, the box is a ticket chooser: the date and guests are picked on the ticketing site.
+  const handover = site.ticketing.mode === 'linkout'
   const router = useRouter()
   const { lang, t } = useLang()
   const { setCart } = useCart()
@@ -81,7 +86,50 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
           ))}
         </div>
 
-        {tab === 'day' && (
+        {tab === 'day' && handover && (
+          <div role="tabpanel">
+            <div className="grid gap-3 p-4 md:grid-cols-2 md:p-6">
+              {tickets.map((tk) => (
+                <div key={tk.id} className={'relative flex flex-col gap-4 rounded-[20px] p-4 md:p-5 ' + (tk.popular ? 'border-2 border-ink bg-yellow-soft' : 'border border-line-2 bg-white')}>
+                  {tk.popular && <span className="absolute -top-3 right-4 rounded-full bg-yellow px-2.5 py-1 text-xs leading-tight font-bold whitespace-nowrap">{t('Most popular')}</span>}
+                  <div>
+                    <h3 className="text-xl leading-tight font-bold">{t(tk.name)}</h3>
+                    <p className="mt-1 text-ink-2">{t(tk.summary)}</p>
+                  </div>
+                  <div className="mt-auto flex flex-wrap items-center gap-2">
+                    <SiteLink
+                      href={bookHref(tk.id)}
+                      className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-yellow px-6 text-[17px] font-bold whitespace-nowrap text-ink transition hover:brightness-95 sm:w-auto"
+                    >
+                      <TicketIcon size={18} aria-hidden="true" />
+                      {t('Book · {price}', { price: inr(tk.price) })}
+                    </SiteLink>
+                    {tk.studentPrice ? (
+                      <SiteLink href={bookHref(tk.id, 'student')} className="inline-flex min-h-12 grow items-center justify-center rounded-2xl border border-line-2 bg-white px-4 text-sm font-bold hover:border-ink sm:grow-0">
+                        {t('Student {price}', { price: inr(tk.studentPrice) })}
+                      </SiteLink>
+                    ) : null}
+                    {tk.funFestPrice ? (
+                      <SiteLink href={bookHref(tk.id, 'funFest')} className="inline-flex min-h-12 grow items-center justify-center rounded-2xl border border-line-2 bg-white px-4 text-sm font-bold hover:border-ink sm:grow-0">
+                        {t('Fun Fest {price}', { price: inr(tk.funFestPrice) })}
+                      </SiteLink>
+                    ) : null}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-x-5 gap-y-1.5 border-t border-dashed border-line px-4 py-3 text-[13px] text-muted md:px-6 md:text-sm">
+              <span>{t('Under 80 cm go free')}</span>
+              <span>{t('Book by the day before your visit')}</span>
+              <HandoverNote className="font-semibold text-ink-2" />
+              <SiteLink href="/offers" className="font-semibold text-wet underline md:ml-auto">
+                {t('Compare tickets and offers')}
+              </SiteLink>
+            </div>
+          </div>
+        )}
+
+        {tab === 'day' && !handover && (
           <div role="tabpanel">
             <div className="grid gap-4 p-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1.5fr)] md:p-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.4fr)_auto_minmax(0,1fr)] lg:items-end lg:gap-6">
               <fieldset className="min-w-0">
@@ -200,8 +248,8 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
             </div>
             <div className="flex w-full flex-wrap items-center gap-3 md:w-auto">
               <span className="text-muted">{t('Open 1–9 PM, with weekend DJ sessions')}</span>
-              <SiteLink href="/worlds/super-bowl#lane" className="inline-flex min-h-14 w-full items-center justify-center rounded-2xl bg-bowl px-7 font-bold text-white sm:w-auto">
-                {t('Book a lane')}
+              <SiteLink href={handover ? '/worlds/super-bowl' : '/worlds/super-bowl#lane'} className="inline-flex min-h-14 w-full items-center justify-center rounded-2xl bg-bowl px-7 font-bold text-white sm:w-auto">
+                {t(handover ? 'See Super Bowl' : 'Book a lane')}
               </SiteLink>
             </div>
           </div>
@@ -218,7 +266,7 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
           </div>
         )}
       </div>
-      <DatePicker open={pickerOpen} value={date} onPick={setDate} onClose={() => setPickerOpen(false)} />
+      {!handover && <DatePicker open={pickerOpen} value={date} onPick={setDate} onClose={() => setPickerOpen(false)} />}
     </section>
   )
 }

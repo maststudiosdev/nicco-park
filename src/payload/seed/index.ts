@@ -155,6 +155,9 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
       includes: tk.includes.map((text) => ({ text })),
       excludes: tk.excludes.map((text) => ({ text })),
       fastTrack: tk.fastTrack,
+      bookUrl: tk.links?.standard,
+      studentUrl: tk.links?.student,
+      funFestUrl: tk.links?.funFest,
       choose: tk.choose,
       order: i,
     })
@@ -242,7 +245,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
   for (const [i, e] of events.entries()) {
     const image = await mediaId(e.image)
     const kind = e.name.startsWith('Park closed') ? 'closure' : e.when === 'Every weekend' ? 'weekly' : 'seasonal'
-    const cta = kind === 'closure' ? { label: 'Plan your visit', href: '/plan' } : e.tone === 'bowl' ? { label: 'Book a lane', href: '/worlds/super-bowl#lane' } : { label: 'Book this', href: '/book' }
+    const cta = kind === 'closure' ? { label: 'Plan your visit', href: '/plan' } : e.tone === 'bowl' ? { label: 'Lanes and rates', href: '/worlds/super-bowl#lane' } : { label: 'Book this', href: '/book' }
     const doc = await create('events', {
       name: e.name,
       slug: eventSlug(e.name),

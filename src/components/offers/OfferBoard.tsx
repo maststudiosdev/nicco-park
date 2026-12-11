@@ -5,6 +5,7 @@ import type { Offer, ParkEvent } from '@/content/types'
 import { useLang } from '@/i18n/LangProvider'
 import { monthShort } from '@/i18n/translate'
 import { Img } from '../ui/Img'
+import { BuyButtons } from '../booking/BuyButtons'
 import { SiteLink } from '../ui/SiteLink'
 
 const THEME: Record<Offer['theme'], { card: string; btn: string; chip: string }> = {
@@ -69,9 +70,7 @@ export function OfferList({ offers, heading, filters = true }: { offers: Offer[]
               <p className="text-xl font-bold md:text-2xl">{t(o.deal)}</p>
               <p className="leading-snug opacity-90">{t(o.terms)}</p>
               <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
-                <SiteLink href={o.cta.href} className={`inline-flex min-h-12 items-center rounded-2xl px-5 font-bold ${th.btn}`}>
-                  {t(o.cta.label)}
-                </SiteLink>
+                <BuyButtons href={o.cta.href} label={o.cta.label} className={`inline-flex min-h-12 items-center gap-2 rounded-2xl px-5 font-bold ${th.btn}`} />
                 {o.hasLanding && o.slug && (
                   <SiteLink href={`/offers/${o.slug}`} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">
                     {t('Offer details')}

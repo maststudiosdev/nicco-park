@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { Account } from '@/components/account/Account'
+import { AccountHandover } from '@/components/account/AccountHandover'
 import { isLang } from '@/i18n/config'
-import { getT } from '@/lib/cms'
+import { getSiteData, getT } from '@/lib/cms'
 
 type Props = { params: Promise<{ lang: string }> }
 
@@ -11,6 +12,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t('My Nicco'), robots: { index: false } }
 }
 
-export default function MyNiccoPage() {
+export default async function MyNiccoPage({ params }: Props) {
+  const { lang } = await params
+  // Bookings made on the ticketing site live there, not here.
+  if ((await getSiteData(isLang(lang) ? lang : 'en')).ticketing.mode === 'linkout') return <AccountHandover />
   return <Account />
 }

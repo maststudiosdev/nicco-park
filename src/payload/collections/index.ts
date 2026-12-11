@@ -360,6 +360,14 @@ export const Tickets: CollectionConfig = {
     { name: 'includes', type: 'array', fields: [{ name: 'text', type: 'text', localized: true, required: true }] },
     { name: 'excludes', type: 'array', fields: [{ name: 'text', type: 'text', localized: true, required: true }] },
     { name: 'fastTrack', type: 'text', localized: true },
+    {
+      type: 'row',
+      fields: [
+        { name: 'bookUrl', label: 'Booking page: standard price', type: 'text', validate: (v: unknown) => !v || /^https:\/\//.test(String(v)) || 'Use a full address starting with https://', admin: { width: '33%', description: 'This ticket on the official ticketing site. While booking is handed over (Integrations → Ticketing), every buy button for this ticket opens these pages.' } },
+        { name: 'studentUrl', label: 'Booking page: student price', type: 'text', validate: (v: unknown) => !v || /^https:\/\//.test(String(v)) || 'Use a full address starting with https://', admin: { width: '33%' } },
+        { name: 'funFestUrl', label: 'Booking page: Fun Fest price', type: 'text', validate: (v: unknown) => !v || /^https:\/\//.test(String(v)) || 'Use a full address starting with https://', admin: { width: '33%' } },
+      ],
+    },
     { name: 'choose', type: 'number', min: 0, max: 3, admin: { description: 'For "any N parks" combos: how many parks the guest picks when booking (Dry Park, Water Park, Snow Park). Leave empty for normal tickets.' } },
     orderField,
   ],
