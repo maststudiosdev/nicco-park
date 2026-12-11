@@ -24,9 +24,9 @@ export const events: ParkEvent[] = [
 export const homeHighlights: ParkEvent[] = [events[1], events[7], events[4], events[8]]
 
 export const crews: Crew[] = [
-  { id: 'kids', label: 'Family with little ones', title: 'A splashy day with little ones', image: media('piratesbay', 'Children playing at Pirate Bay splash zone'), ticket: 'Parks Package · ₹1,300 (under 80 cm free)', cta: { label: 'Book this day', href: '/book?ticket=pkg' },
+  { id: 'kids', label: 'Family with little ones', title: 'A splashy day with little ones', image: media('splashkid', 'A child splashing at Wet-O-Wild'), ticket: 'Parks Package · ₹1,300 (under 80 cm free)', cta: { label: 'Book this day', href: '/book?ticket=pkg' },
     steps: [{ time: '10:45 AM', what: 'Toy Train, Caterpillar and the Crazy Tea Party while queues are short' }, { time: '12:30 PM', what: 'Lunch at the food court, then sunscreen top-up' }, { time: '1:30 PM', what: 'Pirate Bay splash zone and the wave pool at Wet-O-Wild' }] },
-  { id: 'college', label: 'College gang', title: 'Scream, splash, strike', image: media('watercoaster', 'Rider on the Water Coaster'), ticket: 'Parks Package · ₹1,300', cta: { label: 'Book this day', href: '/book?ticket=pkg' },
+  { id: 'college', label: 'College gang', title: 'Scream, splash, strike', image: media('coasterfriends', 'Friends on a roller coaster'), ticket: 'Parks Package · ₹1,300', cta: { label: 'Book this day', href: '/book?ticket=pkg' },
     steps: [{ time: '10:45 AM', what: 'Cyclone, Sky Diver and the Bull Ride, back to back' }, { time: '1:00 PM', what: 'Tornado Funnel, Thunder Bowl and Aqua Drop at Wet-O-Wild' }, { time: '5:30 PM', what: 'Bowling and air hockey at Super Bowl till close' }] },
   { id: 'couples', label: 'Couples', title: 'Slow afternoon, neon evening', image: media('paddle', 'A paddle boat on the lake'), ticket: 'Dry Park · ₹500 + bowling ₹250', cta: { label: 'Book this day', href: '/book?ticket=dry' },
     steps: [{ time: '2:00 PM', what: 'Paddle boat across the lake and the Eiffel Tower views' }, { time: '4:30 PM', what: 'Pirate Ship and the Cyclone for a little adrenaline' }, { time: '6:30 PM', what: 'A lane for two at Super Bowl, with DJ music' }] },
@@ -36,17 +36,17 @@ export const crews: Crew[] = [
 
 export const moments: Moment[] = [
   { world: 'wet', image: media('crazyriver', 'Two friends on a tube at Crazy River'), handle: '@riya.and.tia', caption: 'Best friends, one tube', ride: 'Crazy River', tall: true },
-  { world: 'dry', image: media('cyclone', 'Front row on the Cyclone'), handle: '@arjun_screams', caption: 'Front row on the Cyclone', ride: 'Cyclone', tall: true },
-  { world: 'bowl', image: media('bowl22', 'Friends bowling at Super Bowl'), handle: '@saltlake_squad', caption: 'Office team night', ride: 'a lane' },
+  { world: 'dry', image: media('cyclone2', 'Front row on the Cyclone'), handle: '@arjun_screams', caption: 'Front row on the Cyclone', ride: 'Cyclone', tall: true },
+  { world: 'bowl', image: media('bowling2', 'Friends bowling at Super Bowl'), handle: '@saltlake_squad', caption: 'Office team night', ride: 'a lane' },
   { world: 'wet', image: media('tubeslide', 'Boy on the tube slide'), handle: '@aarav_rides', caption: 'His first big slide', ride: 'Tube Slide', tall: true },
-  { world: 'dry', image: media('teaparty', 'Spinning teacups'), handle: '@mom.of.two.kol', caption: 'Dizzy and delighted', ride: 'Tea Party' },
+  { world: 'dry', image: media('teacups', 'Spinning teacups'), handle: '@mom.of.two.kol', caption: 'Dizzy and delighted', ride: 'Tea Party' },
   { world: 'wet', image: media('raindance', 'Crowd at Rain Dance'), handle: '@puja_dance_crew', caption: 'Rain dance, full volume', ride: 'Rain Dance' },
   { world: 'dry', image: media('bull', 'Man on the Bull Ride'), handle: '@rohan.vs.bull', caption: 'Lasted 9 seconds', ride: 'Bull Ride', tall: true },
   { world: 'wet', image: media('waterchute', 'Boat splashing down the Water Chute'), handle: '@the.dasguptas', caption: 'Everyone got soaked', ride: 'Water Chute' },
   { world: 'dry', image: media('eiffel', 'Eiffel Tower replica'), handle: '@kolkata.weekends', caption: 'Paris, Salt Lake edition', ride: 'Eiffel Tower' },
   { world: 'bowl', image: media('bowl15', 'Neon bowling lanes'), handle: '@neon.nights.kol', caption: 'Strike under the lights', ride: 'a lane', tall: true },
   { world: 'wet', image: media('piratesbay', 'Kids at Pirate Bay'), handle: '@little.splashers', caption: 'Pirate Bay crew', ride: 'Pirate Bay' },
-  { world: 'dry', image: media('skydiver', 'The Sky Diver tower'), handle: '@heightsnotfears', caption: '56 feet, eyes open', ride: 'Sky Diver' },
+  { world: 'dry', image: media('skydiver2', 'The Sky Diver tower'), handle: '@heightsnotfears', caption: '56 feet, eyes open', ride: 'Sky Diver' },
 ]
 
 export const occasions: Occasion[] = [
@@ -135,7 +135,7 @@ export const heroSlides: HeroSlide[] = [
     eyebrow: '40 Acre Blockbuster · Since 1991',
     title: 'Ride. Splash. Strike.',
     body: 'Big rides, cool splashes, snowy adventures and neon bowling lanes. Eastern India’s first and largest amusement park, across 40 acres in Salt Lake.',
-    image: media('cyclone', 'Riders on the Cyclone wooden roller coaster'),
+    image: media('cyclone2', 'Riders on the Cyclone wooden roller coaster'),
     tone: 'ink',
     price: 'Tickets from ₹500',
     cta: { label: 'Pick your date', href: '/book' },
@@ -173,7 +173,7 @@ export const heroSlides: HeroSlide[] = [
     eyebrow: 'Wet-O-Wild water park',
     title: 'Six acres of splash',
     body: 'Tornado Funnel, the wave pool and the new Aqua Drop. Every slide is in the Parks Package, along with the Dry Park rides.',
-    image: media('funnel', 'The Tornado Funnel water ride'),
+    image: media('waverunner', 'Friends racing down the Wave Runner slides'),
     tone: 'wet',
     price: 'Parks Package ₹1,300',
     cta: { label: 'Book the Parks Package', href: '/book?ticket=pkg' },
@@ -185,7 +185,7 @@ export const heroSlides: HeroSlide[] = [
     eyebrow: 'Super Bowl nights',
     title: 'Strike under the neon',
     body: 'Bowling, pool tables and air hockey under one roof, with music, a dance floor and weekend DJ sessions.',
-    image: media('bowl15', 'Neon-lit bowling lanes at Nicco Super Bowl'),
+    image: media('bowling2', 'Friends bowling at Super Bowl'),
     tone: 'bowl',
     price: '₹250 a game',
     cta: { label: 'Book a lane', href: '/worlds/super-bowl#lane' },
