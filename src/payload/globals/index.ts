@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload'
-import { allow, anyone, hiddenUnless, type Area } from '../access'
+import { allow, anyone, hiddenUnless, loggedIn, type Area } from '../access'
 import { revalidateGlobal } from '../hooks/revalidate'
 import { linkField } from '../fields/common'
 import { previewUrl } from '../preview'
@@ -538,7 +538,8 @@ export const Assistant: GlobalConfig = {
   slug: 'assistant',
   label: 'Chat assistant',
   admin: { group: 'Integrations', hidden: hiddenUnless('integrations'), livePreview: live(''), description: 'A chat bubble that answers visitor questions from this CMS (hours, prices, FAQs, offers) and hands over to WhatsApp or a call-back.' },
-  access: { read: anyone, update: allow('integrations', 'edit') },
+  // Staff only: it holds the park's private guidance for the assistant. The site reads it on the server.
+  access: { read: loggedIn, update: allow('integrations', 'edit') },
   hooks: { afterChange: [revalidateGlobal] },
   fields: [
     { name: 'enabled', type: 'checkbox', defaultValue: true, label: 'Show the chat bubble' },

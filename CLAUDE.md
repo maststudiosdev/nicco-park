@@ -160,6 +160,21 @@ docs/CMS.md                 user guide + data model
     (filters and tabs only hide things after hydration).
 20. Respect `prefers-reduced-motion` (the hero slider and card hovers do).
 
+### Security (do not weaken these)
+
+24. Public endpoints (`src/payload/endpoints.ts`) read the body with `body()` (size-capped),
+    limit calls with `limited()` and validate every field. New public endpoints do the same.
+    Helpers live in `src/payload/guard.ts`.
+25. Never build a URL the server will fetch, or a redirect target, from the request's Host
+    header or a query parameter. Use `safePath()` for redirects and fixed origins for fetches.
+26. Only Admins read or change other staff accounts (`Users` access). Don't loosen it: an
+    account carries its password, API key and role.
+27. Secrets come from `.env` only, never `NEXT_PUBLIC_`, never a CMS field, never a default
+    that works in production. The production start-up checks in `payload.config.ts` stay.
+28. Errors shown to visitors are our own messages; unexpected errors are logged, not returned.
+29. Keep `pnpm audit --prod` clean of high and critical advisories (overrides are in
+    `pnpm-workspace.yaml`).
+
 ### SEO
 
 21. Each page's `generateMetadata` returns a translated title/description

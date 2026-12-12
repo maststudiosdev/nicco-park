@@ -2,10 +2,11 @@ import type { Endpoint, Payload, PayloadRequest } from 'payload'
 import type { Extra, Ticket } from '@/content/types'
 import type { Catalog } from '@/lib/booking/pricing'
 import { semnox, semnoxConfigured, verifySemnoxWebhook } from '@/ops/semnox'
-import { addLead, createOrder, leadsCsv, listLeads, track, updateLead } from '@/ops/service'
+import { addLead, createOrder, leadsCsv, listLeads, OrderError, track, updateLead } from '@/ops/service'
 import { availabilityVia, laneSlotsVia, recordTicketingEvent, ticketingSettings } from '@/ops/ticketing'
 import { reqCan } from './access'
 import { answer } from './assistant'
+import { clientIp, EMAIL, overLimit, readJson, str, tooMany } from './guard'
 import { emailDigest, emailNewLead, fireWebhooks, serverConversion } from './notify'
 import { previewUrl } from './preview'
 
@@ -38,13 +39,13 @@ export async function getCatalog(payload: Payload, locale = 'en'): Promise<Catal
   }
 }
 
-async function body(req: PayloadRequest) {
-  try {
-    return (await req.json?.()) ?? {}
-  } catch {
-    return {}
-  }
+/** A small JSON body (16 KB at most by default); anything else reads as empty. */
+async function body(req: PayloadRequest, max = 16_000): Promise<Record<string, any>> {
+  return (await readJson(req as never, max)) ?? {}
 }
+
+/** Per-visitor limit for a public endpoint: `limit` calls a minute from one address. */
+const limited = (req: PayloadRequest, name: string, limit: number, windowMs = 60_000) => overLimit(`${name}:${clientIp(req.headers)}`, limit, windowMs)
 
 /** Yesterday (India time) in UTC bounds, and the email for it. */
 export async function sendDigest(payload: Payload) {
@@ -81,19 +82,25 @@ export const endpoints: Endpoint[] = [
     path: '/booking/orders',
     method: 'post',
     handler: async (req) => {
+      if (limited(req, 'orders', 10)) return tooMany()
       const b = await body(req)
       const ticketing = await ticketingSettings(req.payload)
       // Orders are taken here only in demo mode, until Semnox and the payment gateway are connected.
       if (ticketing.mode !== 'demo') return json({ error: 'Online booking continues on our ticketing site', bookingUrl: ticketing.bookingUrl }, 409)
       try {
-        const catalog = await getCatalog(req.payload, b.lang)
-        const order = await createOrder(b, catalog)
+        const lang = ['en', 'bn', 'hi'].includes(b.lang) ? b.lang : 'en'
+        const catalog = await getCatalog(req.payload, lang)
+        // Only what a visitor may set: never the status, date stamp or channel (those are for seeding).
+        const order = await createOrder({ idempotencyKey: str(b.idempotencyKey, 64), cart: b.cart, contact: b.contact, method: b.method, lang, attribution: b.attribution }, catalog)
         void fireWebhooks(req.payload, 'order.created', order).catch(() => {})
         if (!order.duplicate)
           void serverConversion(req.payload, req.headers, { name: 'purchase', eventId: order.bookingId, value: order.total, phone: b?.contact?.mobile, url: req.headers.get('referer') ?? undefined }).catch(() => {})
         return json(order, 201)
       } catch (e) {
-        return json({ error: (e as Error).message }, 400)
+        // Our own validation messages are safe to show; anything else stays in the server log.
+        const known = e instanceof OrderError
+        if (!known) req.payload.logger.error({ err: e }, 'Order failed')
+        return json({ error: known ? (e as Error).message : 'We could not take this booking. Please check the details and try again.' }, 400)
       }
     },
   },
@@ -101,9 +108,12 @@ export const endpoints: Endpoint[] = [
     path: '/track',
     method: 'post',
     handler: async (req) => {
-      const b = await body(req)
+      if (limited(req, 'track', 120)) return tooMany()
+      const b = await body(req, 4000)
       if (typeof b?.name !== 'string') return json({ ok: false }, 400)
-      await track({ name: b.name, visitorId: b.visitorId, sessionId: b.sessionId, campaign: b.campaign, variant: b.variant, path: b.path, props: b.props })
+      // Text fields only, each cut to a sensible length; extra details capped at 1 KB.
+      const props = b.props && typeof b.props === 'object' && JSON.stringify(b.props).length <= 1000 ? b.props : undefined
+      await track({ name: b.name.slice(0, 40), visitorId: str(b.visitorId, 64), sessionId: str(b.sessionId, 64), campaign: str(b.campaign, 80), variant: str(b.variant, 16), path: str(b.path, 200), props })
       return json({ ok: true })
     },
   },
@@ -111,16 +121,29 @@ export const endpoints: Endpoint[] = [
     path: '/leads',
     method: 'post',
     handler: async (req) => {
+      // Five enquiries a minute and thirty an hour from one address: each one emails the team.
+      if (limited(req, 'leads', 5) || limited(req, 'leads-hour', 30, 3600_000)) return tooMany()
       const b = await body(req)
       if (!['groups', 'offers', 'waitlist', 'callback', 'contact', 'chat'].includes(b?.type)) return json({ error: 'type' }, 400)
       if (!b.consent) return json({ error: 'consent required' }, 400)
       // Bots fill the hidden "website" field; pretend all is well.
       if (b.website) return json({ ok: true }, 201)
-      const str = (v: unknown, n: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined)
       const mobile = str(b.mobile, 20)?.replace(/[^\d+]/g, '')
       if (mobile && !/^(\+?91)?[6-9]\d{9}$|^\+\d{8,15}$/.test(mobile)) return json({ error: 'mobile' }, 400)
-      const details = b.details && typeof b.details === 'object' ? JSON.parse(JSON.stringify(b.details).slice(0, 4000) || '{}') : undefined
-      const lead = { type: b.type as string, name: str(b.name, 120), mobile, email: str(b.email, 200), details, source: str(b.source, 200), lang: str(b.lang, 5) }
+      const email = str(b.email, 200)
+      if (email && !EMAIL.test(email)) return json({ error: 'email' }, 400)
+      if (!mobile && !email) return json({ error: 'mobile or email required' }, 400)
+      // Extra answers from the form: a flat set of short text values (no nesting, at most 20).
+      const details =
+        b.details && typeof b.details === 'object' && !Array.isArray(b.details)
+          ? Object.fromEntries(
+              Object.entries(b.details as Record<string, unknown>)
+                .filter(([k, v]) => /^[\w -]{1,40}$/.test(k) && ['string', 'number', 'boolean'].includes(typeof v))
+                .slice(0, 20)
+                .map(([k, v]) => [k, typeof v === 'string' ? v.slice(0, 600) : v]),
+            )
+          : undefined
+      const lead = { type: b.type as string, name: str(b.name, 120), mobile, email, details, source: str(b.source, 200), lang: ['en', 'bn', 'hi'].includes(b.lang) ? (b.lang as string) : undefined }
       const id = await addLead({ ...lead, consent: true })
       const eventId = typeof details?.eventId === 'string' ? details.eventId : String(id)
       void Promise.all([
@@ -139,7 +162,7 @@ export const endpoints: Endpoint[] = [
       if (!reqCan(req, 'leads', 'view')) return json({ error: 'not allowed' }, 403)
       const qp = (req.query ?? {}) as Record<string, string | undefined>
       const csv = qp.format === 'csv'
-      const r = await listLeads({ from: qp.from, to: qp.to, type: qp.type, status: qp.status, source: qp.source, q: qp.q, limit: csv ? 5000 : Number(qp.limit ?? 50), offset: Number(qp.offset ?? 0) })
+      const r = await listLeads({ from: qp.from, to: qp.to, type: qp.type, status: qp.status, source: qp.source, q: qp.q, limit: csv ? 5000 : Math.min(200, Math.max(1, Number(qp.limit) || 50)), offset: Math.max(0, Number(qp.offset) || 0) })
       if (!csv) return json(r)
       return new Response(leadsCsv(r.rows), { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="nicco-leads-${new Date().toISOString().slice(0, 10)}.csv"`, 'Cache-Control': 'no-store' } })
     },
@@ -185,10 +208,11 @@ export const endpoints: Endpoint[] = [
     path: '/assistant',
     method: 'post',
     handler: async (req) => {
+      const ip = clientIp(req.headers)
+      if (overLimit(`assistant:${ip}`, 20, 60_000)) return tooMany()
       const b = await body(req)
       if (typeof b?.message !== 'string') return json({ error: 'message' }, 400)
-      const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
-      const history = Array.isArray(b.history) ? b.history.filter((h: { role?: string; text?: unknown }) => (h.role === 'user' || h.role === 'assistant') && typeof h.text === 'string') : []
+      const history = Array.isArray(b.history) ? b.history.slice(-6).filter((h: { role?: string; text?: unknown }) => (h?.role === 'user' || h?.role === 'assistant') && typeof h.text === 'string') : []
       void track({ name: 'chat_message', path: typeof b.path === 'string' ? b.path.slice(0, 200) : undefined })
       return json(await answer(req.payload, { message: b.message, lang: b.lang, history, ip }))
     },
@@ -208,6 +232,7 @@ export const endpoints: Endpoint[] = [
     path: '/ticketing/semnox-webhook',
     method: 'post',
     handler: async (req) => {
+      if (Number(req.headers.get('content-length') ?? 0) > 100_000) return json({ error: 'too large' }, 413)
       const raw = (await req.text?.()) ?? ''
       if (!(await verifySemnoxWebhook(raw, req.headers.get('x-semnox-signature')))) return json({ error: 'bad signature' }, 401)
       let b: { type?: string; reference?: string } = {}
@@ -223,14 +248,15 @@ export const endpoints: Endpoint[] = [
     method: 'get',
     handler: async (req) => {
       if (!req.user) return json({ error: 'sign in' }, 401)
-      const raw = String(req.query?.path ?? '/')
+      const raw = String(req.query?.path ?? '/').slice(0, 300)
       const lang = raw.match(/^\/(en|bn|hi)(?=\/|$)/)?.[1] ?? 'en'
       const path = raw.replace(/\.html$/, '').replace(/^\/(en|bn|hi)(?=\/|$)/, '') || '/'
       const seg = path.split('/').filter(Boolean)
       let url = ''
       let label = ''
       const edit = async (collection: 'pages' | 'offers' | 'events' | 'posts' | 'worlds', slug: string, what: string) => {
-        const d = (await req.payload.find({ collection, where: { slug: { equals: slug } }, limit: 1, depth: 0, draft: true })).docs[0]
+        // As the signed-in person, so nobody learns about documents they may not see.
+        const d = (await req.payload.find({ collection, where: { slug: { equals: slug } }, limit: 1, depth: 0, draft: true, overrideAccess: false, user: req.user })).docs[0]
         if (d) {
           url = `/admin/editor?kind=${collection}&id=${d.id}&lang=${lang}`
           label = what

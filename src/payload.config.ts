@@ -58,9 +58,42 @@ const withAudit = (c: CollectionConfig): CollectionConfig => {
       }
 }
 
+/* ------------------------------------------------------------------ */
+/*  Production safety checks                                           */
+/* ------------------------------------------------------------------ */
+
+const PROD = process.env.NODE_ENV === 'production' && process.env.STATIC_EXPORT !== '1'
+const PLACEHOLDER = /change-me|dev-only|^secret$|^password$/i
+
+/**
+ * The key that signs every staff login. With a missing or well-known value
+ * anyone could forge an Admin session, so a production server refuses to
+ * start without a real one.
+ */
+function payloadSecret() {
+  const v = process.env.PAYLOAD_SECRET ?? ''
+  if (PROD && (v.length < 32 || PLACEHOLDER.test(v)))
+    throw new Error('PAYLOAD_SECRET in .env must be a private random value of at least 32 characters before the site runs in production. Create one with: openssl rand -hex 32')
+  return v || 'dev-only-change-me-in-.env'
+}
+
+/** The site's own public addresses: the only origins whose pages may act with a staff login. */
+const ORIGINS = [process.env.NEXT_PUBLIC_SERVER_URL, process.env.NEXT_PUBLIC_SITE_URL]
+  .filter(Boolean)
+  .map((u) => {
+    try {
+      return new URL(u as string).origin
+    } catch {
+      return ''
+    }
+  })
+  .filter(Boolean)
+
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
-  secret: process.env.PAYLOAD_SECRET || 'dev-only-change-me-in-.env',
+  secret: payloadSecret(),
+  // In production, a request from any other website can't use a staff member's login cookie.
+  ...(PROD && ORIGINS.length ? { csrf: [...new Set(ORIGINS)] } : {}),
   admin: {
     user: 'users',
     avatar: 'default',
@@ -99,8 +132,9 @@ export default buildConfig({
           host: process.env.SMTP_HOST,
           port: Number(process.env.SMTP_PORT || 587),
           secure: process.env.SMTP_PORT === '465',
-          auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-        },
+          // Mail servers that need no login (an internal relay) are sent none.
+          ...(process.env.SMTP_USER ? { auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } } : {}),
+        } as never,
       })
     : undefined,
   localization: {
@@ -149,6 +183,22 @@ export default buildConfig({
   async onInit(payload) {
     // Bring the database schema up to date (creates it on the first run).
     await payload.db.migrate({ migrations: migrations as never })
+    // The first Admin, from .env (ADMIN_EMAIL + ADMIN_PASSWORD), so a new production site is
+    // never waiting for "whoever opens /admin first" to become its Admin.
+    try {
+      const email = process.env.ADMIN_EMAIL?.trim().toLowerCase()
+      const password = process.env.ADMIN_PASSWORD ?? ''
+      if ((await payload.count({ collection: 'users' })).totalDocs === 0) {
+        if (email && password.length >= 12) {
+          await payload.create({ collection: 'users', data: { name: 'Admin', email, password, role: 'admin' } as never, context: { bootstrap: true } })
+          payload.logger.info(`[cms] created the first Admin account for ${email}. Remove ADMIN_PASSWORD from .env now.`)
+        } else if (PROD) {
+          payload.logger.warn('[cms] No staff accounts yet. Set ADMIN_EMAIL and ADMIN_PASSWORD (12+ characters) in .env and restart to create the Admin. The public "create first user" screen is off in production.')
+        }
+      }
+    } catch (e) {
+      payload.logger.error({ err: e }, '[cms] could not create the first Admin account')
+    }
     // First run on a fresh database: load the park's content so the site works immediately.
     if (process.env.AUTO_SEED === '0') return
     const { totalDocs } = await payload.count({ collection: 'pages' })
@@ -162,8 +212,9 @@ export default buildConfig({
       const added = await syncTranslations(payload)
       if (added) payload.logger.info(`[cms] added ${added} new interface strings`)
     }
-    // Demo bookings, scans and A/B traffic for the Operations dashboard (OPS_DEMO_DATA=0 to skip).
-    if (process.env.OPS_DEMO_DATA !== '0') {
+    // Demo bookings, scans and A/B traffic for the Operations dashboard. On while developing
+    // (OPS_DEMO_DATA=0 to skip); in production only when OPS_DEMO_DATA=1 is set on purpose.
+    if (PROD ? process.env.OPS_DEMO_DATA === '1' : process.env.OPS_DEMO_DATA !== '0') {
       const [{ seedOpsDemo }, { getCatalog }] = await Promise.all([import('./ops/demo'), import('./payload/endpoints')])
       seedOpsDemo(await getCatalog(payload), (m) => payload.logger.info(`[ops demo] ${m}`)).catch((e) => payload.logger.error(e))
     }

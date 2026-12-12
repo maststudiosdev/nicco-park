@@ -92,28 +92,28 @@ const FALLBACK: Record<Lang, string> = {
   hi: 'इसके बारे में मुझे पक्का नहीं पता। हमारी टीम WhatsApp पर मदद कर सकती है, या अपना नंबर छोड़ दें, हम कॉल करेंगे।',
 }
 
-/* A small per-IP limit so the AI can't be run up as a bill. */
-const hits = new Map<string, number[]>()
-function limited(ip: string) {
-  const now = Date.now()
-  const list = (hits.get(ip) ?? []).filter((t) => now - t < 60_000)
-  list.push(now)
-  hits.set(ip, list)
-  if (hits.size > 5000) hits.clear()
-  return list.length > 20
+/* A ceiling on paid AI answers per day for the whole site, so a flood of questions can't run
+   up a bill (ASSISTANT_DAILY_LIMIT in .env, default 2,000). Past it, answers come from the FAQs.
+   The per-visitor limit is in the endpoint (src/payload/endpoints.ts). */
+let aiDay = ''
+let aiCount = 0
+function aiBudgetLeft() {
+  const day = new Date().toISOString().slice(0, 10)
+  if (day !== aiDay) ((aiDay = day), (aiCount = 0))
+  return aiCount < (Number(process.env.ASSISTANT_DAILY_LIMIT) || 2000)
 }
 
 export async function answer(payload: Payload, input: { message: string; lang: Lang; history?: { role: 'user' | 'assistant'; text: string }[]; ip: string }) {
   const message = input.message.trim().slice(0, 500)
   const lang: Lang = ['en', 'bn', 'hi'].includes(input.lang) ? input.lang : 'en'
   if (!message) return { text: '', links: [] }
-  if (limited(input.ip)) return { text: FALLBACK[lang], links: [], handoff: true }
   const k = await knowledge(payload, lang)
   const top = bestFacts(k.facts, message)
   const links = top.filter((f) => f.link).map((f) => f.link!) as string[]
 
-  if (k.assistant.provider === 'ai' && process.env.ANTHROPIC_API_KEY) {
+  if (k.assistant.provider === 'ai' && process.env.ANTHROPIC_API_KEY && aiBudgetLeft()) {
     try {
+      aiCount += 1
       const system = [
         `You are the website helper for ${k.name}, an amusement park in Salt Lake, Kolkata, India.`,
         `Reply in ${lang === 'bn' ? 'Bengali' : lang === 'hi' ? 'Hindi' : 'English'}, in 1–3 short sentences, friendly and plain.`,

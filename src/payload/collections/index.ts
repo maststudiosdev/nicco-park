@@ -1,5 +1,5 @@
 import path from 'node:path'
-import type { CollectionConfig, Field } from 'payload'
+import { APIError, type CollectionConfig, type Field } from 'payload'
 import { AREAS, LEVELS, allow, anyone, approvedOrStaff, isAdminField, loggedIn, publishedOr, reqCan, ROLES, type Area } from '../access'
 import { articleBlocks, pageBlocks, reusableBlocks } from '../blocks'
 import { linkField, orderField, seoField, slugField, toneField } from '../fields/common'
@@ -20,13 +20,32 @@ const areaAccess = (area: Area, read: 'public' | 'published' | 'staff' = 'public
 /*  People and files                                                   */
 /* ------------------------------------------------------------------ */
 
+const isAdminUser = (u: unknown) => (u as { role?: string } | null)?.role === 'admin'
+
 export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Staff account', plural: 'Staff accounts' },
   // depth 1 brings the custom role's permissions onto every request.
   // API keys: tick "Enable API key" on an account to let another system (Semnox, a chatbot,
   // a reporting tool) call /api/* as that account, with that account's role.
-  auth: { tokenExpiration: 60 * 60 * 12, maxLoginAttempts: 8, lockTime: 15 * 60 * 1000, depth: 1, useAPIKey: true },
+  auth: {
+    tokenExpiration: 60 * 60 * 12,
+    maxLoginAttempts: 8,
+    lockTime: 15 * 60 * 1000,
+    depth: 1,
+    useAPIKey: true,
+    // Login cookie: never sent over plain http in production, never with requests from other sites.
+    cookies: { secure: process.env.NODE_ENV === 'production' && /^https:\/\//.test(process.env.NEXT_PUBLIC_SERVER_URL || process.env.NEXT_PUBLIC_SITE_URL || ''), sameSite: 'Lax' },
+    forgotPassword: {
+      // The reset link always uses the site's configured address, never the address the
+      // request claimed to be for (which an attacker can forge).
+      generateEmailHTML: (args) => {
+        const base = (process.env.NEXT_PUBLIC_SERVER_URL || process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '')
+        const url = `${base}/admin/reset/${args?.token ?? ''}`
+        return `<p>You asked to reset your Nicco Park CMS password.</p><p><a href="${url}">Choose a new password</a></p><p>This link works for one hour. If you didn't ask for it, ignore this email.</p>`
+      },
+    },
+  },
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'email', 'role', 'customRole'],
@@ -35,20 +54,39 @@ export const Users: CollectionConfig = {
   },
   custom: { area: 'users' },
   hooks: {
+    // Staff passwords: at least 12 characters, and not one of the obvious ones.
+    beforeValidate: [
+      ({ data }) => {
+        const pw = (data as { password?: unknown } | undefined)?.password
+        if (typeof pw === 'string' && pw.length > 0 && (pw.length < 12 || /^(password|nicco ?park|admin|qwerty|12345)/i.test(pw)))
+          throw new APIError('Choose a password of at least 12 characters that is not a common word.', 400, undefined, true)
+        return data
+      },
+    ],
     // The very first account (made on the "Create first user" screen) is always an Admin.
     beforeChange: [
-      async ({ data, operation, req }) => {
-        if (operation === 'create' && (await req.payload.count({ collection: 'users', req, overrideAccess: true })).totalDocs === 0) data.role = 'admin'
+      async ({ data, operation, req, context }) => {
+        if (operation === 'create' && (await req.payload.count({ collection: 'users', req, overrideAccess: true })).totalDocs === 0) {
+          // On a live site the public "create first user" screen is closed: otherwise whoever
+          // finds /admin first becomes the Admin. The first Admin comes from ADMIN_EMAIL and
+          // ADMIN_PASSWORD in .env (or set ALLOW_FIRST_USER=1 for a one-off manual setup).
+          const open = process.env.NODE_ENV !== 'production' || process.env.ALLOW_FIRST_USER === '1' || context?.bootstrap === true
+          if (!open) throw new APIError('Creating the first account from the website is switched off. Ask the developer to set ADMIN_EMAIL and ADMIN_PASSWORD on the server.', 403, undefined, true)
+          data.role = 'admin'
+        }
         return data
       },
     ],
   },
   access: {
-    read: ({ req }) => (reqCan(req, 'users', 'view') ? true : req.user ? { id: { equals: req.user.id } } : false),
-    create: allow('users', 'edit'),
-    update: ({ req, id }) => reqCan(req, 'users', 'edit') || (!!req.user && req.user.id === id),
-    delete: allow('users', 'full'),
-    unlock: allow('users', 'edit'),
+    // Only Admins see and manage other people's accounts: an account carries its password,
+    // its API key and its role, so "can edit staff" would really mean "can become Admin".
+    // Everyone else sees and edits their own account only.
+    read: ({ req }) => (isAdminUser(req.user) ? true : req.user ? { id: { equals: req.user.id } } : false),
+    create: ({ req }) => isAdminUser(req.user),
+    update: ({ req, id }) => isAdminUser(req.user) || (!!req.user && req.user.id === id),
+    delete: ({ req }) => isAdminUser(req.user),
+    unlock: ({ req }) => isAdminUser(req.user),
   },
   fields: [
     { name: 'name', type: 'text', required: true },

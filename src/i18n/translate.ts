@@ -24,7 +24,9 @@ export type T = (text: string | undefined | null, vars?: Vars) => string
  * text). They win over the built-in dictionaries.
  */
 export function makeT(lang: Lang, overrides?: Record<string, string> | null): T {
-  const dict = overrides && Object.keys(overrides).length ? { ...MESSAGES[lang], ...overrides } : MESSAGES[lang]
+  // An unknown language (a stray "/.env" or "/wp-login.php" request) reads as English, not a crash.
+  const base = MESSAGES[lang] ?? {}
+  const dict = overrides && Object.keys(overrides).length ? { ...base, ...overrides } : base
   return (text, vars) => {
     if (!text) return ''
     let out = dict[text] ?? text

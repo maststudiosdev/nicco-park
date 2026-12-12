@@ -6,6 +6,7 @@
 import { createHmac } from 'node:crypto'
 import type { Payload } from 'payload'
 import type { Lead } from '@/ops/service'
+import { isPublicHttpsUrl } from './guard'
 
 type EmailSettings = { fromName?: string | null; fromAddress?: string | null; replyTo?: string | null; routes?: { type: string; to: string }[] | null; dailyDigest?: boolean | null }
 
@@ -44,7 +45,7 @@ const recipients = (s: EmailSettings, type: string) =>
 const from = (s: EmailSettings) => (s.fromAddress ? (s.fromName ? `"${s.fromName.replace(/"/g, '')}" <${s.fromAddress}>` : s.fromAddress) : undefined)
 const site = () => (process.env.NEXT_PUBLIC_SERVER_URL || process.env.NEXT_PUBLIC_SITE_URL || '').replace(/\/$/, '')
 
-function leadRows(l: Partial<Lead> & { details?: unknown }) {
+function leadRows(l: Omit<Partial<Lead>, 'details'> & { details?: unknown }) {
   let details: Record<string, unknown> = {}
   try {
     details = typeof l.details === 'string' ? JSON.parse(l.details) : ((l.details as unknown as Record<string, unknown>) ?? {})
@@ -61,7 +62,7 @@ function leadRows(l: Partial<Lead> & { details?: unknown }) {
 }
 
 /** One email per new lead, to the addresses set for that kind of form. */
-export async function emailNewLead(payload: Payload, lead: Partial<Lead> & { id?: number; details?: unknown }) {
+export async function emailNewLead(payload: Payload, lead: Omit<Partial<Lead>, 'details'> & { id?: number; details?: unknown }) {
   const s = await settings(payload)
   const to = recipients(s, lead.type ?? '')
   if (!to.length) return
@@ -120,7 +121,8 @@ export async function fireWebhooks(payload: Payload, event: WebhookEvent, data: 
   }
   await Promise.all(
     hooks.map(async (h) => {
-      if (!/^https:\/\//.test(h.url) && !(process.env.NODE_ENV !== 'production' && /^http:\/\/localhost/.test(h.url))) return
+      // Public https addresses only: never the server's own network (localhost is allowed while developing).
+      if (!isPublicHttpsUrl(h.url) && !(process.env.NODE_ENV !== 'production' && /^http:\/\/localhost/.test(h.url))) return
       const body = JSON.stringify({ event, at: new Date().toISOString(), data })
       const sig = h.secret ? createHmac('sha256', h.secret).update(body).digest('hex') : ''
       let status = ''
@@ -129,6 +131,8 @@ export async function fireWebhooks(payload: Payload, event: WebhookEvent, data: 
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'User-Agent': 'NiccoPark-Webhooks/1', 'X-Nicco-Event': event, ...(sig ? { 'X-Nicco-Signature': `sha256=${sig}` } : {}) },
           body,
+          // A redirect could point the call somewhere it was never meant to go.
+          redirect: 'error',
           signal: AbortSignal.timeout(8000),
         })
         status = `${r.status} ${r.statusText}`.trim()
