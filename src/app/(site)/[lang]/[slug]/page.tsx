@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return {}
   return {
     alternates: alternates(`/${slug}`, lang as Lang),
-    title: page.meta?.title || page.title,
+    // A search title that already names the park is used as written, without the "· Nicco Park" suffix.
+    title: page.meta?.title?.includes('Nicco Park') ? { absolute: page.meta.title } : page.meta?.title || page.title,
     description: page.meta?.description || undefined,
     ...pageMetadata(page.meta),
   }

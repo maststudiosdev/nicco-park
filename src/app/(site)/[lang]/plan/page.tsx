@@ -1,4 +1,4 @@
-import { Car, CarTaxiFront, DoorOpen, Download, TrainFront } from 'lucide-react'
+import { Car, CarTaxiFront, DoorOpen, Download, TrainFront, TrainFrontTunnel } from 'lucide-react'
 import type { Metadata } from 'next'
 import { getFaqs, getFood, getRoutes, getSiteSettings, getTips, getT } from '@/lib/cms'
 import { isLang, type Lang } from '@/i18n/config'
@@ -12,14 +12,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getT(isLang(lang) ? lang : 'en')
   return {
     alternates: alternates('/plan', isLang(lang) ? lang : 'en'),
-  title: t('Plan your visit'),
-  description: t("Today's timings and ride status, the park map, getting here, food and the FAQ."),
+  title: { absolute: t('Nicco Park Tickets, Timings & Location | Plan Your Visit') },
+  description: t('Plan your Nicco Park visit with ticket information, opening hours, location, directions, visitor facilities and frequently asked questions.'),
 }
 }
 
 const HOUR_BAR = { dry: 'border-l-[#2BD17E]', wet: 'border-l-[#3FA2FF]', bowl: 'border-l-[#B78BFF]', neutral: 'border-l-yellow' } as const
 const FOOD_BG = { yellow: 'bg-yellow-soft', wet: 'bg-wet-soft', neutral: 'bg-ground', bowl: 'bg-bowl-soft' } as const
-const ROUTE_ICON = [TrainFront, Car, CarTaxiFront]
+const ROUTE_ICON = [TrainFrontTunnel, TrainFront, Car, CarTaxiFront]
 
 export default async function PlanPage({ params }: Props) {
   const lang = (await params).lang as Lang
@@ -94,21 +94,21 @@ export default async function PlanPage({ params }: Props) {
           <div className="col-span-2 grid min-h-14 place-items-center rounded-full bg-[#BFE0F5] font-bold text-wet-ink md:col-span-6">{t("Lake · Paddle boats")}</div>
           <div className="col-span-2 rounded-2xl bg-wet p-4 text-white md:col-span-2 md:row-span-2">
             <strong className="display block text-[26px] md:text-[30px]">{t("Wet-O-Wild")}</strong>
-            <span className="text-sm">{t("Tornado Funnel · Thunder Bowl · Aqua Drop · Wave Pool · Pirates Bay · Beach Café")}</span>
+            <span className="text-sm">{t("Tornado Funnel · Thunder Bowl · Aqua Drop · Wave Pool · Pirate Bay · Beach Café")}</span>
           </div>
           <div className="col-span-2 rounded-2xl bg-dry p-4 text-white md:col-span-2 md:row-span-2">
             <strong className="display block text-[26px] md:text-[30px]">{t("Dry Park")}</strong>
-            <span className="text-sm">{t("Cyclone · Sky Diver · Pirate Ship · Moon Racker · Eiffel Tower · MiG-21 · Children's Corner · Toy Train loop")}</span>
+            <span className="text-sm">{t("Cyclone · Sky Diver · Pirate Ship · Moon Raker · Eiffel Tower · MiG-21 · Children's Corner · Toy Train loop")}</span>
           </div>
           <div className="rounded-2xl bg-bowl p-4 text-white md:col-span-2">
             <strong className="display block text-[24px]">{t("Super Bowl")}</strong>
             <span className="text-sm">{t("Lanes · Pool · Bowlers' Den")}</span>
           </div>
-          <div className="rounded-2xl border-2 border-dashed border-snow bg-snow-soft p-4 text-snow-ink md:col-span-2">
+          <div className="rounded-2xl bg-snow-soft p-4 text-snow-ink md:col-span-2">
             <strong className="display block text-[24px]">{t("Snow Park")}</strong>
-            <span className="text-sm">{t("Coming soon")}</span>
+            <span className="text-sm">{t("Snow slides, climbing and a disco zone")}</span>
           </div>
-          <div className="grid min-h-14 place-items-center rounded-2xl bg-yellow p-2 text-center font-bold md:col-span-3">{t("Food court · Burger Corner")}</div>
+          <div className="grid min-h-14 place-items-center rounded-2xl bg-yellow p-2 text-center font-bold md:col-span-3">{t("Food Court · Lakeside Café · Xpress Bytes · Momo Stop")}</div>
           <div className="flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-ink font-bold text-white md:col-span-3">
             <DoorOpen size={18} aria-hidden="true" />
             {t("Main gate")}

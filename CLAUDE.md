@@ -91,7 +91,7 @@ docs/CMS.md                 user guide + data model
    `bn.json` and `hi.json` in the same change.** Run `pnpm i18n:check`; it
    must report 0 missing. Missing keys silently show English.
 3. Keep brand and ride names in Latin script in translations (Nicco Park,
-   Wet-O-Wild, Parks Package, Cyclone…). Keep ₹ amounts, times and `{…}`
+   Wet-O-Wild, Dry Park, Water Park, Snow Park, Any Two Parks Combo, Three Parks Combo, Cyclone…). Keep ₹ amounts, times and `{…}`
    placeholders exactly. Digits stay 0–9 (dates use `-u-nu-latn`).
 4. **Internal links use `SiteLink`** (adds `/bn` etc. and handles static
    export). In code that navigates, use `withLang(href, lang)`. Never write a
@@ -159,6 +159,21 @@ docs/CMS.md                 user guide + data model
 19. Every page keeps one `h1`. Content must be readable with JavaScript off
     (filters and tabs only hide things after hydration).
 20. Respect `prefers-reduced-motion` (the hero slider and card hovers do).
+
+### Security (do not weaken these)
+
+24. Public endpoints (`src/payload/endpoints.ts`) read the body with `body()` (size-capped),
+    limit calls with `limited()` and validate every field. New public endpoints do the same.
+    Helpers live in `src/payload/guard.ts`.
+25. Never build a URL the server will fetch, or a redirect target, from the request's Host
+    header or a query parameter. Use `safePath()` for redirects and fixed origins for fetches.
+26. Only Admins read or change other staff accounts (`Users` access). Don't loosen it: an
+    account carries its password, API key and role.
+27. Secrets come from `.env` only, never `NEXT_PUBLIC_`, never a CMS field, never a default
+    that works in production. The production start-up checks in `payload.config.ts` stay.
+28. Errors shown to visitors are our own messages; unexpected errors are logged, not returned.
+29. Keep `pnpm audit --prod` clean of high and critical advisories (overrides are in
+    `pnpm-workspace.yaml`).
 
 ### SEO
 

@@ -64,7 +64,8 @@ export async function parkSchema(lang: Lang, t: T) {
         name: t(tk.name),
         price: tk.price,
         priceCurrency: 'INR',
-        url: absUrl(`/book?ticket=${tk.id}`, lang),
+        // The ticket's own page on the ticketing site when it has one, otherwise the ticket chooser here.
+        url: tk.links?.standard || absUrl('/offers', lang),
         availability: 'https://schema.org/InStock',
         seller: { '@id': org },
       })),

@@ -253,7 +253,9 @@ const mapTicket = (d: Doc): Ticket => ({
   includes: texts(d.includes),
   excludes: texts(d.excludes),
   popular: !!d.popular,
+  choose: d.choose || undefined,
   fastTrack: d.fastTrack ?? undefined,
+  links: { standard: d.bookUrl || undefined, student: d.studentUrl || undefined, funFest: d.funFestUrl || undefined },
 })
 
 export const getTickets = cache(async (lang: Lang = 'en') => (await find('tickets', lang, { depth: 0 })).map(mapTicket))
@@ -481,7 +483,7 @@ export const getSiteData = cache(async (lang: Lang) => {
     global('integrations', 'en').catch(() => ({}) as Doc),
     global('assistant', lang).catch(() => ({}) as Doc),
   ])
-  const mode = (['demo', 'linkout', 'semnox'].includes(process.env.TICKETING_MODE ?? '') ? process.env.TICKETING_MODE : integrations.ticketingMode) ?? 'demo'
+  const mode = (['demo', 'linkout', 'semnox'].includes(process.env.TICKETING_MODE ?? '') ? process.env.TICKETING_MODE : integrations.ticketingMode) ?? 'linkout'
   const prices = catalog.tickets.flatMap((tk) => [tk.price, tk.studentPrice ?? tk.price])
   const { defaultOgImage, geo, sameAs, ...publicSettings } = settings
   void defaultOgImage
@@ -503,7 +505,7 @@ export const getSiteData = cache(async (lang: Lang) => {
       embedCode: assistant.provider === 'embed' && typeof assistant.embedCode === 'string' ? assistant.embedCode : '',
     },
     // How the final step works: this site's checkout (demo) or the official ticketing site.
-    ticketing: { mode: mode as 'demo' | 'linkout' | 'semnox', bookingUrl: typeof integrations.bookingUrl === 'string' && /^https:\/\//.test(integrations.bookingUrl) ? integrations.bookingUrl : 'https://bookings.niccoparks.com' },
+    ticketing: { mode: mode as 'demo' | 'linkout' | 'semnox', bookingUrl: typeof integrations.bookingUrl === 'string' && /^https:\/\//.test(integrations.bookingUrl) ? integrations.bookingUrl : 'https://tickets.niccoparks.com' },
     announcements,
     minPrice: prices.length ? Math.min(...prices) : 0,
     whatsapp: whatsappHref(settings),

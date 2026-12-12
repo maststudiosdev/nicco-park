@@ -1,5 +1,6 @@
 import type { Extra, Ticket } from '@/content/types'
 import { inr } from '@/lib/format'
+import { PARKS, chosenParks } from './parks'
 import type { Cart } from './types'
 
 /** What the cart prices against. Comes from the CMS (tickets, add-ons, lane times). */
@@ -7,8 +8,9 @@ export type Catalog = { tickets: Ticket[]; extras: Extra[]; laneTimes: string[] 
 
 export const defaultCart: Cart = {
   date: null,
-  ticket: 'pkg',
-  guests: 2,
+  ticket: 'dry',
+  parks: ['dry', 'water'],
+  guests: 1,
   littleOnes: 0,
   student: false,
   extras: { bowl: 0, pool: 0, meal: 0 },
@@ -39,8 +41,12 @@ export function priceCart(cart: Cart, catalog: Catalog) {
       amount: e.price * cart.extras[e.id],
     }))
   const extrasTotal = lines.reduce((a, l) => a + l.amount, 0)
+  const parks = chosenParks(cart, t)
   return {
     ticket: t,
+    /** For "choose N" combos: the parks picked, as ids and English names (translate with t()). */
+    parks,
+    parkNames: parks.map((id) => PARKS.find((p) => p.id === id)!.name),
     unit,
     ticketsTotal,
     fullTicketsTotal,
@@ -50,4 +56,10 @@ export function priceCart(cart: Cart, catalog: Catalog) {
     total: ticketsTotal + extrasTotal,
     totalLabel: inr(ticketsTotal + extrasTotal),
   }
+}
+
+/** "Any Two Parks Combo (Dry Park + Water Park)" — the ticket name with the parks picked, translated. */
+export function ticketLabel(priced: Pick<ReturnType<typeof priceCart>, 'ticket' | 'parkNames'>, t: (s: string) => string) {
+  const name = t(priced.ticket.name)
+  return priced.parkNames.length ? `${name} (${priced.parkNames.map((p) => t(p)).join(' + ')})` : name
 }

@@ -4,6 +4,7 @@ import { Check } from 'lucide-react'
 import { useLang } from '@/i18n/LangProvider'
 import { dateLongL } from '@/i18n/translate'
 import { useCart } from '@/lib/booking/cart-context'
+import { ticketLabel } from '@/lib/booking/pricing'
 import { fromISODate, inr } from '@/lib/format'
 import { SiteLink } from '../ui/SiteLink'
 
@@ -23,7 +24,7 @@ export function Summary({ cta = true }: { cta?: boolean }) {
       <div className="flex flex-col gap-3 px-6 py-5">
         <div className="flex justify-between gap-2.5">
           <span>
-            {t(priced.ticket.name)} × {cart.guests}
+            {ticketLabel(priced, t)} × {cart.guests}
           </span>
           <strong>{inr(priced.fullTicketsTotal)}</strong>
         </div>
@@ -61,7 +62,7 @@ export function Summary({ cta = true }: { cta?: boolean }) {
           </SiteLink>
         )}
         <ul className="mt-1 flex flex-col gap-2 text-sm text-ink-2">
-          {['QR ticket on WhatsApp. No wristband queue.', 'Change your date free until the day before', 'Official Nicco Park price. No hidden fees.'].map((x) => (
+          {['Booking confirmation on WhatsApp in seconds', 'Change your date free until the day before', 'Official Nicco Park price. No hidden fees.'].map((x) => (
             <li key={x} className="flex gap-2">
               <Check size={16} strokeWidth={2.6} className="mt-0.5 flex-none text-dry" aria-hidden="true" />
               {t(x)}

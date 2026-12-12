@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload'
-import { allow, anyone, hiddenUnless, type Area } from '../access'
+import { allow, anyone, hiddenUnless, loggedIn, type Area } from '../access'
 import { revalidateGlobal } from '../hooks/revalidate'
 import { linkField } from '../fields/common'
 import { previewUrl } from '../preview'
@@ -434,14 +434,15 @@ export const Integrations: GlobalConfig = {
               name: 'ticketingMode',
               label: 'How visitors buy',
               type: 'select',
-              defaultValue: 'demo',
+              defaultValue: 'linkout',
+              admin: { description: 'While visitors are sent to the ticketing site, the date picker, cart and payment pages on this site are switched off and every buy button opens the ticket\'s own booking page (set on each ticket).' },
               options: [
                 { label: 'Demo checkout on this site (no payment taken)', value: 'demo' },
-                { label: 'Send visitors to the existing booking site', value: 'linkout' },
+                { label: 'Send visitors to the ticketing site (tickets.niccoparks.com)', value: 'linkout' },
                 { label: 'Semnox API (when credentials are ready)', value: 'semnox' },
               ],
             },
-            { name: 'bookingUrl', label: 'Existing booking site', type: 'text', defaultValue: 'https://bookings.niccoparks.com', admin: { description: 'Used when "How visitors buy" is "Send visitors…".' } },
+            { name: 'bookingUrl', label: 'Ticketing site', type: 'text', defaultValue: 'https://tickets.niccoparks.com', admin: { description: 'Used when "How visitors buy" is "Send visitors…": the fallback when a ticket has no booking page of its own, and where "My bookings" points.' } },
             {
               type: 'row',
               fields: [
@@ -537,7 +538,8 @@ export const Assistant: GlobalConfig = {
   slug: 'assistant',
   label: 'Chat assistant',
   admin: { group: 'Integrations', hidden: hiddenUnless('integrations'), livePreview: live(''), description: 'A chat bubble that answers visitor questions from this CMS (hours, prices, FAQs, offers) and hands over to WhatsApp or a call-back.' },
-  access: { read: anyone, update: allow('integrations', 'edit') },
+  // Staff only: it holds the park's private guidance for the assistant. The site reads it on the server.
+  access: { read: loggedIn, update: allow('integrations', 'edit') },
   hooks: { afterChange: [revalidateGlobal] },
   fields: [
     { name: 'enabled', type: 'checkbox', defaultValue: true, label: 'Show the chat bubble' },

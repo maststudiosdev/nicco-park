@@ -98,7 +98,6 @@ export function Footer() {
                     <li key={label + href}>
                       <SiteLink href={href} className="text-[#E6E9ED] hover:text-white hover:underline">
                         {t(label)}
-                        {label === 'Snow Park' && <span className="ml-1 text-xs text-[#9CC4FF]">{t('soon')}</span>}
                       </SiteLink>
                     </li>
                   ))}

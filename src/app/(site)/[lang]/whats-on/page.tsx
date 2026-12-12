@@ -47,7 +47,7 @@ export default async function WhatsOnPage({ params }: Props) {
             {t("What's on")}
           </h1>
           <p className="mt-4 max-w-[600px] text-lg leading-relaxed text-white/90 md:text-xl">
-            {t('Every season brings something new to Nicco Park. Find your occasion, pick a date and walk in with one QR.')}
+            {t('Every season brings something new to Nicco Park. Find your occasion and pick your date.')}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <SiteLink href="/book" className="inline-flex min-h-14 items-center gap-2.5 rounded-2xl bg-yellow px-6 text-[17px] font-bold text-ink shadow-[6px_6px_0_0_var(--ink)]">
@@ -128,7 +128,7 @@ export default async function WhatsOnPage({ params }: Props) {
               <p className="mt-3 text-lg text-white/90">{t(weekly.blurb)}</p>
               <p className="mt-3 inline-flex items-center gap-2 text-white/85">
                 <Clock size={16} aria-hidden="true" />
-                {t('Open 1–9 PM weekdays, till 10 PM weekends')}
+                {t('Open 1–9 PM, with weekend DJ sessions')}
               </p>
               <div className="mt-5">
                 <SiteLink href={weekly.cta?.href ?? '/worlds/super-bowl#lane'} className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-yellow px-6 font-bold text-ink">

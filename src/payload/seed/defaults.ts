@@ -17,12 +17,11 @@ export const eventSlug = (name: string) =>
   ({ 'New Year’s Day': 'new-years-day', 'Christmas & New Year': 'christmas-and-new-year', 'Park closed for Holi': 'holi-closure' })[name] ?? slugify(name)
 
 export const TICKER = [
-  { label: 'Students 20% off', href: '/book?student=1' },
+  { label: 'Students 20% off', href: '/offers/student-offer' },
   { label: 'Fun Fest 15% off', href: '/offers/fun-fest' },
   { label: 'Under 80 cm go free', href: '/offers' },
-  { label: 'Government staff price with ID', href: '/offers' },
-  { label: 'QR ticket on WhatsApp in seconds', href: '/book' },
-  { label: 'Free date change until the day before', href: '/book' },
+  { label: 'Same price every day of the week', href: '/offers' },
+  { label: 'Book by the day before your visit', href: '/book' },
   { label: 'Best price only on niccoparks.com', href: '/offers' },
 ]
 
@@ -37,12 +36,12 @@ export const defaultHeader = {
     { label: 'Journal', href: '/journal' },
   ],
   moreSheet: [
-    { href: '/offers', label: 'Tickets & offers', badge: 'Student 20% off' },
+    { href: '/offers', label: 'Tickets & offers' },
     { href: '/whats-on', label: "What's on" },
     { href: '/moments', label: '#NiccoMoments' },
     { href: '/groups', label: 'Groups & events' },
     { href: '/journal', label: 'Joyride Journal', badge: 'Guides' },
-    { href: '/worlds/snow-park', label: 'Snow Park waitlist', badge: 'Soon' },
+    { href: '/worlds/snow-park', label: 'Snow Park' },
     { href: '/my-nicco', label: 'My Nicco · manage booking' },
   ],
   buy: { label: 'Buy tickets', href: '/book' },
@@ -51,7 +50,7 @@ export const defaultHeader = {
 export const defaultFooter = {
   signupHeading: 'Get offers before everyone else.',
   columns: [
-    { heading: 'Tickets', links: [{ label: 'Day tickets', href: '/book' }, { label: 'Offers', href: '/offers' }, { label: 'Annual Fun Ticket', href: '/offers/annual-fun-ticket' }, { label: 'Manage booking', href: '/my-nicco' }] },
+    { heading: 'Tickets', links: [{ label: 'Day tickets', href: '/book' }, { label: 'Offers', href: '/offers' }, { label: 'Student offer', href: '/offers/student-offer' }, { label: 'Manage booking', href: '/my-nicco' }] },
     { heading: 'Worlds', links: [{ label: 'Dry Park', href: '/worlds/dry-park' }, { label: 'Wet-O-Wild', href: '/worlds/wet-o-wild' }, { label: 'Super Bowl', href: '/worlds/super-bowl' }, { label: 'Snow Park', href: '/worlds/snow-park' }] },
     {
       heading: 'Visit',
@@ -103,7 +102,7 @@ export function homeLayout(x: { slides: unknown[]; mosaic: Id[]; ticker: typeof 
     {
       blockType: 'ctaBand',
       heading: 'Your best day out starts here.',
-      body: 'Pick a date, show one QR at the gate and go. Little ones under 80 cm are free.',
+      body: 'Choose your ticket, book online and skip the ticket queue. Little ones under 80 cm are free.',
       tone: 'coral',
       primary: { label: 'Buy tickets', href: '/book' },
       secondary: { label: "See what's on", href: '/whats-on' },
@@ -120,8 +119,8 @@ export function aboutLayout(x: { slide: unknown }) {
     { blockType: 'faq', heading: 'Good to know' },
     {
       blockType: 'ctaBand',
-      heading: 'Your best day out starts here.',
-      body: 'Pick a date, show one QR at the gate and go. Little ones under 80 cm are free.',
+      heading: 'Our promise: every visit an experience worth remembering.',
+      body: 'Choose your ticket, book online and skip the ticket queue. Little ones under 80 cm are free.',
       tone: 'coral',
       primary: { label: 'Buy tickets', href: '/book' },
       secondary: { label: "See what's on", href: '/whats-on' },

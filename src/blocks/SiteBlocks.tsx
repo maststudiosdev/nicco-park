@@ -68,7 +68,7 @@ export function TickerSection({ block, t }: { block: BlockOf<'ticker'>; t: T }) 
   )
 }
 
-const TICKET_BAND: Record<string, string> = { dry: 'bg-dry text-white', meal: 'bg-coral text-white', pkg: 'bg-ink text-yellow' }
+const TICKET_BAND: Record<string, string> = { dry: 'bg-dry text-white', water: 'bg-wet text-white', snow: 'bg-snow text-white', two: 'bg-ink text-yellow', three: 'bg-coral text-white' }
 
 export async function TicketCardsSection({ block, lang, t, id }: { block: BlockOf<'ticketCards'>; lang: Lang; t: T; id: string }) {
   const all = await getTickets(lang)

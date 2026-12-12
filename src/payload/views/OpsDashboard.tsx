@@ -5,7 +5,7 @@ import { can } from '../access'
 import { campaignResults, recentLeads, recentOrders, redemptionsSummary, salesSummary, upcomingCapacity } from '@/ops/service'
 
 const rupees = (paise: number) => '₹' + Math.round(Number(paise) / 100).toLocaleString('en-IN')
-const PRODUCT: Record<string, string> = { dry: 'Dry Park Day', meal: 'Dry Park + Meal', pkg: 'Parks Package', bowl: 'Super Bowl lane', pool: 'Pool table', 'meal-extra': 'Combo meal' }
+const PRODUCT: Record<string, string> = { dry: 'Dry Park', water: 'Water Park', snow: 'Snow Park', two: 'Any Two Parks Combo', three: 'Three Parks Combo', pkg: 'Parks Package', bowl: 'Super Bowl lane', pool: 'Pool table', 'meal-extra': 'Combo meal' }
 const CROWD_COLOR: Record<string, string> = { plenty: '#20B464', filling: '#F5A300', few: '#E0452B', soldout: '#9AA3AD' }
 
 /**

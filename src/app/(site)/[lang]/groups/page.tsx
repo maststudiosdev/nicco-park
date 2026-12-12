@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getT(isLang(lang) ? lang : 'en')
   return {
     alternates: alternates('/groups', isLang(lang) ? lang : 'en'),
-  title: t('Groups & events'),
-  description: t('Office day-outs, school trips, birthdays, weddings and brand activations. Venues for 50 to 5,000 guests.'),
+  title: { absolute: t('Birthday Parties & Corporate Outings | Nicco Park') },
+  description: t('Plan birthdays, group celebrations and corporate outings at Nicco Park. Explore available venues and contact the team for event enquiries.'),
 }
 }
 

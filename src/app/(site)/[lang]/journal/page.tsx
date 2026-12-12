@@ -14,9 +14,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params
   const l: Lang = isLang(lang) ? lang : 'en'
   const t = await getT(l)
-  const title = t('Joyride Journal: Nicco Park guides and tips')
-  const description = t('Ticket prices, the best time to visit, Wet-O-Wild packing lists, school trips and bowling tips. Local guides to the best day out in Kolkata.')
-  return { title, description, alternates: alternates('/journal', l), openGraph: { title, description, type: 'website', url: absUrl('/journal', l) } }
+  const title = t('Things to Do in Kolkata | Nicco Park Guides & Ideas')
+  const description = t('Explore ideas for family outings, days with friends, birthdays and seasonal experiences at Nicco Park, Kolkata.')
+  return { title: { absolute: title }, description, alternates: alternates('/journal', l), openGraph: { title, description, type: 'website', url: absUrl('/journal', l) } }
 }
 
 export default async function JournalPage({ params }: Props) {

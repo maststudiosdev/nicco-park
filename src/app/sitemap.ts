@@ -12,7 +12,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [worlds, posts, offers, events, cmsPages] = await Promise.all([getWorlds(), getPosts(), getOffers(), getEvents(), getIndexablePageSlugs()])
   const pages: { path: string; priority: number; lastModified?: string }[] = [
     { path: '/', priority: 1 },
-    { path: '/book', priority: 0.9 },
     { path: '/offers', priority: 0.9 },
     { path: '/whats-on', priority: 0.8 },
     { path: '/plan', priority: 0.8 },

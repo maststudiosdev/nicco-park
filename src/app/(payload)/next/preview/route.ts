@@ -3,6 +3,7 @@ import { draftMode } from 'next/headers'
 import { redirect } from 'next/navigation'
 import type { NextRequest } from 'next/server'
 import { getPayload, type PayloadRequest } from 'payload'
+import { safePath } from '@/payload/guard'
 
 /**
  * Live preview entry point. The CMS opens /next/preview?path=/en/offers/x
@@ -11,9 +12,11 @@ import { getPayload, type PayloadRequest } from 'payload'
  */
 export async function GET(req: NextRequest): Promise<Response> {
   const { searchParams } = new URL(req.url)
-  const path = searchParams.get('path') || '/en'
-  if (searchParams.get('previewSecret') !== (process.env.PREVIEW_SECRET || '')) return new Response('Not allowed', { status: 403 })
-  if (!path.startsWith('/') || path.startsWith('//')) return new Response('Bad path', { status: 400 })
+  // Only ever to a page on this site (never "//other.site" or "/\\other.site").
+  const path = safePath(searchParams.get('path'))
+  const secret = process.env.PREVIEW_SECRET || ''
+  // Without a preview secret in production, preview stays off.
+  if ((!secret && process.env.NODE_ENV === 'production') || searchParams.get('previewSecret') !== secret) return new Response('Not allowed', { status: 403 })
 
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ req: req as unknown as PayloadRequest, headers: req.headers })

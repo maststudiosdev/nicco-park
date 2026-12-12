@@ -373,3 +373,50 @@ disk (back up `data/` nightly). For serverless hosting (Vercel), point
 `DATABASE_URL` / `OPS_DATABASE_URL` at **Turso** (libSQL), or switch the CMS
 to Postgres with `@payloadcms/db-postgres`; store uploads in S3/R2 with
 `@payloadcms/storage-s3`.
+
+
+## Selling tickets through tickets.niccoparks.com
+
+Until the ticketing API is connected, the website does not sell tickets itself. It helps a visitor choose a ticket, and every buy button opens that ticket's page on **tickets.niccoparks.com**, where they pick the date and number of visitors and pay.
+
+- **The switch:** Integrations → Ticketing → *How visitors buy* → "Send visitors to the ticketing site". The other choices bring back the website's own date picker, cart and payment page.
+- **Each ticket's links:** Tickets → open a ticket → *Booking page: standard price / student price / Fun Fest price*. Paste the product page address from the ticketing site. If a link is empty, the button opens the ticketing site's home page.
+- **Buttons you write yourself:** in any section, banner or offer, set the link to `/book?ticket=dry` or `/book?ticket=pkg` (add `&student=1` or `&offer=funfest` for those prices). The site turns it into the right ticketing-site page. A plain `/book` opens the ticket chooser on Tickets & offers.
+- **Offers:** an offer whose button is `/book?student=1` or `/book?offer=funfest` shows one button per ticket at that price.
+- **What is switched off:** the home page date picker and guest counter, the booking and payment pages, add-ons, online lane booking and the My Nicco booking screen. Old links to those pages are forwarded.
+- **Measuring:** each hand-over click is recorded (Operations → campaigns, and "begin checkout" in Google Analytics). Purchases happen on the ticketing site, so they can only be counted if the same tracking tags are installed there.
+
+
+## Security: before the site goes live
+
+The code protects itself where it can; these are the things only the server set-up can do.
+
+**In `.env` on the server**
+
+- `PAYLOAD_SECRET`: 32+ random characters (`openssl rand -hex 32`). The site will not start in production without a real one. Never reuse the value from a laptop or from a chat.
+- `PREVIEW_SECRET`: any random value. Without it, draft preview is off.
+- `NEXT_PUBLIC_SITE_URL`: the real `https://` address. Password-reset links, the login cookie's "https only" flag and the cross-site protection all come from it.
+- `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters): creates the first Admin on the first start. Sign in, then delete `ADMIN_PASSWORD` from the file. The public "create first user" screen is off on a live site.
+- `TRUSTED_PROXIES`: 1 behind Caddy or nginx; 2 if Cloudflare is also in front.
+- Keep `.env` out of git, zips and chat messages. File permissions: `chmod 600 .env`.
+
+**On the server**
+
+- Run the app behind a reverse proxy (Caddy or nginx) with HTTPS, and do not open the app's own port (3000) to the internet. The request limits rely on the proxy to report each visitor's address.
+- Turn on compression at the proxy (`encode gzip zstd` in Caddy).
+- Back up `data/cms.db`, `data/ops.db` and `public/media` every day, and keep the backups off the server. `data/ops.db` holds enquiries with names and phone numbers: restrict who can read it (`chmod 700 data`).
+- Keep the packages patched: run `pnpm audit --prod` monthly and after any Next.js or Payload security notice.
+
+**In the CMS**
+
+- Give each person their own account with the lowest role that works. Only Admins can see or change other people's accounts.
+- Passwords are 12+ characters. Accounts lock for 15 minutes after 8 wrong passwords; sessions end after 12 hours.
+- An API key acts as its account. Make a separate low-role account for each outside system, never an Admin key.
+- Webhooks must be public `https://` addresses and should have a secret.
+
+**What the code enforces**
+
+- Request limits per visitor on the public forms: enquiries 5 a minute and 30 an hour, chat 20 a minute, page tracking 120 a minute. Bodies over 16 KB are refused.
+- Security headers on every page; uploaded files can never run as pages.
+- Redirects after preview only go to pages on this site.
+- Staff logins cannot be used by requests coming from another website.

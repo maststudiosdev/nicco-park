@@ -238,7 +238,7 @@ export interface Page {
                    */
                   image?: (number | null) | Media;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹400".
+                   * Shown on the round sticker, e.g. "Tickets from ₹500".
                    */
                   price?: string | null;
                   cta: {
@@ -2229,7 +2229,7 @@ export interface Offer {
                      */
                     image?: (number | null) | Media;
                     /**
-                     * Shown on the round sticker, e.g. "Tickets from ₹400".
+                     * Shown on the round sticker, e.g. "Tickets from ₹500".
                      */
                     price?: string | null;
                     cta: {
@@ -4066,7 +4066,7 @@ export interface Offer {
 export interface Ticket {
   id: number;
   /**
-   * Short id used in links: dry, meal, pkg.
+   * Short id used in links: dry, pkg.
    */
   code: string;
   /**
@@ -4097,6 +4097,16 @@ export interface Ticket {
       }[]
     | null;
   fastTrack?: string | null;
+  /**
+   * This ticket on the official ticketing site. While booking is handed over (Integrations → Ticketing), every buy button for this ticket opens these pages.
+   */
+  bookUrl?: string | null;
+  studentUrl?: string | null;
+  funFestUrl?: string | null;
+  /**
+   * For "any N parks" combos: how many parks the guest picks when booking (Dry Park, Water Park, Snow Park). Leave empty for normal tickets.
+   */
+  choose?: number | null;
   /**
    * Lower numbers show first.
    */
@@ -4213,7 +4223,7 @@ export interface Event {
                      */
                     image?: (number | null) | Media;
                     /**
-                     * Shown on the round sticker, e.g. "Tickets from ₹400".
+                     * Shown on the round sticker, e.g. "Tickets from ₹500".
                      */
                     price?: string | null;
                     cta: {
@@ -6137,7 +6147,7 @@ export interface Section {
                    */
                   image?: (number | null) | Media;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹400".
+                   * Shown on the round sticker, e.g. "Tickets from ₹500".
                    */
                   price?: string | null;
                   cta: {
@@ -8168,7 +8178,7 @@ export interface World {
                    */
                   image?: (number | null) | Media;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹400".
+                   * Shown on the round sticker, e.g. "Tickets from ₹500".
                    */
                   price?: string | null;
                   cta: {
@@ -14501,6 +14511,10 @@ export interface TicketsSelect<T extends boolean = true> {
         id?: T;
       };
   fastTrack?: T;
+  bookUrl?: T;
+  studentUrl?: T;
+  funFestUrl?: T;
+  choose?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -17669,9 +17683,12 @@ export interface Tracking {
  */
 export interface Integration {
   id: number;
+  /**
+   * While visitors are sent to the ticketing site, the date picker, cart and payment pages on this site are switched off and every buy button opens the ticket's own booking page (set on each ticket).
+   */
   ticketingMode?: ('demo' | 'linkout' | 'semnox') | null;
   /**
-   * Used when "How visitors buy" is "Send visitors…".
+   * Used when "How visitors buy" is "Send visitors…": the fallback when a ticket has no booking page of its own, and where "My bookings" points.
    */
   bookingUrl?: string | null;
   bookingWindowDays?: number | null;

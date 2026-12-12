@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { media } from '@/content/media'
 import { useCart } from '@/lib/booking/cart-context'
+import { priceCart, ticketLabel } from '@/lib/booking/pricing'
 import { useLang } from '@/i18n/LangProvider'
 import { dateLongL, dateShortL, weekdayShort } from '@/i18n/translate'
 import { addDays, fromISODate, inr, startOfToday } from '@/lib/format'
@@ -18,7 +19,7 @@ const avail = (d: Date) =>
  * browser session if they just booked, otherwise a sample account.
  */
 export function Account() {
-  const { order } = useCart()
+  const { order, catalog } = useCart()
   const { lang, t } = useLang()
   const [today, setToday] = useState<Date | null>(null)
   const [offset, setOffset] = useState(4)
@@ -39,7 +40,7 @@ export function Account() {
   const visit = today ? addDays(today, offset) : null
   const name = order?.contact.name.split(' ')[0] || 'Ananya'
   const bookingId = order?.bookingId || 'NP-4K7Q2X'
-  const ticketLine = order ? `${t(order.cart.ticket === 'pkg' ? 'Parks Package' : order.cart.ticket === 'meal' ? 'Dry Park + Meal' : 'Dry Park Day')} × ${order.cart.guests}` : `${t('Parks Package')} × 2`
+  const ticketLine = order ? `${ticketLabel(priceCart(order.cart, catalog), t)} × ${order.cart.guests}` : `${t('Parks Package')} × 2`
   const little = order ? order.cart.littleOnes : 1
 
   return (
@@ -147,11 +148,11 @@ export function Account() {
           <div className="relative flex flex-col items-center gap-3 rounded-[24px] bg-yellow p-5 md:p-7">
             <QrCode label={t("Entry QR code")} seed={3} className="w-full max-w-[220px]" />
             <p className="text-lg font-bold">{t("Scan at any gate")}</p>
-            <p className="border-t-2 border-dashed border-ink/40 pt-3 text-center text-[15px]">{t("One QR for the whole group: rides, Wet-O-Wild and your Super Bowl lane.")}</p>
+            <p className="border-t-2 border-dashed border-ink/40 pt-3 text-center text-[15px]">{t("Show this with a valid ID at the Online Booking Counter to collect your wristbands.")}</p>
           </div>
         </section>
 
-        <section aria-label={t("Game card, pass and waitlist")} className="mt-4 grid gap-4 md:grid-cols-3">
+        <section aria-label={t("Game card, pass and Snow Park")} className="mt-4 grid gap-4 md:grid-cols-3">
           <div className="rounded-[24px] bg-bowl p-5 text-white md:p-7">
             <h2 className="display text-[32px]">{t("Game card")}</h2>
             <p className="mt-2 text-[#E2D3FF]">{t("Your phone is your game card at Super Bowl. Tap to play coin games and air hockey.")}</p>
@@ -169,21 +170,18 @@ export function Account() {
             <p className="mt-3 text-sm text-[#E2D3FF]">{t("Topped up by UPI in seconds. Works on your existing RFID card too.")}</p>
           </div>
           <div className="rounded-[24px] bg-white p-5 md:p-7">
-            <h2 className="display text-[32px]">{t("Annual Fun Ticket")}</h2>
-            <p className="mt-2 text-muted">{t("You've visited 3 times this year. Regulars save with one pass for the Dry Park and Wet-O-Wild.")}</p>
-            <div aria-hidden="true" className="mt-4 grid grid-cols-4 gap-1.5">
-              {[1, 1, 1, 0].map((v, i) => (
-                <span key={i} className={'h-2 rounded-full ' + (v ? 'bg-dry' : 'bg-line')} />
-              ))}
-            </div>
-            <SiteLink href="/offers" className="mt-4 inline-flex min-h-12 items-center rounded-xl border-2 border-ink px-4 font-bold">
-              {t("See the pass")}
+            <h2 className="display text-[32px]">{t("Student offer")}</h2>
+            <p className="mt-2 text-muted">{t("Students save 20% on Dry Park and the Parks Package with a student ID card.")}</p>
+            <SiteLink href="/offers/student-offer" className="mt-4 inline-flex min-h-12 items-center rounded-xl border-2 border-ink px-4 font-bold">
+              {t("See the offer")}
             </SiteLink>
           </div>
           <div className="rounded-[24px] bg-snow-soft p-5 text-snow-ink md:p-7">
             <h2 className="display text-[32px]">{t("Snow Park")}</h2>
-            <p className="mt-2">{t("You're on the waitlist. Members hear about the opening date and early-bird slots first.")}</p>
-            <span className="mt-4 inline-block rounded-full bg-snow px-3 py-1.5 text-sm font-bold text-white">{t("On the list")}</span>
+            <p className="mt-2">{t("Snow Park tickets aren’t sold online yet.")}</p>
+            <SiteLink href="/worlds/snow-park" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-snow px-4 font-bold text-white">
+              {t("See Snow Park")}
+            </SiteLink>
           </div>
         </section>
 

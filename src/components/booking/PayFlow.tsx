@@ -6,6 +6,7 @@ import { media } from '@/content/media'
 import { ecommerce, gaEvent, type Item, setUserData } from '@/lib/analytics'
 import { attribution, track } from '@/lib/attribution'
 import { provider, useCart } from '@/lib/booking/cart-context'
+import { ticketLabel } from '@/lib/booking/pricing'
 import type { Contact, PaymentMethod } from '@/lib/booking/types'
 import { useLang } from '@/i18n/LangProvider'
 import { useSiteData } from '@/lib/site-data'
@@ -89,7 +90,7 @@ export function PayFlow() {
               <h1 id="ok-h" className="display mt-4 text-[clamp(40px,8vw,84px)] leading-[0.9]">
                 {t("You're going to Nicco Park!")}
               </h1>
-              <p className="mt-4 max-w-[520px] text-lg text-subtle">{t("One QR lets your whole group in. Show it at the gate, no counter or wristband queue.")}</p>
+              <p className="mt-4 max-w-[520px] text-lg text-subtle">{t("Show this confirmation with a valid ID at the Online Booking Counter near the Main Gate to collect your wristbands.")}</p>
               {/* One per row on phones, so long Bengali/Hindi labels never squeeze into three lines. */}
               <div className="mt-6 grid gap-2 min-[480px]:grid-cols-2 sm:flex sm:flex-wrap">
                 {[
@@ -180,7 +181,7 @@ export function PayFlow() {
                 <dd className="font-bold">{date ? dateLongL(lang, date) : t('No date picked')}</dd>
               </div>
               <div className="flex flex-wrap justify-between gap-2">
-                <dt className="text-muted">{t(priced.ticket.name)}</dt>
+                <dt className="text-muted">{ticketLabel(priced, t)}</dt>
                 <dd className="font-bold">× {cart.guests}</dd>
               </div>
               <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-2">
@@ -225,7 +226,7 @@ export function PayFlow() {
               </h2>
               <div className="flex justify-between gap-2">
                 <span>
-                  {t(priced.ticket.name)} × {cart.guests}
+                  {ticketLabel(priced, t)} × {cart.guests}
                 </span>
                 <strong>{inr(priced.ticketsTotal)}</strong>
               </div>

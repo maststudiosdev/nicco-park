@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [t, page] = await Promise.all([getT(lang), getPage('home', lang)])
   return {
     alternates: alternates('/', lang),
-    title: { absolute: page?.meta?.title || `Nicco Park — ${t('Ride. Splash. Strike.')}` },
-    description: page?.meta?.description || t("Kolkata's biggest day out: the Dry Park, Wet-O-Wild water park, Super Bowl bowling and, soon, Snow Park. Book tickets online from ₹400."),
+    title: { absolute: page?.meta?.title || t('Nicco Park Kolkata | Amusement, Water & Snow Park') },
+    description: page?.meta?.description || t('Discover Nicco Park, Kolkata’s 40-acre amusement destination. Enjoy thrilling rides, water slides, Snow Park adventures, bowling and family fun. Plan your visit.'),
     ...pageMetadata(page?.meta),
   }
 }

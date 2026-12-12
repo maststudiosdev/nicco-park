@@ -1,3 +1,4 @@
+import { BuyButtons, HandoverNote } from '@/components/booking/BuyButtons'
 import { CalendarDays, Clock, Tag, Ticket } from 'lucide-react'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { ShareButtons } from '@/components/ui/ShareButtons'
@@ -95,15 +96,14 @@ export async function Landing({
               )}
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <SiteLink
+              <BuyButtons
                 href={href}
-                data-track="cta"
+                label={label}
+                track="cta"
                 className="inline-flex min-h-15 items-center gap-2.5 rounded-2xl bg-yellow px-7 text-lg font-bold text-ink shadow-[6px_6px_0_0_var(--ink)] transition hover:-translate-y-0.5 motion-reduce:transform-none"
-              >
-                <Ticket size={20} aria-hidden="true" />
-                {t(label)}
-              </SiteLink>
+              />
             </div>
+            <HandoverNote className={'mt-3 text-sm ' + tone.muted} />
             <ShareButtons title={t(variant.headline)} dark={tone.dark} className="mt-6" />
           </div>
           <div className="relative">

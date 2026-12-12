@@ -24,9 +24,11 @@ let rules: { at: number; map: Map<string, Rule> } | null = null
 async function redirectFor(req: NextRequest): Promise<Rule | undefined> {
   if (!rules || Date.now() - rules.at > 60_000) {
     try {
-      const r = await fetch(new URL('/api/cms/redirects', req.url), { headers: { 'x-np-internal': '1' } })
+      // Always ask this server itself. Building the address from the request would let a
+      // forged Host header make the site load (and cache) someone else's redirect list.
+      const r = await fetch(`${self(req)}/api/cms/redirects`, { headers: { 'x-np-internal': '1' }, redirect: 'error' })
       const list = r.ok ? ((await r.json()) as Rule[]) : []
-      rules = { at: Date.now(), map: new Map(list.map((x) => [norm(x.from), x])) }
+      rules = { at: Date.now(), map: new Map(list.filter(okRule).map((x) => [norm(x.from), x])) }
     } catch {
       rules = { at: Date.now(), map: rules?.map ?? new Map() }
     }
@@ -34,6 +36,10 @@ async function redirectFor(req: NextRequest): Promise<Rule | undefined> {
   const p = norm(req.nextUrl.pathname)
   return rules.map.get(p) ?? rules.map.get(p.replace(/^\/(en|bn|hi)(?=\/|$)/, '') || '/')
 }
+/** This server's own address, for calls it makes to itself. */
+const self = (req: NextRequest) => (process.env.INTERNAL_URL || `http://127.0.0.1:${process.env.PORT || (/^\d{2,5}$/.test(req.nextUrl.port) ? req.nextUrl.port : 3000)}`).replace(/\/$/, '')
+/** A redirect may go to a page on this site, or to a full https address. */
+const okRule = (r: Rule) => typeof r?.from === 'string' && typeof r?.to === 'string' && (/^\/(?![/\\])/.test(r.to) || /^https:\/\//.test(r.to))
 const norm = (p: string) => {
   try {
     p = decodeURI(p)

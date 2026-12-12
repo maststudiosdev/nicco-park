@@ -4,27 +4,22 @@ import type { Extra, Ticket } from './types'
 export const tickets: Ticket[] = [
   {
     id: 'dry',
-    name: 'Dry Park Day',
+    name: 'Entry + Dry Park All Rides',
     shortName: 'Dry Park',
     price: 500,
     studentPrice: 400,
     funFestPrice: 425,
-    summary: 'Entry + 16 rides',
+    summary: 'Entry + 29 Dry Park rides',
     description:
-      '16 rides included: Moon Racker, Pirate Ship, Spider Wheel, Toy Train, Mirror Maze and more. Fast Track entry at the gate.',
-    includes: ['Entry + 16 rides, incl. Moon Racker and Pirate Ship', 'Fast Track entry at the gate'],
-    excludes: ['Wet-O-Wild, Bull Ride, games'],
-    fastTrack: 'Fast Track entry at the gate',
-  },
-  {
-    id: 'meal',
-    name: 'Dry Park + Meal',
-    shortName: 'Dry Park + Meal',
-    price: 750,
-    summary: 'Entry + 16 rides + Chinese combo',
-    description: 'Everything in Dry Park Day, plus a Chinese combo meal, veg or non-veg.',
-    includes: ['Entry + 16 rides', 'Chinese combo meal, veg or non-veg'],
-    excludes: ['Wet-O-Wild'],
+      'Fast Track entry plus 29 rides and attractions, from the Cyclone and the Skyloop to the Toy Train. Wet-O-Wild is not included.',
+    includes: ['Entry + 29 rides and attractions', 'Cyclone, Skyloop, Sky Diver and Shoot the Bhoot included', 'Fast Track entry'],
+    excludes: ['Wet-O-Wild Water Park', 'Bull Ride, Game Zone and Fun Games'],
+    fastTrack: 'Fast Track entry',
+    links: {
+      standard: 'https://tickets.niccoparks.com/product/fast-track-entry-dry-park-all-rides/',
+      student: 'https://tickets.niccoparks.com/product/student-offer-entry-only/',
+      funFest: 'https://tickets.niccoparks.com/product/fun-fest-entry-dry-park-all-rides/',
+    },
   },
   {
     id: 'pkg',
@@ -34,15 +29,17 @@ export const tickets: Ticket[] = [
     studentPrice: 1040,
     funFestPrice: 1105,
     popular: true,
-    summary: 'All dry rides + Wet-O-Wild',
+    summary: 'Dry Park rides + Wet-O-Wild',
     description:
-      'Every Dry Park ride plus a full day at Wet-O-Wild. Fast Track on Sky Loop, Sky Diver, Striking Car, Cable Car and River Cave.',
-    includes: [
-      'Every Dry Park ride',
-      'Full day at Wet-O-Wild',
-      'Fast Track: gate, Sky Loop, Sky Diver, Striking Car, Cable Car, River Cave',
-    ],
-    excludes: ['Bull Ride, Shoot the Bhoot, VR theatre, games'],
+      'Fast Track entry, the Dry Park rides and Wet-O-Wild Water Park with its rides. Last entry with the Parks Package is 5 PM.',
+    includes: ['Entry + the Dry Park rides', 'Wet-O-Wild Water Park and its rides', 'Fast Track entry'],
+    excludes: ['Bull Ride, Game Zone and Fun Games', 'Super Bowl, food, lockers, towels and swimwear'],
+    fastTrack: 'Fast Track entry',
+    links: {
+      standard: 'https://tickets.niccoparks.com/product/fast-track-parks-package/',
+      student: 'https://tickets.niccoparks.com/product/student-offer-parks-package/',
+      funFest: 'https://tickets.niccoparks.com/product/fun-fest-parks-package/',
+    },
   },
 ]
 

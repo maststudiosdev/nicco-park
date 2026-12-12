@@ -18,3 +18,8 @@ export function useSiteData() {
   if (!v) throw new Error('useSiteData must be used inside <SiteDataProvider>')
   return v
 }
+
+/** Same data, or null outside the provider (shared link components render in both places). */
+export function useSiteDataOptional() {
+  return useContext(Ctx)
+}

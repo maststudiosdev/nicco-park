@@ -19,7 +19,7 @@ export async function GET() {
     `- Address: ${s.address.join(', ')}`,
     s.phone.display ? `- Phone: ${s.phone.display}` : '',
     s.todayHours ? `- Usual hours: ${s.todayHours}` : '',
-    `- Buy tickets online: ${absUrl('/book', 'en')} (also in Bengali: ${absUrl('/book', 'bn')}, Hindi: ${absUrl('/book', 'hi')})`,
+    `- Tickets and prices: ${absUrl('/offers', 'en')} (also in Bengali: ${absUrl('/offers', 'bn')}, Hindi: ${absUrl('/offers', 'hi')}). Tickets are booked on https://tickets.niccoparks.com`,
     s.officialChannels ? `- ${s.officialChannels}` : '',
     '',
     '## Tickets (per person, INR, taxes included)',

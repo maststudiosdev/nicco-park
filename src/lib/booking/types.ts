@@ -14,6 +14,8 @@ export type LaneSlot = { time: string; lanesLeft: number }
 export type Cart = {
   date: string | null
   ticket: Ticket['id']
+  /** Parks picked for a "choose N" combo ticket (ids from PARKS). */
+  parks?: string[]
   guests: number
   littleOnes: number
   student: boolean

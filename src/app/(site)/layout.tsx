@@ -3,9 +3,9 @@ import { bricolage, hind, hindDeva, instrument } from '@/fonts/fonts'
 import '@/styles/globals.css'
 
 export const metadata: Metadata = {
-  title: { default: 'Nicco Park — Ride. Splash. Strike.', template: '%s · Nicco Park' },
+  title: { default: 'Nicco Park Kolkata | Amusement, Water & Snow Park', template: '%s · Nicco Park' },
   description:
-    "Kolkata's biggest day out: the Dry Park, Wet-O-Wild water park, Super Bowl bowling and, soon, Snow Park. Book tickets online from ₹400.",
+    'Discover Nicco Park, Kolkata’s 40-acre amusement destination. Enjoy thrilling rides, water slides, Snow Park adventures, bowling and family fun. Plan your visit.',
   icons: { icon: '/images/logo.png' },
 }
 
