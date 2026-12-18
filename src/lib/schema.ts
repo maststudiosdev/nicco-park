@@ -15,7 +15,7 @@ export async function parkSchema(lang: Lang, t: T) {
   const park = `${SITE_URL}/#park`
   const pin = s.address.join(' ').match(/\b\d{3}\s?\d{3}\b/)?.[0]?.replace(/\s/g, '')
   const sameAs = [...s.sameAs, ...s.socials.map((x) => x.href)].filter((u) => /^https:\/\//.test(u))
-  const prices = tickets.map((tk) => tk.price).filter((p) => p > 0)
+  const prices = tickets.flatMap((tk) => [tk.price, tk.onlinePrice ?? tk.price]).filter((p) => p > 0)
   return [
     {
       '@context': 'https://schema.org',
@@ -62,9 +62,10 @@ export async function parkSchema(lang: Lang, t: T) {
       makesOffer: tickets.map((tk) => ({
         '@type': 'Offer',
         name: t(tk.name),
-        price: tk.price,
+        price: tk.onlinePrice ?? tk.price,
         priceCurrency: 'INR',
-        url: absUrl(`/book?ticket=${tk.id}`, lang),
+        // The ticket's own page on the ticketing site when it has one, otherwise the ticket chooser here.
+        url: tk.links?.standard || absUrl('/offers', lang),
         availability: 'https://schema.org/InStock',
         seller: { '@id': org },
       })),

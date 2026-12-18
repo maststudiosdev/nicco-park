@@ -3,6 +3,7 @@
  * spotlight, visitor quotes, logo strip, map, spacer, rides, venues and
  * custom embeds.
  */
+import { BuyButtons } from '@/components/booking/BuyButtons'
 import {
   Accessibility,
   ArrowRight,
@@ -168,10 +169,7 @@ export async function OfferSpotlightSection({ block, lang, t, id }: { block: Blo
   const title = block.heading ? t(block.heading) : t(offer.name)
   const buttons = (
     <div className="flex flex-wrap items-center gap-3">
-      <SiteLink href={offer.cta.href} className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-yellow px-6 font-bold text-ink shadow-[4px_4px_0_0_var(--ink)]">
-        <Ticket size={18} aria-hidden="true" />
-        {t(offer.cta.label)}
-      </SiteLink>
+      <BuyButtons href={offer.cta.href} label={offer.cta.label} className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-yellow px-6 font-bold text-ink shadow-[4px_4px_0_0_var(--ink)]" />
       {offer.hasLanding && (
         <SiteLink href={href} className="inline-flex min-h-12 items-center font-bold underline underline-offset-4">
           {t('Offer details')}

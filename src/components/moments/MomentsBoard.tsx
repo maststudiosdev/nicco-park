@@ -9,7 +9,7 @@ import { SiteLink } from '../ui/SiteLink'
 
 const WORLD = { dry: { name: 'Dry Park', c: 'bg-dry' }, wet: { name: 'Wet-O-Wild', c: 'bg-wet' }, bowl: { name: 'Super Bowl', c: 'bg-bowl' } }
 const RIDES: Record<string, string[]> = {
-  'Wet-O-Wild': ['Crazy River', 'Tornado Funnel', 'Wave Pool', 'Rain Dance', 'Pirates Bay'],
+  'Wet-O-Wild': ['Crazy River', 'Tornado Funnel', 'Wave Pool', 'Rain Dance', 'Pirate Bay'],
   'Dry Park': ['Cyclone', 'Sky Diver', 'Pirate Ship', 'Toy Train', 'Eiffel Tower'],
   'Super Bowl': ['Bowling lanes', 'Pool tables', 'Air hockey'],
 }

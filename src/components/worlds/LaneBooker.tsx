@@ -6,10 +6,12 @@ import { withLang } from '@/i18n/config'
 import { useLang } from '@/i18n/LangProvider'
 import { useSiteData } from '@/lib/site-data'
 import { useCart } from '@/lib/booking/cart-context'
+import { Phone } from 'lucide-react'
 import { staticHref } from '../ui/SiteLink'
 
 export function LaneBooker() {
-  const { laneTimes } = useSiteData().catalog
+  const site = useSiteData()
+  const { laneTimes } = site.catalog
   const router = useRouter()
   const { setCart } = useCart()
   const { lang, t } = useLang()
@@ -20,6 +22,18 @@ export function LaneBooker() {
     if (process.env.NEXT_PUBLIC_STATIC === '1') window.location.href = staticHref(href)
     else router.push(href)
   }
+  // The ticketing site doesn't sell lanes, so while booking is handed over this explains how to get one.
+  if (site.ticketing.mode === 'linkout')
+    return (
+      <div id="lane" className="flex scroll-mt-32 flex-col gap-4 rounded-[24px] bg-bowl-soft p-5 md:rounded-[28px] md:p-8">
+        <h2 className="display text-[32px] md:text-[40px]">{t('Getting a lane')}</h2>
+        <p className="text-lg text-[#3D2272]">{t('Lanes aren’t booked online at the moment. Come to the Super Bowl counter, or call us to ask about a lane. Entry, games and pool are paid at the counter.')}</p>
+        <a href={`tel:${site.settings.phone.tel}`} className="inline-flex min-h-14 items-center justify-center gap-2 self-start rounded-2xl bg-bowl px-6 font-bold text-white">
+          <Phone size={18} aria-hidden="true" />
+          {t('Call {phone}', { phone: site.settings.phone.display })}
+        </a>
+      </div>
+    )
   return (
     <div id="lane" className="flex scroll-mt-32 flex-col gap-4 rounded-[24px] bg-bowl-soft p-5 md:rounded-[28px] md:p-8">
       <h2 className="display text-[32px] md:text-[40px]">{t("Book a lane")}</h2>

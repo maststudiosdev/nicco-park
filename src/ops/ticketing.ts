@@ -15,8 +15,8 @@ export async function ticketingSettings(payload: Payload): Promise<TicketingSett
     g = (await payload.findGlobal({ slug: 'integrations', depth: 0, overrideAccess: true })) as unknown as Record<string, unknown>
   } catch {}
   const envMode = process.env.TICKETING_MODE
-  const mode = (['demo', 'linkout', 'semnox'].includes(envMode ?? '') ? envMode : g.ticketingMode ?? 'demo') as TicketingMode
-  const url = typeof g.bookingUrl === 'string' && /^https:\/\//.test(g.bookingUrl) ? g.bookingUrl : 'https://bookings.niccoparks.com'
+  const mode = (['demo', 'linkout', 'semnox'].includes(envMode ?? '') ? envMode : g.ticketingMode ?? 'linkout') as TicketingMode
+  const url = typeof g.bookingUrl === 'string' && /^https:\/\//.test(g.bookingUrl) ? g.bookingUrl : 'https://tickets.niccoparks.com'
   return { mode, bookingUrl: url, semnox: (g.semnox as SemnoxSettings) ?? {} }
 }
 

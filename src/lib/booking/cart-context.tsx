@@ -7,7 +7,7 @@ import { mockProvider } from './mock'
 import { defaultCart, priceCart, type Catalog } from './pricing'
 import type { BookingProvider, Cart, Order } from './types'
 
-const CART_KEY = 'np-cart-v1'
+const CART_KEY = 'np-cart-v3'
 const ORDER_KEY = 'np-order-v1'
 
 /**

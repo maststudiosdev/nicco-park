@@ -27,7 +27,7 @@ export const AREAS = [
   { value: 'leads', label: 'Leads & enquiries' },
   { value: 'ops', label: 'Operations dashboard (sales, scans, A/B results)' },
   { value: 'integrations', label: 'Integrations, API keys, webhooks, email, chat' },
-  { value: 'users', label: 'Staff accounts & roles' },
+  { value: 'users', label: 'Roles (staff accounts themselves are for Admins only)' },
 ] as const
 export type Area = (typeof AREAS)[number]['value']
 

@@ -71,6 +71,9 @@ const paise = (rupees: number) => Math.round(rupees * 100)
 /** Amusement park admission: 18% GST, prices shown inclusive. */
 const taxOf = (inclusivePaise: number) => Math.round(inclusivePaise - inclusivePaise / 1.18)
 
+/** A problem with what the visitor sent (safe to show them). Anything else is a server fault. */
+export class OrderError extends Error {}
+
 export type CreateOrderInput = {
   idempotencyKey?: string
   cart: Cart
@@ -94,8 +97,17 @@ export async function createOrder(input: CreateOrderInput, catalog: Catalog) {
   if (existing[0]) return { bookingId: existing[0].booking_ref, total: Number(existing[0].total) / 100, duplicate: true }
 
   const { cart, contact } = input
-  if (!cart.date) throw new Error('A visit date is required')
-  if (!contact.name?.trim() || contact.mobile.replace(/\D/g, '').length < 10) throw new Error('Name and a 10-digit mobile are required')
+  if (!cart || typeof cart !== 'object' || !contact || typeof contact !== 'object') throw new OrderError('Booking details are missing')
+  if (typeof cart.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(cart.date)) throw new OrderError('A visit date is required')
+  if (typeof contact.name !== 'string' || typeof contact.mobile !== 'string' || !contact.name.trim() || contact.mobile.replace(/\D/g, '').length < 10) throw new OrderError('Name and a 10-digit mobile are required')
+  if (!Number.isInteger(cart.guests) || cart.guests < 1 || cart.guests > 50) throw new OrderError('Choose between 1 and 50 guests')
+  if (!Number.isInteger(cart.littleOnes ?? 0) || (cart.littleOnes ?? 0) < 0 || (cart.littleOnes ?? 0) > 50) throw new OrderError('Check the number of little ones')
+  for (const k of ['bowl', 'pool', 'meal'] as const) {
+    const n = cart.extras?.[k] ?? 0
+    if (!Number.isInteger(n) || n < 0 || n > 50) throw new OrderError('Check the add-ons')
+  }
+  contact.name = contact.name.trim().slice(0, 120)
+  if (contact.email !== undefined && (typeof contact.email !== 'string' || contact.email.length > 200)) contact.email = undefined
   const priced = priceCart(cart, catalog)
   const at = input.createdAt || nowISO()
   const status = input.status || 'confirmed'
@@ -123,8 +135,8 @@ export async function createOrder(input: CreateOrderInput, catalog: Catalog) {
       a.utmFirst ? JSON.stringify(a.utmFirst) : null, a.utmLast ? JSON.stringify(a.utmLast) : null, input.lang ?? null, at, at,
     ],
   )
-  await run(`INSERT INTO order_lines (order_id, kind, product_code, unit_type, qty, unit_price, discount) VALUES (?,?,?,?,?,?,?)`, [
-    id, 'ticket', priced.ticket.id, cart.student ? 'student' : 'standard', cart.guests, paise(priced.unit), paise(priced.saving),
+  await run(`INSERT INTO order_lines (order_id, kind, product_code, unit_type, qty, unit_price, discount, slot) VALUES (?,?,?,?,?,?,?,?)`, [
+    id, 'ticket', priced.ticket.id, cart.student && priced.ticket.studentPrice ? 'student' : 'standard', cart.guests, paise(priced.unit), paise(priced.saving), priced.parks.join('+') || null,
   ])
   if (cart.littleOnes > 0) {
     await run(`INSERT INTO order_lines (order_id, kind, product_code, unit_type, qty, unit_price) VALUES (?,?,?,?,?,0)`, [id, 'ticket', priced.ticket.id, 'child_free', cart.littleOnes])

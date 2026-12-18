@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS order_lines (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   order_id TEXT NOT NULL,
   kind TEXT NOT NULL,            -- ticket | extra
-  product_code TEXT NOT NULL,    -- dry | meal | pkg | bowl | pool | meal
+  product_code TEXT NOT NULL,    -- dry | water | snow | two | three | bowl | pool | meal (slot = parks picked for a combo, or the lane time)
   unit_type TEXT NOT NULL,       -- standard | student | child_free
   qty INTEGER NOT NULL, unit_price INTEGER NOT NULL, discount INTEGER NOT NULL DEFAULT 0, tax_rate REAL NOT NULL DEFAULT 0.18,
   slot TEXT

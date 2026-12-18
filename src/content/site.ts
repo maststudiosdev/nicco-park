@@ -2,10 +2,21 @@ import type { SiteSettings } from './types'
 
 export const siteSettings: SiteSettings = {
   name: 'Nicco Park',
-  legalName: 'Nicco Parks & Resorts Ltd',
+  legalName: 'Nicco Parks & Resorts Limited',
+  companyLine: 'A Joint Sector Company with GoWB (WBIDC & WBTDC)',
   tagline: 'Ride. Splash. Strike.',
-  address: ['Jheel Meel, Sector IV, Salt Lake City', 'Kolkata 700 106'],
-  phone: { display: '1800 2020 080', tel: '18002020080' },
+  address: ['Jheel Meel, Sector IV, Salt Lake City', 'Kolkata – 700 106, West Bengal, India'],
+  phone: { display: '033 6521 5509', tel: '+913365215509' },
+  // As on niccoparks.com (footer, December 2026).
+  phones: [
+    { display: '033 6521 5509', tel: '+913365215509' },
+    { display: '033 6521 5549', tel: '+913365215549' },
+    { display: '033 6521 5564', tel: '+913365215564' },
+    { display: '75960 46221', tel: '+917596046221' },
+  ],
+  email: 'niccopark@niccoparks.com',
+  cin: 'L92419WB1989PLC046487',
+  gstn: '19AABCN4597M1ZQ',
   // TO CONFIRM: the park's WhatsApp Business number. Until it is set, every
   // "WhatsApp us" button opens the phone dialer instead (see lib/cms.ts).
   whatsapp: '',
@@ -13,14 +24,16 @@ export const siteSettings: SiteSettings = {
   hours: [
     { label: 'Gates & ticket counters', value: '10:30 AM – 6:45 PM', tone: 'dry' },
     { label: 'Dry Park rides', value: '10:45 AM – 7:30 PM', tone: 'dry' },
-    { label: 'Wet-O-Wild (last entry 5 PM)', value: '11:00 AM – 6:00 PM', tone: 'wet' },
-    { label: 'Super Bowl (weekends till 10)', value: '1:00 – 9:00 PM', tone: 'bowl' },
+    { label: 'Wet-O-Wild (last entry 4 PM)', value: '11:00 AM – 5:00 PM', tone: 'wet' },
+    // Session length from niccoparks.com; hours from the park's District listing. Slot times: see snowSlots.
+    { label: 'Snow Park (45-minute sessions)', value: '11:00 AM – 7:45 PM', tone: 'snow' },
+    { label: 'Super Bowl', value: '1:00 – 9:00 PM', tone: 'bowl' },
     { label: 'Food court', value: '11:00 AM – 8:00 PM', tone: 'neutral' },
   ],
   alerts: [
     {
-      title: 'Lazy River closed today',
-      detail: 'Lazy River is closed for maintenance. Every other ride is running.',
+      title: 'Three rides closed for maintenance',
+      detail: 'Lazy River, Spider Wheel and Moon Raker are closed for scheduled maintenance. Every other ride is running.',
       href: '/plan#status',
     },
   ],
@@ -42,5 +55,7 @@ export const siteSettings: SiteSettings = {
     { label: '4.4 on District from 6,900+ ratings', icon: 'star' },
     { label: 'Buy only from official channels, never from touts at the gate', icon: 'ban' },
   ],
+  // Snow Park session start times, e.g. '11:00 AM'. Empty until the park's show-timings board is entered.
+  snowSlots: [],
   officialChannels: 'Official tickets: this site, our gate and our partners District and Yatri Sathi.',
 }

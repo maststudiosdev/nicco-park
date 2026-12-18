@@ -1,48 +1,72 @@
 import { media } from './media'
 import type { Extra, Ticket } from './types'
 
+/**
+ * Prices as sold on tickets.niccoparks.com from 13 December 2026.
+ * `price` is the gate price; `onlinePrice` is what the ticket site charges
+ * (10% off online, the "Winter Masti" offer).
+ *
+ * `links.standard` is the ticket's own page on the ticket site. A ticket
+ * without one opens the ticket site's home page, where all five are listed.
+ */
 export const tickets: Ticket[] = [
   {
     id: 'dry',
-    name: 'Dry Park Day',
+    name: 'Dry Park',
     shortName: 'Dry Park',
-    price: 500,
-    studentPrice: 400,
-    funFestPrice: 425,
-    summary: 'Entry + 16 rides',
-    description:
-      '16 rides included: Moon Racker, Pirate Ship, Spider Wheel, Toy Train, Mirror Maze and more. Fast Track entry at the gate.',
-    includes: ['Entry + 16 rides, incl. Moon Racker and Pirate Ship', 'Fast Track entry at the gate'],
-    excludes: ['Wet-O-Wild, Bull Ride, games'],
-    fastTrack: 'Fast Track entry at the gate',
+    price: 700,
+    onlinePrice: 630,
+    summary: 'Entry + the Dry Park rides',
+    description: 'Entry to the amusement park and its rides and attractions, from the Cyclone and the Skyloop to the Toy Train.',
+    includes: ['Entry + the Dry Park rides and attractions', 'Cyclone, Skyloop and Sky Diver included'],
+    excludes: ['Water Park and Snow Park', 'Bull Ride, Game Zone and Fun Games'],
   },
   {
-    id: 'meal',
-    name: 'Dry Park + Meal',
-    shortName: 'Dry Park + Meal',
-    price: 750,
-    summary: 'Entry + 16 rides + Chinese combo',
-    description: 'Everything in Dry Park Day, plus a Chinese combo meal, veg or non-veg.',
-    includes: ['Entry + 16 rides', 'Chinese combo meal, veg or non-veg'],
-    excludes: ['Wet-O-Wild'],
+    id: 'water',
+    name: 'Water Park',
+    shortName: 'Water Park',
+    price: 700,
+    onlinePrice: 630,
+    summary: 'Wet-O-Wild: slides and pools',
+    description: 'Entry to the Wet-O-Wild Water Park, its slides and pools.',
+    includes: ['Entry to Wet-O-Wild Water Park', 'The slides, the wave pool and the splash zones'],
+    excludes: ['Dry Park rides and Snow Park', 'Lockers, towels and swimwear'],
   },
   {
-    id: 'pkg',
-    name: 'Parks Package',
-    shortName: 'Parks Package',
-    price: 1300,
-    studentPrice: 1040,
-    funFestPrice: 1105,
+    id: 'snow',
+    name: 'Snow Park',
+    shortName: 'Snow Park',
+    price: 600,
+    onlinePrice: 540,
+    summary: 'A 45-minute session in the snow',
+    description: 'A 45-minute session in the Snow Park, Kolkata’s indoor snow park.',
+    includes: ['One 45-minute Snow Park session'],
+    excludes: ['Dry Park rides and Water Park'],
+    links: { standard: 'https://tickets.niccoparks.com/product/snow-park/' },
+  },
+  {
+    id: 'two',
+    name: 'Any Two Parks Combo',
+    shortName: 'Any 2 Parks',
+    price: 1200,
+    onlinePrice: 1080,
     popular: true,
-    summary: 'All dry rides + Wet-O-Wild',
-    description:
-      'Every Dry Park ride plus a full day at Wet-O-Wild. Fast Track on Sky Loop, Sky Diver, Striking Car, Cable Car and River Cave.',
-    includes: [
-      'Every Dry Park ride',
-      'Full day at Wet-O-Wild',
-      'Fast Track: gate, Sky Loop, Sky Diver, Striking Car, Cable Car, River Cave',
-    ],
-    excludes: ['Bull Ride, Shoot the Bhoot, VR theatre, games'],
+    choose: 2,
+    summary: 'Any two of Dry Park, Water Park and Snow Park',
+    description: 'Choose any two of the Dry Park, Water Park and Snow Park. Saves up to ₹200 on single-park tickets.',
+    includes: ['Any two parks', 'Saves up to ₹200 on single-park tickets'],
+    excludes: ['Bull Ride, Game Zone and Fun Games'],
+  },
+  {
+    id: 'three',
+    name: 'Three Parks Combo',
+    shortName: 'All 3 Parks',
+    price: 1600,
+    onlinePrice: 1440,
+    summary: 'Dry Park + Water Park + Snow Park',
+    description: 'All three parks: Dry Park, Water Park and Snow Park. Saves ₹400 on single-park tickets.',
+    includes: ['Dry Park rides', 'Wet-O-Wild Water Park', 'A Snow Park session'],
+    excludes: ['Bull Ride, Game Zone and Fun Games'],
   },
 ]
 
@@ -81,4 +105,4 @@ export const bowlRates = [
 
 export const laneTimes = ['1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM', '8:00 PM']
 
-export const MIN_PRICE = 400
+export const MIN_PRICE = 540
