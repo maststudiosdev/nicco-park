@@ -21,6 +21,8 @@ export type Slide = {
   secondary?: { label: string; href: string }
   /** Use the "Ride. Splash. Strike." headline. */
   brand?: boolean
+  /** The image is a finished banner with its own text: show all of it, uncropped. */
+  artwork?: boolean
 }
 
 export const TONE: Record<Slide['tone'], { chip: string; wash: string; bar: string; bg: string; panel: string; text: string }> = {

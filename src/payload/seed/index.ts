@@ -148,6 +148,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
       name: tk.name,
       shortName: tk.shortName,
       price: tk.price,
+      onlinePrice: tk.onlinePrice,
       studentPrice: tk.studentPrice,
       funFestPrice: tk.funFestPrice,
       summary: tk.summary,
@@ -186,6 +187,8 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
       tabCta: w.tabCta,
       facts: w.facts,
       ridesTitle: w.ridesTitle,
+      // A world's video is only switched on when its file is really in public/.
+      video: w.video && fs.existsSync(path.join(process.cwd(), 'public', w.video)) ? w.video : undefined,
       order: i,
     })
   }
@@ -221,7 +224,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
     const image = await mediaId(OFFER_IMAGE[o.category])
     const variants = [{ key: 'a', name: 'Offer name as headline', weight: 50, headline: o.name, subhead: o.terms, image, tone: 'coral', ctaLabel: o.cta.label, ctaHref: o.cta.href }]
     // Two live offers start with an A/B test so the dashboard has something to show.
-    if (o.name === 'Student offer' || o.name === 'Fun Fest')
+    if (o.name === 'Winter Masti' || o.name === 'More parks, more savings')
       variants.push({ key: 'b', name: 'Deal as headline', weight: 50, headline: o.deal, subhead: o.terms, image, tone: 'yellow', ctaLabel: o.cta.label, ctaHref: o.cta.href })
     const offerDoc = await create('offers', {
       name: o.name,
@@ -245,7 +248,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
   for (const [i, e] of events.entries()) {
     const image = await mediaId(e.image)
     const kind = e.name.startsWith('Park closed') ? 'closure' : e.when === 'Every weekend' ? 'weekly' : 'seasonal'
-    const cta = kind === 'closure' ? { label: 'Plan your visit', href: '/plan' } : e.tone === 'bowl' ? { label: 'Lanes and rates', href: '/worlds/super-bowl#lane' } : { label: 'Book this', href: '/book' }
+    const cta = kind === 'closure' ? { label: 'Plan your visit', href: '/plan' } : e.tone === 'bowl' ? { label: 'Lanes and rates', href: '/worlds/super-bowl#lane' } : e.name.startsWith('Snow Park') ? { label: 'Book Snow Park', href: '/book?ticket=snow' } : { label: 'Book this', href: '/book' }
     const doc = await create('events', {
       name: e.name,
       slug: eventSlug(e.name),
@@ -304,6 +307,12 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
     address: siteSettings.address.map((line) => ({ line })),
     phoneDisplay: siteSettings.phone.display,
     phoneTel: siteSettings.phone.tel,
+    phones: siteSettings.phones,
+    email: siteSettings.email,
+    companyLine: siteSettings.companyLine,
+    cin: siteSettings.cin,
+    gstn: siteSettings.gstn,
+    snowSlots: siteSettings.snowSlots.map((time) => ({ time })),
     whatsapp: siteSettings.whatsapp,
     officialChannels: siteSettings.officialChannels,
     todayHours: siteSettings.todayHours,
@@ -314,14 +323,14 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
     socials: siteSettings.socials,
     defaultOgImage: await mediaId({ url: '/images/hero.jpg', alt: 'Aerial view of the park' }),
   })
-  await updateGlobal('header', { ...defaultHeader, announcements: [{ text: 'Fun Fest 15% off', href: '/offers/fun-fest', tone: 'yellow' }, { text: 'QR ticket on WhatsApp in seconds', href: '/book', tone: 'yellow' }] })
+  await updateGlobal('header', { ...defaultHeader, announcements: [{ text: 'Winter Masti: 10% off online', href: '/offers/winter-masti', tone: 'yellow' }, { text: 'Snow Park is open', href: '/worlds/snow-park', tone: 'yellow' }] })
   await updateGlobal('footer', defaultFooter)
   await updateGlobal('visit', { routes, food, tips })
   await updateGlobal('theme', { logo: await mediaId({ url: '/images/logo.png', alt: 'Nicco Park logo' }), favicon: await mediaId({ url: '/images/logo.png', alt: 'Nicco Park logo' }) })
   await updateGlobal('assistant', {
     enabled: true,
     provider: 'faq',
-    suggestions: [{ text: 'What are the opening hours?' }, { text: 'What does the Parks Package include?' }, { text: 'Do children need a ticket?' }, { text: 'Can I change my date?' }],
+    suggestions: [{ text: 'What are the opening hours?' }, { text: 'What are the ticket prices?' }, { text: 'Do children need a ticket?' }, { text: 'Can I change my date?' }],
   })
   await updateGlobal('bowling', { rates: bowlRates, laneTimes: laneTimes.map((time) => ({ time })) })
 
@@ -339,6 +348,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
       title: s.title,
       body: s.body,
       image: await mediaId(s.image),
+      artwork: !!s.artwork,
       price: s.price,
       cta: link(s.cta),
       secondary: link(s.secondary),

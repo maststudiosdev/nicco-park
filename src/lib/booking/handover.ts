@@ -31,9 +31,9 @@ export function parseBookHref(href: string): { ticket?: string; type: PriceType 
   return { ticket: q.get('ticket') ?? undefined, type }
 }
 
-/** The price a ticket sells at for a price type, if it has one. */
+/** The price a ticket sells at online for a price type, if it has one. */
 export function priceFor(tk: Ticket, type: PriceType) {
-  return type === 'student' ? tk.studentPrice : type === 'funFest' ? tk.funFestPrice : tk.price
+  return type === 'student' ? tk.studentPrice : type === 'funFest' ? tk.funFestPrice : (tk.onlinePrice ?? tk.price)
 }
 
 /** The ticketing-site page for a ticket, or null when the link should stay on this site. */

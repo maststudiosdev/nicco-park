@@ -25,9 +25,18 @@ export type SiteSettings = {
   tagline: string
   address: string[]
   phone: { display: string; tel: string }
+  /** Every public number, for the footer. The first is `phone`. */
+  phones: { display: string; tel: string }[]
+  email: string
+  /** Shown under the company name in the footer. */
+  companyLine: string
+  cin: string
+  gstn: string
   whatsapp: string
-  hours: { label: string; value: string; tone?: 'dry' | 'wet' | 'bowl' | 'neutral' }[]
+  hours: { label: string; value: string; tone?: 'dry' | 'wet' | 'bowl' | 'snow' | 'neutral' }[]
   todayHours: string
+  /** Snow Park session start times. */
+  snowSlots: string[]
   alerts: { title: string; detail: string; href?: string }[]
   socials: { label: 'Instagram' | 'Facebook' | 'YouTube' | 'X'; href: string }[]
   stats: { value: string; label: string }[]
@@ -40,7 +49,10 @@ export type Ticket = {
   id: 'dry' | 'water' | 'snow' | 'two' | 'three' | (string & {})
   name: string
   shortName: string
+  /** Gate price, ₹ per person. */
   price: number
+  /** Price on the ticket site when it is lower than the gate price. */
+  onlinePrice?: number
   studentPrice?: number
   funFestPrice?: number
   summary: string
@@ -93,6 +105,8 @@ export type World = {
   tabCta: { label: string; sub: string; href: string }
   facts: { k: string; v: string }[]
   ridesTitle?: string
+  /** A video shown on the world's page: a path under /public or a full https address. */
+  video?: string
   comingSoon?: boolean
 }
 

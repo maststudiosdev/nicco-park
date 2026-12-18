@@ -8,7 +8,8 @@ import { RideGrid } from '@/components/worlds/RideGrid'
 import { Waitlist } from '@/components/worlds/Waitlist'
 import type { WorldKey, WorldSlug } from '@/content/types'
 import { isLang, LANGS, type Lang } from '@/i18n/config'
-import { getBowlRates, getRides, getSnowPlans, getWorld, getWorlds, getT } from '@/lib/cms'
+import { getBowlRates, getRides, getSiteSettings, getSnowPlans, getWorld, getWorlds, getT } from '@/lib/cms'
+import { staticAsset } from '@/lib/static-path'
 import { alternates } from '@/lib/seo'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 
@@ -59,8 +60,10 @@ export default async function WorldPage({ params }: { params: Params }) {
   const t = await getT(lang as Lang)
   const world = await getWorld(slug as WorldSlug, lang as Lang)
   if (!world) notFound()
-  const [all, rides, rates, plans] = await Promise.all([getWorlds(lang as Lang), getRides(world.key, lang as Lang), getBowlRates(lang as Lang), getSnowPlans()])
+  const [all, rides, rates, plans, site] = await Promise.all([getWorlds(lang as Lang), getRides(world.key, lang as Lang), getBowlRates(lang as Lang), getSnowPlans(), getSiteSettings(lang as Lang)])
   const th = THEME[world.key]
+  // A wide banner with its own lettering is shown whole; a photo fills the frame.
+  const banner = !!world.hero?.width && !!world.hero.height && world.hero.width / world.hero.height > 2.1
 
   return (
     <>
@@ -106,7 +109,16 @@ export default async function WorldPage({ params }: { params: Params }) {
             </SiteLink>
           </div>
         </div>
-        {world.hero ? (
+        {world.hero && banner ? (
+          <div className="flex items-center">
+            <div
+              className="relative w-full overflow-hidden rounded-[24px] border-4 border-white shadow-[0_24px_50px_-24px_rgba(16,20,24,0.5)] md:rounded-[32px]"
+              style={{ aspectRatio: `${world.hero.width} / ${world.hero.height}` }}
+            >
+              <Img media={world.hero} fill priority sizes="(min-width: 768px) 50vw, 100vw" />
+            </div>
+          </div>
+        ) : world.hero ? (
           <div className="relative min-h-[240px] overflow-hidden rounded-[24px] border-4 border-white shadow-[0_24px_50px_-24px_rgba(16,20,24,0.5)] md:min-h-[400px] md:rounded-[32px]">
             <Img media={world.hero} fill priority sizes="(min-width: 768px) 50vw, 100vw" />
           </div>
@@ -129,6 +141,42 @@ export default async function WorldPage({ params }: { params: Params }) {
           ))}
         </dl>
       </section>
+
+      {world.key === 'snow' && site.snowSlots.length > 0 && (
+        <section aria-labelledby="slots-h" className="wrap pt-10 md:pt-12">
+          <h2 id="slots-h" className="h2 mb-2">
+            {t('Session times')}
+          </h2>
+          <p className="mb-4 text-lg text-ink-2">{t('Each session is 45 minutes. You pick your session when you book.')}</p>
+          <ul className="flex flex-wrap gap-2">
+            {site.snowSlots.map((s) => (
+              <li key={s} className="rounded-full bg-snow-soft px-4 py-2 font-bold whitespace-nowrap text-snow-ink">
+                {s}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {world.video && (
+        <section aria-labelledby="vid-h" className="wrap pt-12 md:pt-16">
+          <h2 id="vid-h" className="h2 mb-4">
+            {t('Watch: inside {name}', { name: t(world.name) })}
+          </h2>
+          <div className="overflow-hidden rounded-[24px] border-4 border-white bg-ink shadow-[0_24px_50px_-24px_rgba(16,20,24,0.5)] md:rounded-[32px]">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={world.hero && !banner ? staticAsset(world.hero.url) : undefined}
+              aria-label={t('Video of {name}', { name: t(world.name) })}
+              className="mx-auto block max-h-[78vh] w-full bg-ink"
+            >
+              <source src={world.video.startsWith('/') ? staticAsset(world.video) : world.video} />
+            </video>
+          </div>
+        </section>
+      )}
 
       {rides.length > 0 && (
         <section aria-labelledby="rides-h" className="wrap pt-12 md:pt-16">

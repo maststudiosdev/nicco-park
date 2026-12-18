@@ -36,7 +36,15 @@ export function HeroFramed({ slides, autoplayMs }: { slides: Slide[]; autoplayMs
               <div aria-hidden="true" className="dots pointer-events-none absolute inset-0 text-white/10" />
               <div className="wrap relative grid items-center gap-5 pt-16 pb-20 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-10 md:pt-28 md:pb-36 lg:min-h-[640px]">
                 <div className="relative order-first md:order-last">
-                  {s.image ? (
+                  {s.image && s.artwork ? (
+                    // A finished banner: shown whole at its own shape, straight, so its lettering is never cut.
+                    <div
+                      className="relative mx-auto w-full max-w-[640px] overflow-hidden rounded-[18px] border-4 border-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] md:rounded-[24px]"
+                      style={{ aspectRatio: `${s.image.width ?? 8} / ${s.image.height ?? 3}` }}
+                    >
+                      <Img media={s.image} fill priority={i === 0} sizes="(min-width: 768px) 640px, 92vw" />
+                    </div>
+                  ) : s.image ? (
                     <div className="relative mx-auto aspect-[2/1] w-full max-w-[560px] overflow-hidden rounded-[22px] border-4 border-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] md:aspect-[16/10] md:rotate-2 md:rounded-[28px]">
                       <Img media={s.image} fill priority={i === 0} sizes="(min-width: 768px) 560px, 92vw" />
                     </div>

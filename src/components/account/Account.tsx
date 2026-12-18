@@ -40,7 +40,7 @@ export function Account() {
   const visit = today ? addDays(today, offset) : null
   const name = order?.contact.name.split(' ')[0] || 'Ananya'
   const bookingId = order?.bookingId || 'NP-4K7Q2X'
-  const ticketLine = order ? `${ticketLabel(priceCart(order.cart, catalog), t)} × ${order.cart.guests}` : `${t('Parks Package')} × 2`
+  const ticketLine = order ? `${ticketLabel(priceCart(order.cart, catalog), t)} × ${order.cart.guests}` : `${t('Any Two Parks Combo')} × 2`
   const little = order ? order.cart.littleOnes : 1
 
   return (
@@ -170,9 +170,9 @@ export function Account() {
             <p className="mt-3 text-sm text-[#E2D3FF]">{t("Topped up by UPI in seconds. Works on your existing RFID card too.")}</p>
           </div>
           <div className="rounded-[24px] bg-white p-5 md:p-7">
-            <h2 className="display text-[32px]">{t("Student offer")}</h2>
-            <p className="mt-2 text-muted">{t("Students save 20% on Dry Park and the Parks Package with a student ID card.")}</p>
-            <SiteLink href="/offers/student-offer" className="mt-4 inline-flex min-h-12 items-center rounded-xl border-2 border-ink px-4 font-bold">
+            <h2 className="display text-[32px]">{t("Winter Masti")}</h2>
+            <p className="mt-2 text-muted">{t("Book online and get 10% off every park ticket and combo.")}</p>
+            <SiteLink href="/offers/winter-masti" className="mt-4 inline-flex min-h-12 items-center rounded-xl border-2 border-ink px-4 font-bold">
               {t("See the offer")}
             </SiteLink>
           </div>
@@ -191,9 +191,9 @@ export function Account() {
           </h2>
           <ul className="mt-3">
             {[
-              { img: media('crazyriver', ''), h: 'Durga Puja Fun Express', s: 'Parks Package × 4 · October' },
+              { img: media('crazyriver', ''), h: 'Durga Puja Fun Express', s: 'Any Two Parks Combo × 4 · October' },
               { img: media('bowl15', ''), h: 'Super Bowl birthday', s: '2 lanes · August' },
-              { img: media('wavepool', ''), h: 'Summer at Wet-O-Wild', s: 'Parks Package × 3 · May' },
+              { img: media('wavepool', ''), h: 'Summer at Wet-O-Wild', s: 'Water Park × 3 · May' },
             ].map((v) => (
               <li key={v.h} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line py-3.5">
                 <div className="relative size-16 flex-none overflow-hidden rounded-xl">

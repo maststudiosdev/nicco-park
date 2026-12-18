@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 }
 
-const HOUR_BAR = { dry: 'border-l-[#2BD17E]', wet: 'border-l-[#3FA2FF]', bowl: 'border-l-[#B78BFF]', neutral: 'border-l-yellow' } as const
+const HOUR_BAR = { dry: 'border-l-[#2BD17E]', wet: 'border-l-[#3FA2FF]', bowl: 'border-l-[#B78BFF]', snow: 'border-l-[#9CC4FF]', neutral: 'border-l-yellow' } as const
 const FOOD_BG = { yellow: 'bg-yellow-soft', wet: 'bg-wet-soft', neutral: 'bg-ground', bowl: 'bg-bowl-soft' } as const
 const ROUTE_ICON = [TrainFrontTunnel, TrainFront, Car, CarTaxiFront]
 
@@ -66,6 +66,18 @@ export default async function PlanPage({ params }: Props) {
                 <dd className="text-lg font-bold">{t(h.value)}</dd>
               </div>
             ))}
+            {site.snowSlots.length > 0 && (
+              <div className="rounded-2xl border-l-4 border-l-[#9CC4FF] bg-white/8 px-4 py-3 sm:col-span-2">
+                <dt className="text-[13px] text-subtle">{t('Snow Park session times')}</dt>
+                <dd className="mt-2 flex flex-wrap gap-1.5">
+                  {site.snowSlots.map((s) => (
+                    <span key={s} className="rounded-full bg-white/12 px-3 py-1 text-sm font-bold whitespace-nowrap">
+                      {s}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            )}
             {site.alerts.map((a) => (
               <div key={a.title} className="rounded-2xl border-l-4 border-l-alert bg-[#3A1A10] px-4 py-3">
                 <dt className="text-[13px] text-[#F3B9A6]">{t("Closed for maintenance")}</dt>
@@ -88,7 +100,7 @@ export default async function PlanPage({ params }: Props) {
         </div>
         <div
           role="img"
-          aria-label={t("Simplified park map: main gate at the bottom, Dry Park in the centre, Wet-O-Wild on the left, Super Bowl and the planned Snow Park on the right, food court beside the gate, lake at the top")}
+          aria-label={t("Simplified park map: main gate at the bottom, Dry Park in the centre, Wet-O-Wild on the left, Super Bowl and Snow Park on the right, food court beside the gate, lake at the top")}
           className="grid grid-cols-2 gap-2.5 rounded-[24px] bg-[#E9EEE4] p-3 md:grid-cols-6 md:grid-rows-[70px_150px_110px_70px] md:gap-3 md:rounded-[28px] md:p-5"
         >
           <div className="col-span-2 grid min-h-14 place-items-center rounded-full bg-[#BFE0F5] font-bold text-wet-ink md:col-span-6">{t("Lake · Paddle boats")}</div>

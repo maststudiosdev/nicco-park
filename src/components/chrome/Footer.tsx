@@ -79,15 +79,51 @@ export function Footer() {
               className="h-[76px] w-auto rounded-2xl bg-white p-1.5"
             />
             <address className="mt-4 leading-relaxed text-[#AEB6BF] not-italic">
+              {siteSettings.legalName && <strong className="block text-white">{siteSettings.legalName}</strong>}
+              {siteSettings.companyLine && <span className="mb-1.5 block text-sm font-semibold text-[#E6E9ED]">{t(siteSettings.companyLine)}</span>}
               {siteSettings.address.map((l) => (
                 <span key={l} className="block">
                   {t(l)}
                 </span>
               ))}
             </address>
-            <a href={`tel:${siteSettings.phone.tel}`} className="mt-2 inline-block text-lg font-bold">
-              {siteSettings.phone.display} <span className="text-sm font-medium text-[#AEB6BF]">{t('toll-free')}</span>
-            </a>
+            <dl className="mt-3 space-y-1.5 text-[15px] text-[#AEB6BF]">
+              <div className="flex gap-2">
+                <dt className="flex-none">{t('Phone')}:</dt>
+                <dd className="flex flex-wrap gap-x-2 gap-y-1">
+                  {(siteSettings.phones.length ? siteSettings.phones : [siteSettings.phone]).map((p, i, all) => (
+                    <span key={p.tel} className="whitespace-nowrap">
+                      <a href={`tel:${p.tel}`} className="font-bold text-white hover:underline">
+                        {p.display}
+                      </a>
+                      {i < all.length - 1 ? ',' : ''}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+              {siteSettings.email && (
+                <div className="flex gap-2">
+                  <dt className="flex-none">{t('Email')}:</dt>
+                  <dd className="min-w-0">
+                    <a href={`mailto:${siteSettings.email}`} className="font-bold [overflow-wrap:anywhere] text-white hover:underline">
+                      {siteSettings.email}
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {siteSettings.cin && (
+                <div className="flex gap-2 text-[13px]">
+                  <dt className="flex-none">CIN:</dt>
+                  <dd className="[overflow-wrap:anywhere]">{siteSettings.cin}</dd>
+                </div>
+              )}
+              {siteSettings.gstn && (
+                <div className="flex gap-2 text-[13px]">
+                  <dt className="flex-none">GSTN:</dt>
+                  <dd className="[overflow-wrap:anywhere]">{siteSettings.gstn}</dd>
+                </div>
+              )}
+            </dl>
           </div>
           <nav aria-label={t('Footer')} className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
             {footer.columns.map((c) => (
@@ -128,7 +164,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap justify-between gap-3 pb-8 text-[13px] text-[#AEB6BF]">
           <span className="max-w-[760px]">
-            © {new Date().getFullYear()} {siteSettings.legalName} · {t('A joint sector company with GoWB (WBIDC & WBTDC)')} · {t(siteSettings.officialChannels)}
+            © {new Date().getFullYear()} {siteSettings.legalName} · {t(siteSettings.officialChannels)}
           </span>
           <span className="flex flex-wrap gap-x-4 gap-y-2">
             {footer.legal.map((l) => (

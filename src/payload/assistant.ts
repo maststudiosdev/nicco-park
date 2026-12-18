@@ -45,9 +45,9 @@ async function knowledge(payload: Payload, lang: Lang) {
   const s = site as { name?: string; todayHours?: string; address?: { line?: string }[]; phoneDisplay?: string; whatsapp?: string; hours?: { label?: string; value?: string }[] }
   const facts: Fact[] = [
     // First, so "how much are tickets?" gets every price at once.
-    ...(tickets.length ? [{ q: `${SYN.price} all`, a: tickets.map((tk) => `${tk.name}: ₹${tk.price}`).join(' · '), link: '/book' }] : []),
+    ...(tickets.length ? [{ q: `${SYN.price} all`, a: tickets.map((tk) => `${tk.name}: ₹${tk.price}${Number(tk.onlinePrice) > 0 && Number(tk.onlinePrice) < Number(tk.price) ? ` (₹${tk.onlinePrice} online)` : ''}`).join(' · '), link: '/book' }] : []),
     ...faqs.map((f) => ({ q: String(f.q ?? ''), a: String(f.a ?? '') })),
-    ...tickets.map((tk) => ({ q: `${tk.name} ${SYN.price} include`, a: `${tk.name}: ₹${tk.price}. ${tk.summary ?? ''}`.trim(), link: `/book?ticket=${tk.code}` })),
+    ...tickets.map((tk) => ({ q: `${tk.name} ${SYN.price} include`, a: `${tk.name}: ₹${tk.price}${Number(tk.onlinePrice) > 0 && Number(tk.onlinePrice) < Number(tk.price) ? `, or ₹${tk.onlinePrice} booked online` : ''}. ${tk.summary ?? ''}`.trim(), link: `/book?ticket=${tk.code}` })),
     ...offers.filter((o) => o.status !== 'Ended').map((o) => ({ q: `${o.name} ${SYN.offer} ${o.tag ?? ''}`, a: `${o.name}: ${o.deal}. ${o.terms ?? ''}`.trim(), link: `/offers/${o.slug}` })),
     ...events.map((e) => ({ q: `${e.name} event ${e.when}`, a: `${e.name} (${e.when}): ${e.blurb}`, link: `/whats-on/${e.slug}` })),
     { q: `${SYN.hours} today`, a: [s.todayHours, ...(s.hours ?? []).map((h) => `${h.label}: ${h.value}`)].filter(Boolean).join(' · '), link: '/plan' },

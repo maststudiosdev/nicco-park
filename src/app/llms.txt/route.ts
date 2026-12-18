@@ -23,7 +23,7 @@ export async function GET() {
     s.officialChannels ? `- ${s.officialChannels}` : '',
     '',
     '## Tickets (per person, INR, taxes included)',
-    ...tickets.map((tk) => `- ${tk.name}: ₹${tk.price}${tk.summary ? ` — ${tk.summary}` : ''}`),
+    ...tickets.map((tk) => `- ${tk.name}: ₹${tk.price}${tk.onlinePrice ? ` at the gate, ₹${tk.onlinePrice} online` : ''}${tk.summary ? ` — ${tk.summary}` : ''}`),
     '',
     offers.length ? '## Current offers' : '',
     ...offers.map((o) => `- ${o.name}: ${o.deal}${o.hasLanding ? ` (${absUrl(`/offers/${o.slug}`, 'en')})` : ''}`),

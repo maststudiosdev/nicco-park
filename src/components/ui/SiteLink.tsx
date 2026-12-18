@@ -57,7 +57,7 @@ export function SiteLink({ href, ...rest }: Props) {
           const at = attribution()
           e.currentTarget.href = withCampaign(to.href, (at.utmLast ?? at.utmFirst) as Record<string, string> | undefined, `${ticket}-${type}`)
           const tk = site?.catalog.tickets.find((x) => x.id === ticket)
-          const price = (type === 'student' ? tk?.studentPrice : type === 'funFest' ? tk?.funFestPrice : tk?.price) ?? tk?.price ?? 0
+          const price = (type === 'student' ? tk?.studentPrice : type === 'funFest' ? tk?.funFestPrice : (tk?.onlinePrice ?? tk?.price)) ?? tk?.price ?? 0
           track('begin_checkout', { campaign: at.campaign, variant: at.variant, props: { ticket, type, lang, from: window.location.pathname } })
           gaEvent('begin_checkout', { currency: 'INR', value: price, items: [{ item_id: ticket, item_name: tk?.name ?? ticket, item_variant: type, price, quantity: 1 }] })
         }}

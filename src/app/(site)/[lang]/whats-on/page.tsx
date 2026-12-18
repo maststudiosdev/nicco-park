@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates('/whats-on', l),
     title: t("What's on at Nicco Park"),
-    description: t('Festivals, seasons and weekend nights at Nicco Park: Durga Puja Fun Express, Christmas and New Year, Summer Splash, Monsoon Masti and Super Bowl DJ nights.'),
+    description: t('Festivals, seasons and weekend nights at Nicco Park: Winter Wonderland, Durga Puja Fun Express, Summer Splash, Monsoon Masti and Super Bowl DJ nights.'),
   }
 }
 

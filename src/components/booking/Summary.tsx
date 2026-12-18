@@ -42,7 +42,7 @@ export function Summary({ cta = true }: { cta?: boolean }) {
         ))}
         {priced.saving > 0 && (
           <div className="flex justify-between gap-2.5 font-semibold text-dry">
-            <span>{t('Student saving')}</span>
+            <span>{t(cart.student ? 'Student saving' : 'Online saving')}</span>
             <span>−{inr(priced.saving)}</span>
           </div>
         )}

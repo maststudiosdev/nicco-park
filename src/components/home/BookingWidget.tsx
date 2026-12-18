@@ -50,7 +50,10 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
     setDate((d) => d ?? q[0])
   }, [])
 
-  const price = useMemo(() => (tickets.find((x) => x.id === prod) ?? tickets[0])?.price ?? 0, [prod, tickets])
+  const price = useMemo(() => {
+    const tk = tickets.find((x) => x.id === prod) ?? tickets[0]
+    return tk?.onlinePrice ?? tk?.price ?? 0
+  }, [prod, tickets])
   const custom = date && quick.length && !quick.includes(date) ? date : null
 
   const go = () => {
@@ -88,7 +91,7 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
 
         {tab === 'day' && handover && (
           <div role="tabpanel">
-            <div className="grid gap-3 p-4 md:grid-cols-2 md:p-6">
+            <div className="grid gap-3 p-4 md:grid-cols-2 md:p-6 xl:grid-cols-3">
               {tickets.map((tk) => (
                 <div key={tk.id} className={'relative flex flex-col gap-4 rounded-[20px] p-4 md:p-5 ' + (tk.popular ? 'border-2 border-ink bg-yellow-soft' : 'border border-line-2 bg-white')}>
                   {tk.popular && <span className="absolute -top-3 right-4 rounded-full bg-yellow px-2.5 py-1 text-xs leading-tight font-bold whitespace-nowrap">{t('Most popular')}</span>}
@@ -102,8 +105,13 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
                       className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-yellow px-6 text-[17px] font-bold whitespace-nowrap text-ink transition hover:brightness-95 sm:w-auto"
                     >
                       <TicketIcon size={18} aria-hidden="true" />
-                      {t('Book · {price}', { price: inr(tk.price) })}
+                      {t('Book · {price}', { price: inr(tk.onlinePrice ?? tk.price) })}
                     </SiteLink>
+                    {tk.onlinePrice ? (
+                      <span className="text-sm leading-tight text-ink-2">
+                        <s className="text-muted">{inr(tk.price)}</s> <strong className="whitespace-nowrap text-dry">{t('10% off online')}</strong>
+                      </span>
+                    ) : null}
                     {tk.studentPrice ? (
                       <SiteLink href={bookHref(tk.id, 'student')} className="inline-flex min-h-12 grow items-center justify-center rounded-2xl border border-line-2 bg-white px-4 text-sm font-bold hover:border-ink sm:grow-0">
                         {t('Student {price}', { price: inr(tk.studentPrice) })}
@@ -191,7 +199,7 @@ export function BookingWidget({ overlap = true }: { overlap?: boolean }) {
                         }
                       >
                         <strong className="text-sm leading-tight">{t(x.shortName)}</strong>
-                        <span className={'text-[13px] ' + (on ? '' : 'text-muted')}>{inr(x.price)}</span>
+                        <span className={'text-[13px] ' + (on ? '' : 'text-muted')}>{inr(x.onlinePrice ?? x.price)}</span>
                         {x.popular && (
                           <span className="absolute -top-2.5 right-2 rounded-full bg-yellow px-2 py-0.5 text-xs leading-tight font-bold whitespace-nowrap">{t('Most popular')}</span>
                         )}

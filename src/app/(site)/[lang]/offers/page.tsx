@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates('/offers', isLang(lang) ? lang : 'en'),
   title: t("Tickets, offers & what's on"),
-  description: t('Two simple tickets from ₹500, student and Fun Fest offers, and a year of events at Nicco Park.'),
+  description: t('Dry Park, Water Park and Snow Park tickets from ₹540 online, two combos, live offers and a year of events at Nicco Park.'),
 }
 }
 
@@ -28,7 +28,10 @@ export default async function OffersPage({ params }: Props) {
   const [tickets, offers, site] = await Promise.all([getTickets(lang), getOffers(lang), getSiteData(lang)])
   const handover = site.ticketing.mode === 'linkout'
   const buy = 'inline-flex min-h-11 items-center rounded-xl bg-yellow px-3.5 font-bold text-ink transition hover:brightness-95'
+  const hasOnline = tickets.some((tk) => tk.onlinePrice)
   const hasStudent = tickets.some((tk) => tk.studentPrice)
+  const hasFunFest = tickets.some((tk) => tk.funFestPrice)
+  const cols = [hasOnline, hasStudent, hasFunFest].filter(Boolean).length
   return (
     <>
       <section aria-labelledby="o-h" className="bg-yellow">
@@ -38,7 +41,7 @@ export default async function OffersPage({ params }: Props) {
               {t('Tickets & offers')}
             </h1>
             <p className="mt-4 text-lg leading-relaxed md:text-xl">
-              {t("Three simple tickets, offers that are actually live, and the best price on any channel. Prices include taxes.")}
+              {t("Three parks, five tickets, and 10% off when you book online. Offers here are actually live.")}
             </p>
           </div>
           <SiteLink href="/book" className="inline-flex min-h-14 w-full items-center justify-center rounded-2xl bg-ink px-7 font-bold text-white sm:w-auto">
@@ -55,19 +58,26 @@ export default async function OffersPage({ params }: Props) {
         {/* Table from tablet up; one card per ticket on phones. */}
         <div className="hidden overflow-hidden rounded-[22px] border-2 border-ink md:block">
           <table className="w-full border-collapse text-[17px]">
-            <caption className="sr-only">{t("Ticket prices per person by visitor type")}</caption>
+            <caption className="sr-only">{t("Ticket prices per person")}</caption>
             <thead>
               <tr className="bg-ink text-left text-white">
                 <th scope="col" className="px-5 py-4">{t("Per person")}</th>
-                <th scope="col" className="px-5 py-4">{t("Standard")}</th>
+                <th scope="col" className="px-5 py-4">{t(hasOnline ? "At the gate" : "Standard")}</th>
+                {hasOnline && (
+                  <th scope="col" className="px-5 py-4">
+                    {t("Online")} <span className="font-normal text-subtle">{t("· 10% off")}</span>
+                  </th>
+                )}
                 {hasStudent && (
                   <th scope="col" className="px-5 py-4">
                     {t("Student")} <span className="font-normal text-subtle">{t("· college ID")}</span>
                   </th>
                 )}
-                <th scope="col" className="px-5 py-4">
-                  {t("Fun Fest")} <span className="font-normal text-subtle">{t("· limited dates")}</span>
-                </th>
+                {hasFunFest && (
+                  <th scope="col" className="px-5 py-4">
+                    {t("Fun Fest")} <span className="font-normal text-subtle">{t("· limited dates")}</span>
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -78,16 +88,23 @@ export default async function OffersPage({ params }: Props) {
                     <span className="text-sm font-normal text-muted">{t(tk.summary)}</span>
                   </th>
                   <td className="px-5 py-3.5">
-                    <SiteLink href={bookHref(tk.id)} className={buy}>{inr(tk.price)}</SiteLink>
+                    {hasOnline ? <span className={tk.onlinePrice ? 'text-ink-2' : 'font-bold'}>{inr(tk.price)}</span> : <SiteLink href={bookHref(tk.id)} className={buy}>{inr(tk.price)}</SiteLink>}
                   </td>
+                  {hasOnline && (
+                    <td className="px-5 py-3.5">
+                      <SiteLink href={bookHref(tk.id)} className={buy}>{inr(tk.onlinePrice ?? tk.price)}</SiteLink>
+                    </td>
+                  )}
                   {hasStudent && (
                     <td className="px-5 py-3.5 text-muted">
                       {tk.studentPrice ? <SiteLink href={bookHref(tk.id, 'student')} className={buy}>{inr(tk.studentPrice)}</SiteLink> : '—'}
                     </td>
                   )}
-                  <td className="px-5 py-3.5 text-muted">
-                    {tk.funFestPrice ? <SiteLink href={bookHref(tk.id, 'funFest')} className={buy}>{inr(tk.funFestPrice)}</SiteLink> : '—'}
-                  </td>
+                  {hasFunFest && (
+                    <td className="px-5 py-3.5 text-muted">
+                      {tk.funFestPrice ? <SiteLink href={bookHref(tk.id, 'funFest')} className={buy}>{inr(tk.funFestPrice)}</SiteLink> : '—'}
+                    </td>
+                  )}
                 </tr>
               ))}
               <tr className="border-t border-line">
@@ -95,7 +112,7 @@ export default async function OffersPage({ params }: Props) {
                   <strong className="block">{t("Little ones")}</strong>
                   <span className="text-sm font-normal text-muted">{t("Under 80 cm tall")}</span>
                 </th>
-                <td colSpan={hasStudent ? 3 : 2} className="px-5 py-4.5 font-bold text-dry">
+                <td colSpan={1 + cols} className="px-5 py-4.5 font-bold text-dry">
                   {t("Free on every ticket")}
                 </td>
               </tr>
@@ -107,12 +124,18 @@ export default async function OffersPage({ params }: Props) {
             <div key={tk.id} className={'rounded-[18px] border p-4 ' + (tk.popular ? 'border-2 border-ink bg-yellow-soft' : 'border-line')}>
               <strong className="block text-lg">{t(tk.name)}</strong>
               <span className="text-sm text-muted">{t(tk.summary)}</span>
-              <dl className={'mt-3 grid gap-2 ' + (hasStudent ? 'grid-cols-3' : 'grid-cols-2')}>
+              <dl className={'mt-3 grid items-end gap-2 ' + (1 + cols >= 3 ? 'grid-cols-3' : 'grid-cols-2')}>
+                {hasOnline && (
+                  <div>
+                    <dt className="mb-1 text-xs text-muted">{t('At the gate')}</dt>
+                    <dd className={'flex min-h-11 items-center ' + (tk.onlinePrice ? 'text-ink-2' : 'font-bold')}>{inr(tk.price)}</dd>
+                  </div>
+                )}
                 {(
                   [
-                    ['Standard', tk.price, 'standard'],
+                    [hasOnline ? 'Online' : 'Standard', tk.onlinePrice ?? tk.price, 'standard'],
                     ...(hasStudent ? [['Student', tk.studentPrice, 'student'] as const] : []),
-                    ['Fun Fest', tk.funFestPrice, 'funFest'],
+                    ...(hasFunFest ? [['Fun Fest', tk.funFestPrice, 'funFest'] as const] : []),
                   ] as const
                 ).map(([k, v, type]) => (
                   <div key={k}>
@@ -141,7 +164,7 @@ export default async function OffersPage({ params }: Props) {
         <SiteLink href="/whats-on" className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-coral p-6 text-white md:p-8">
           <span>
             <strong className="display block text-[32px] md:text-[44px]">{t('Planning around an occasion?')}</strong>
-            <span className="text-lg text-white/90">{t('Durga Puja, Christmas, Summer Splash and weekend nights: see the calendar.')}</span>
+            <span className="text-lg text-white/90">{t('Winter Wonderland, Durga Puja, Summer Splash and weekend nights: see the calendar.')}</span>
           </span>
           <span className="inline-flex min-h-13 items-center rounded-2xl bg-yellow px-6 font-bold text-ink">{t("See what's on")} →</span>
         </SiteLink>

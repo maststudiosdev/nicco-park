@@ -14,11 +14,12 @@ const slugify = (s: string) =>
 /** Landing-page addresses that read well in an ad: /offers/student-offer, /whats-on/durga-puja-fun-express. */
 export const offerSlug = (name: string) => slugify(name)
 export const eventSlug = (name: string) =>
-  ({ 'New Year’s Day': 'new-years-day', 'Christmas & New Year': 'christmas-and-new-year', 'Park closed for Holi': 'holi-closure' })[name] ?? slugify(name)
+  ({ 'New Year’s Day': 'new-years-day', 'Snow Park is open': 'snow-park-open', 'Park closed for Holi': 'holi-closure' })[name] ?? slugify(name)
 
 export const TICKER = [
-  { label: 'Students 20% off', href: '/offers/student-offer' },
-  { label: 'Fun Fest 15% off', href: '/offers/fun-fest' },
+  { label: 'Winter Masti: 10% off online', href: '/offers/winter-masti' },
+  { label: 'Snow Park is open', href: '/worlds/snow-park' },
+  { label: 'All three parks ₹1,440 online', href: '/offers' },
   { label: 'Under 80 cm go free', href: '/offers' },
   { label: 'Same price every day of the week', href: '/offers' },
   { label: 'Book by the day before your visit', href: '/book' },
@@ -50,7 +51,7 @@ export const defaultHeader = {
 export const defaultFooter = {
   signupHeading: 'Get offers before everyone else.',
   columns: [
-    { heading: 'Tickets', links: [{ label: 'Day tickets', href: '/book' }, { label: 'Offers', href: '/offers' }, { label: 'Student offer', href: '/offers/student-offer' }, { label: 'Manage booking', href: '/my-nicco' }] },
+    { heading: 'Tickets', links: [{ label: 'Day tickets', href: '/book' }, { label: 'Offers', href: '/offers' }, { label: 'Winter Masti', href: '/offers/winter-masti' }, { label: 'Manage booking', href: '/my-nicco' }] },
     { heading: 'Worlds', links: [{ label: 'Dry Park', href: '/worlds/dry-park' }, { label: 'Wet-O-Wild', href: '/worlds/wet-o-wild' }, { label: 'Super Bowl', href: '/worlds/super-bowl' }, { label: 'Snow Park', href: '/worlds/snow-park' }] },
     {
       heading: 'Visit',
@@ -79,7 +80,7 @@ export function homeLayout(x: { slides: unknown[]; mosaic: Id[]; ticker: typeof 
   return [
     { blockType: 'hero', style: 'framed', autoplaySeconds: 6.5, showBookingBox: true, slides: x.slides, mosaic: x.mosaic },
     { blockType: 'ticker', tone: 'yellow', items: x.ticker },
-    { blockType: 'ticketCards', eyebrow: 'Tickets', heading: "Three tickets. That's it.", intro: 'Prices include taxes. Children under 80 cm go free.', tone: 'cream' },
+    { blockType: 'ticketCards', eyebrow: 'Tickets', heading: 'Three parks. Five tickets.', intro: '10% off when you book online. Children under 80 cm go free.', tone: 'cream' },
     { blockType: 'eventsRail', eyebrow: "What's on", heading: 'Coming up at Nicco', intro: 'Pick an event, pick your day, and you are in.', tone: 'wet', events: x.highlights },
     { blockType: 'worldsGrid', eyebrow: 'Ride · Splash · Strike · Freeze', heading: 'Four worlds. One gate.' },
     {

@@ -51,6 +51,8 @@ export const weekdayShort = (lang: Lang, d: Date) => fmt(lang, { weekday: 'short
 export const weekdayNarrow = (lang: Lang, d: Date) => fmt(lang, { weekday: 'narrow' }).format(d)
 export const monthShort = (lang: Lang, d: Date) => fmt(lang, { month: 'short' }).format(d)
 export const monthLong = (lang: Lang, d: Date) => fmt(lang, { month: 'long', year: 'numeric' }).format(d)
+/** A month's name on its own: monthName('bn', 11) → ডিসেম্বর. */
+export const monthName = (lang: Lang, month: number) => fmt(lang, { month: 'long' }).format(new Date(2026, month, 15))
 export const dayMonth = (lang: Lang, d: Date) => fmt(lang, { day: 'numeric', month: 'short' }).format(d)
 export const dateShortL = (lang: Lang, d: Date) => fmt(lang, { weekday: 'short', day: 'numeric', month: 'short' }).format(d)
 export const dateYearL = (lang: Lang, d: Date) => fmt(lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(d)

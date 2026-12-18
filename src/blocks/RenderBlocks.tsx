@@ -45,6 +45,7 @@ export function heroProps(block: BlockOf<'hero'>) {
     cta: { label: s.cta.label, href: s.cta.href },
     secondary: s.secondary?.label && s.secondary.href ? { label: s.secondary.label, href: s.secondary.href } : undefined,
     brand: !!s.isBrandHeadline,
+    artwork: !!s.artwork,
   }))
   return {
     style: (block.style ?? 'framed') as HeroStyle,

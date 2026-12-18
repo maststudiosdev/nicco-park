@@ -3,6 +3,7 @@ import * as migration_20261027_181631_cms_v2 from './20261027_181631_cms_v2';
 import * as migration_20261027_190511_sections_design_blog from './20261027_190511_sections_design_blog';
 import * as migration_20261203_060251_ticket_choose from './20261203_060251_ticket_choose';
 import * as migration_20261211_063714_ticket_booking_links from './20261211_063714_ticket_booking_links';
+import * as migration_20261218_061226_winter_prices_snow_park from './20261218_061226_winter_prices_snow_park';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261211_063714_ticket_booking_links.up,
     down: migration_20261211_063714_ticket_booking_links.down,
-    name: '20261211_063714_ticket_booking_links'
+    name: '20261211_063714_ticket_booking_links',
+  },
+  {
+    up: migration_20261218_061226_winter_prices_snow_park.up,
+    down: migration_20261218_061226_winter_prices_snow_park.down,
+    name: '20261218_061226_winter_prices_snow_park'
   },
 ];

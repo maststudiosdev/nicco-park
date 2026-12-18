@@ -26,6 +26,7 @@ export const SiteSettings: GlobalConfig = {
                 { name: 'legalName', type: 'text', admin: { width: '50%' } },
               ],
             },
+            { name: 'companyLine', type: 'text', localized: true, admin: { description: 'Shown under the company name in the footer, e.g. "A Joint Sector Company with GoWB (WBIDC & WBTDC)".' } },
             { name: 'tagline', type: 'text', localized: true },
             { name: 'address', type: 'array', fields: [{ name: 'line', type: 'text', localized: true }] },
             {
@@ -34,6 +35,24 @@ export const SiteSettings: GlobalConfig = {
                 { name: 'phoneDisplay', type: 'text', admin: { width: '33%' } },
                 { name: 'phoneTel', type: 'text', admin: { width: '33%' } },
                 { name: 'whatsapp', type: 'text', admin: { width: '33%', description: 'Full wa.me link. Empty = phone dialer.' } },
+              ],
+            },
+            {
+              name: 'phones',
+              label: 'Phone numbers (footer)',
+              type: 'array',
+              admin: { description: 'Every public number. The first one above is the main number used in the top bar.' },
+              fields: [
+                { name: 'display', type: 'text', required: true, admin: { description: 'As shown, e.g. 033 6521 5509' } },
+                { name: 'tel', type: 'text', required: true, admin: { description: 'For dialling, e.g. +913365215509' } },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'email', type: 'email', admin: { width: '33%' } },
+                { name: 'cin', label: 'CIN', type: 'text', admin: { width: '33%' } },
+                { name: 'gstn', label: 'GSTN', type: 'text', admin: { width: '33%' } },
               ],
             },
             { name: 'officialChannels', type: 'textarea', localized: true },
@@ -50,9 +69,10 @@ export const SiteSettings: GlobalConfig = {
               fields: [
                 { name: 'label', type: 'text', localized: true },
                 { name: 'value', type: 'text' },
-                { name: 'tone', type: 'select', options: ['dry', 'wet', 'bowl', 'neutral'] },
+                { name: 'tone', type: 'select', options: ['dry', 'wet', 'bowl', 'snow', 'neutral'] },
               ],
             },
+            { name: 'snowSlots', label: 'Snow Park session times', type: 'array', admin: { description: 'One row per session start time, e.g. 11:00 AM. Shown on Plan your visit and the Snow Park page.' }, fields: [{ name: 'time', type: 'text', required: true }] },
             {
               name: 'alerts',
               label: 'Ride alerts',

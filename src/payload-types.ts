@@ -237,8 +237,9 @@ export interface Page {
                    * Share image for WhatsApp, Facebook and Google: exactly 1200 × 630 px, JPG, under 600 KB, text large and centred.
                    */
                   image?: (number | null) | Media;
+                  artwork?: boolean | null;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹500".
+                   * Shown on the round sticker, e.g. "Tickets from ₹540". Leave empty on a finished banner.
                    */
                   price?: string | null;
                   cta: {
@@ -2130,7 +2131,7 @@ export interface Offer {
   category?: ('families' | 'students' | 'id' | 'season') | null;
   status?: ('Live' | 'Always' | 'Coming' | 'Ended') | null;
   /**
-   * The headline deal, e.g. "20% off · ₹400 / ₹1,040".
+   * The headline deal, e.g. "10% off online".
    */
   deal: string;
   terms?: string | null;
@@ -2228,8 +2229,9 @@ export interface Offer {
                      * Share image for WhatsApp, Facebook and Google: exactly 1200 × 630 px, JPG, under 600 KB, text large and centred.
                      */
                     image?: (number | null) | Media;
+                    artwork?: boolean | null;
                     /**
-                     * Shown on the round sticker, e.g. "Tickets from ₹500".
+                     * Shown on the round sticker, e.g. "Tickets from ₹540". Leave empty on a finished banner.
                      */
                     price?: string | null;
                     cta: {
@@ -4066,7 +4068,7 @@ export interface Offer {
 export interface Ticket {
   id: number;
   /**
-   * Short id used in links: dry, pkg.
+   * Short id used in links: dry, water, snow, two, three.
    */
   code: string;
   /**
@@ -4080,7 +4082,17 @@ export interface Ticket {
    * ₹ per person, incl. taxes
    */
   price: number;
+  /**
+   * What the ticket site charges, when lower. Shown on buy buttons with the gate price struck through.
+   */
+  onlinePrice?: number | null;
+  /**
+   * Leave empty when there is no student price.
+   */
   studentPrice?: number | null;
+  /**
+   * Leave empty when Fun Fest is not running.
+   */
   funFestPrice?: number | null;
   summary?: string | null;
   description?: string | null;
@@ -4222,8 +4234,9 @@ export interface Event {
                      * Share image for WhatsApp, Facebook and Google: exactly 1200 × 630 px, JPG, under 600 KB, text large and centred.
                      */
                     image?: (number | null) | Media;
+                    artwork?: boolean | null;
                     /**
-                     * Shown on the round sticker, e.g. "Tickets from ₹500".
+                     * Shown on the round sticker, e.g. "Tickets from ₹540". Leave empty on a finished banner.
                      */
                     price?: string | null;
                     cta: {
@@ -6065,7 +6078,7 @@ export interface Crew {
    */
   image?: (number | null) | Media;
   /**
-   * Best ticket line, e.g. "Parks Package · ₹1,300".
+   * Best ticket line, e.g. "Any Two Parks Combo · ₹1,080 online".
    */
   ticket?: string | null;
   cta: {
@@ -6146,8 +6159,9 @@ export interface Section {
                    * Share image for WhatsApp, Facebook and Google: exactly 1200 × 630 px, JPG, under 600 KB, text large and centred.
                    */
                   image?: (number | null) | Media;
+                  artwork?: boolean | null;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹500".
+                   * Shown on the round sticker, e.g. "Tickets from ₹540". Leave empty on a finished banner.
                    */
                   price?: string | null;
                   cta: {
@@ -8147,6 +8161,10 @@ export interface World {
       }[]
     | null;
   ridesTitle?: string | null;
+  /**
+   * A video for this world’s page: a file in the site’s /videos folder (for example /videos/snow-park.mp4) or a full https address to an MP4. Leave empty for none.
+   */
+  video?: string | null;
   layout?:
     | (
         | {
@@ -8177,8 +8195,9 @@ export interface World {
                    * Share image for WhatsApp, Facebook and Google: exactly 1200 × 630 px, JPG, under 600 KB, text large and centred.
                    */
                   image?: (number | null) | Media;
+                  artwork?: boolean | null;
                   /**
-                   * Shown on the round sticker, e.g. "Tickets from ₹500".
+                   * Shown on the round sticker, e.g. "Tickets from ₹540". Leave empty on a finished banner.
                    */
                   price?: string | null;
                   cta: {
@@ -10531,6 +10550,7 @@ export interface PagesSelect<T extends boolean = true> {
                     title?: T;
                     body?: T;
                     image?: T;
+                    artwork?: T;
                     price?: T;
                     cta?:
                       | T
@@ -11820,6 +11840,7 @@ export interface OffersSelect<T extends boolean = true> {
                           title?: T;
                           body?: T;
                           image?: T;
+                          artwork?: T;
                           price?: T;
                           cta?:
                             | T
@@ -13108,6 +13129,7 @@ export interface EventsSelect<T extends boolean = true> {
                           title?: T;
                           body?: T;
                           image?: T;
+                          artwork?: T;
                           price?: T;
                           cta?:
                             | T
@@ -14494,6 +14516,7 @@ export interface TicketsSelect<T extends boolean = true> {
   name?: T;
   shortName?: T;
   price?: T;
+  onlinePrice?: T;
   studentPrice?: T;
   funFestPrice?: T;
   summary?: T;
@@ -14576,6 +14599,7 @@ export interface WorldsSelect<T extends boolean = true> {
         id?: T;
       };
   ridesTitle?: T;
+  video?: T;
   layout?:
     | T
     | {
@@ -14595,6 +14619,7 @@ export interface WorldsSelect<T extends boolean = true> {
                     title?: T;
                     body?: T;
                     image?: T;
+                    artwork?: T;
                     price?: T;
                     cta?:
                       | T
@@ -15964,6 +15989,7 @@ export interface SectionsSelect<T extends boolean = true> {
                     title?: T;
                     body?: T;
                     image?: T;
+                    artwork?: T;
                     price?: T;
                     cta?:
                       | T
@@ -17379,6 +17405,10 @@ export interface SiteSetting {
   id: number;
   name: string;
   legalName?: string | null;
+  /**
+   * Shown under the company name in the footer, e.g. "A Joint Sector Company with GoWB (WBIDC & WBTDC)".
+   */
+  companyLine?: string | null;
   tagline?: string | null;
   address?:
     | {
@@ -17392,13 +17422,41 @@ export interface SiteSetting {
    * Full wa.me link. Empty = phone dialer.
    */
   whatsapp?: string | null;
+  /**
+   * Every public number. The first one above is the main number used in the top bar.
+   */
+  phones?:
+    | {
+        /**
+         * As shown, e.g. 033 6521 5509
+         */
+        display: string;
+        /**
+         * For dialling, e.g. +913365215509
+         */
+        tel: string;
+        id?: string | null;
+      }[]
+    | null;
+  email?: string | null;
+  cin?: string | null;
+  gstn?: string | null;
   officialChannels?: string | null;
   todayHours?: string | null;
   hours?:
     | {
         label?: string | null;
         value?: string | null;
-        tone?: ('dry' | 'wet' | 'bowl' | 'neutral') | null;
+        tone?: ('dry' | 'wet' | 'bowl' | 'snow' | 'neutral') | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * One row per session start time, e.g. 11:00 AM. Shown on Plan your visit and the Snow Park page.
+   */
+  snowSlots?:
+    | {
+        time: string;
         id?: string | null;
       }[]
     | null;
@@ -17788,6 +17846,7 @@ export interface PayloadJobsStat {
 export interface SiteSettingsSelect<T extends boolean = true> {
   name?: T;
   legalName?: T;
+  companyLine?: T;
   tagline?: T;
   address?:
     | T
@@ -17798,6 +17857,16 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   phoneDisplay?: T;
   phoneTel?: T;
   whatsapp?: T;
+  phones?:
+    | T
+    | {
+        display?: T;
+        tel?: T;
+        id?: T;
+      };
+  email?: T;
+  cin?: T;
+  gstn?: T;
   officialChannels?: T;
   todayHours?: T;
   hours?:
@@ -17806,6 +17875,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         label?: T;
         value?: T;
         tone?: T;
+        id?: T;
+      };
+  snowSlots?:
+    | T
+    | {
+        time?: T;
         id?: T;
       };
   alerts?:

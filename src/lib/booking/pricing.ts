@@ -23,7 +23,7 @@ export function ticketOf(cart: Cart, catalog: Catalog) {
 
 export function unitPrice(cart: Cart, catalog: Catalog) {
   const t = ticketOf(cart, catalog)
-  return cart.student && t.studentPrice ? t.studentPrice : t.price
+  return cart.student && t.studentPrice ? t.studentPrice : (t.onlinePrice ?? t.price)
 }
 
 export function priceCart(cart: Cart, catalog: Catalog) {

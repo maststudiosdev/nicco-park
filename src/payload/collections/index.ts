@@ -269,7 +269,7 @@ export const Offers: CollectionConfig = {
                 },
               ],
             },
-            { name: 'deal', type: 'text', localized: true, required: true, admin: { description: 'The headline deal, e.g. "20% off · ₹400 / ₹1,040".' } },
+            { name: 'deal', type: 'text', localized: true, required: true, admin: { description: 'The headline deal, e.g. "10% off online".' } },
             { name: 'terms', type: 'textarea', localized: true },
             {
               type: 'row',
@@ -363,7 +363,7 @@ export const Tickets: CollectionConfig = {
   admin: {
     group: 'Tickets & products',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'price', 'studentPrice', 'popular'],
+    defaultColumns: ['name', 'price', 'onlinePrice', 'popular'],
     description: 'Prices here show on the site. Checkout charges the price from the ticketing system (Semnox) when it is connected.',
   },
   custom: { area: 'products' },
@@ -373,7 +373,7 @@ export const Tickets: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'code', type: 'text', required: true, unique: true, admin: { width: '33%', description: 'Short id used in links: dry, pkg.' } },
+        { name: 'code', type: 'text', required: true, unique: true, admin: { width: '33%', description: 'Short id used in links: dry, water, snow, two, three.' } },
         { name: 'semnoxProductId', type: 'text', admin: { width: '33%', description: 'Product id in Semnox.' } },
         { name: 'popular', type: 'checkbox', admin: { width: '33%' } },
       ],
@@ -388,9 +388,10 @@ export const Tickets: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'price', type: 'number', required: true, admin: { width: '33%', description: '₹ per person, incl. taxes' } },
-        { name: 'studentPrice', type: 'number', admin: { width: '33%' } },
-        { name: 'funFestPrice', type: 'number', admin: { width: '33%' } },
+        { name: 'price', label: 'Gate price', type: 'number', required: true, admin: { width: '25%', description: '₹ per person, incl. taxes' } },
+        { name: 'onlinePrice', label: 'Online price', type: 'number', admin: { width: '25%', description: 'What the ticket site charges, when lower. Shown on buy buttons with the gate price struck through.' } },
+        { name: 'studentPrice', type: 'number', admin: { width: '25%', description: 'Leave empty when there is no student price.' } },
+        { name: 'funFestPrice', type: 'number', admin: { width: '25%', description: 'Leave empty when Fun Fest is not running.' } },
       ],
     },
     { name: 'summary', type: 'text', localized: true },
@@ -492,6 +493,7 @@ export const Worlds: CollectionConfig = {
     },
     { name: 'facts', type: 'array', fields: [{ name: 'k', label: 'Label', type: 'text', localized: true }, { name: 'v', label: 'Value', type: 'text', localized: true }] },
     { name: 'ridesTitle', type: 'text', localized: true },
+    { name: 'video', type: 'text', admin: { description: 'A video for this world’s page: a file in the site’s /videos folder (for example /videos/snow-park.mp4) or a full https address to an MP4. Leave empty for none.' }, validate: (v: unknown) => !v || /^(\/videos\/[\w.-]+\.(mp4|webm)|https:\/\/\S+)$/.test(String(v)) || 'Use /videos/name.mp4 or a full address starting with https://' },
     { name: 'layout', label: 'Extra sections', type: 'blocks', blocks: pageBlocks, admin: { initCollapsed: true } },
     orderField,
     seoField,
@@ -530,7 +532,7 @@ export const Rides: CollectionConfig = {
           admin: { width: '25%' },
           options: [
             { label: 'In the Dry Park ticket', value: 'day' },
-            { label: 'In the Parks Package', value: 'package' },
+            { label: 'In the Water Park ticket', value: 'package' },
             { label: 'Paid at the ride', value: 'pay' },
           ],
         },
@@ -642,7 +644,7 @@ export const Crews: CollectionConfig = {
     { name: 'label', type: 'text', localized: true, required: true },
     { name: 'title', type: 'text', localized: true },
     { name: 'image', type: 'upload', relationTo: 'media' },
-    { name: 'ticket', type: 'text', localized: true, admin: { description: 'Best ticket line, e.g. "Parks Package · ₹1,300".' } },
+    { name: 'ticket', type: 'text', localized: true, admin: { description: 'Best ticket line, e.g. "Any Two Parks Combo · ₹1,080 online".' } },
     linkField('cta', 'Button', true),
     { name: 'steps', type: 'array', fields: [{ name: 'time', type: 'text', localized: true }, { name: 'what', type: 'text', localized: true }] },
     orderField,

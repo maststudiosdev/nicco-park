@@ -173,8 +173,14 @@ export const getSiteSettings = cache(async (lang: Lang = 'en'): Promise<SiteSett
     tagline: g.tagline ?? '',
     address: (g.address ?? []).map((a: Doc) => a.line).filter(Boolean),
     phone: { display: g.phoneDisplay ?? '', tel: g.phoneTel ?? '' },
+    phones: ((g.phones ?? []) as Doc[]).filter((p) => p.display && p.tel).map((p) => ({ display: p.display, tel: p.tel })),
+    email: g.email ?? '',
+    companyLine: g.companyLine ?? '',
+    cin: g.cin ?? '',
+    gstn: g.gstn ?? '',
     whatsapp: g.whatsapp ?? '',
     todayHours: g.todayHours ?? '',
+    snowSlots: ((g.snowSlots ?? []) as Doc[]).map((x) => x.time).filter(Boolean),
     hours: (g.hours ?? []).map((h: Doc) => ({ label: h.label ?? '', value: h.value ?? '', tone: h.tone ?? 'neutral' })),
     alerts: (g.alerts ?? []).filter((a: Doc) => a.title).map((a: Doc) => ({ title: a.title, detail: a.detail ?? '', href: a.href ?? undefined })),
     socials: (g.socials ?? []).filter((s: Doc) => s.label && s.href),
@@ -246,6 +252,7 @@ const mapTicket = (d: Doc): Ticket => ({
   name: d.name,
   shortName: d.shortName,
   price: d.price,
+  onlinePrice: d.onlinePrice && d.onlinePrice < d.price ? d.onlinePrice : undefined,
   studentPrice: d.studentPrice ?? undefined,
   funFestPrice: d.funFestPrice ?? undefined,
   summary: d.summary ?? '',
@@ -291,6 +298,7 @@ const mapWorld = (d: Doc): WorldDoc => ({
   tabCta: { label: d.tabCta?.label ?? 'Buy tickets', sub: d.tabCta?.sub ?? '', href: d.tabCta?.href ?? '/book' },
   facts: (d.facts ?? []).map((f: Doc) => ({ k: f.k ?? '', v: f.v ?? '' })),
   ridesTitle: d.ridesTitle ?? undefined,
+  video: typeof d.video === 'string' && /^(\/videos\/[\w.-]+\.(mp4|webm)|https:\/\/\S+)$/.test(d.video) ? d.video : undefined,
   comingSoon: !!d.comingSoon,
   layout: d.layout ?? [],
 })
@@ -484,7 +492,7 @@ export const getSiteData = cache(async (lang: Lang) => {
     global('assistant', lang).catch(() => ({}) as Doc),
   ])
   const mode = (['demo', 'linkout', 'semnox'].includes(process.env.TICKETING_MODE ?? '') ? process.env.TICKETING_MODE : integrations.ticketingMode) ?? 'linkout'
-  const prices = catalog.tickets.flatMap((tk) => [tk.price, tk.studentPrice ?? tk.price])
+  const prices = catalog.tickets.flatMap((tk) => [tk.price, tk.onlinePrice ?? tk.price, tk.studentPrice ?? tk.price])
   const { defaultOgImage, geo, sameAs, ...publicSettings } = settings
   void defaultOgImage
   void geo

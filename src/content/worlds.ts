@@ -13,10 +13,10 @@ export const worlds: World[] = [
     card: {
       image: media('skydiver2', 'The Sky Diver tower'),
       blurb: 'The Cyclone, the Skyloop spinning coaster, a 56-foot Sky Diver and gentle rides for little ones.',
-      priceLine: 'From ₹500',
+      priceLine: '₹700 · ₹630 online',
     },
-    cta: { label: 'Book Dry Park · ₹500', href: '/book?ticket=dry' },
-    tabCta: { label: 'Buy tickets', sub: 'Dry Park ₹500', href: '/book?ticket=dry' },
+    cta: { label: 'Book Dry Park · ₹630', href: '/book?ticket=dry' },
+    tabCta: { label: 'Buy tickets', sub: 'Dry Park ₹630', href: '/book?ticket=dry' },
     facts: [
       { k: 'Rides open', v: '10:45 AM – 7:30 PM' },
       { k: 'Rides and attractions', v: '29+' },
@@ -36,10 +36,10 @@ export const worlds: World[] = [
     card: {
       image: media('waverunner', 'Friends racing down the Wave Runner slides'),
       blurb: 'Tornado Funnel, Thunder Bowl, a wave pool and the new Aqua Drop on six acres.',
-      priceLine: 'Parks Package ₹1,300',
+      priceLine: '₹700 · ₹630 online',
     },
-    cta: { label: 'Book the Parks Package · ₹1,300', href: '/book?ticket=pkg' },
-    tabCta: { label: 'Buy tickets', sub: 'Parks Package ₹1,300', href: '/book?ticket=pkg' },
+    cta: { label: 'Book Water Park · ₹630', href: '/book?ticket=water' },
+    tabCta: { label: 'Buy tickets', sub: 'Water Park ₹630', href: '/book?ticket=water' },
     facts: [
       { k: 'Last entry', v: '4:00 PM' },
       { k: 'Open', v: '11:00 AM – 5:00 PM' },
@@ -77,16 +77,22 @@ export const worlds: World[] = [
     kicker: 'Freeze · Snow park',
     pitch: 'Snow slides, climbing and a disco zone',
     lede: 'Kolkata’s largest snow park: an indoor world of snow slides, rock climbing, a Snow Merry-Go-Round and a disco zone, beneath an Aurora Borealis-inspired sky.',
+    hero: media('snowfall', 'Snowfall in Kolkata: Nicco Park’s penguin sledging past an igloo under the northern lights'),
     card: {
+      image: media('snowsled', 'Nicco Park’s penguin sledging through the snow'),
       blurb: 'Snow slides, rock climbing, a Snow Merry-Go-Round and a disco zone, indoors in Kolkata.',
-      priceLine: '[Tickets to confirm]',
+      priceLine: '₹600 · ₹540 online',
     },
-    cta: { label: 'Plan your visit', href: '/plan' },
-    tabCta: { label: 'Buy tickets', sub: 'Dry Park ₹500', href: '/book?ticket=dry' },
+    cta: { label: 'Book Snow Park · ₹540', href: '/book?ticket=snow' },
+    tabCta: { label: 'Buy tickets', sub: 'Snow Park ₹540', href: '/book?ticket=snow' },
     facts: [
-      { k: 'Tickets', v: '[Not sold online yet, to confirm]' },
+      { k: 'Ticket', v: '₹600 · ₹540 online' },
+      { k: 'One session', v: '45 minutes' },
+      { k: 'Sessions run', v: '11:00 AM – 7:45 PM' },
       { k: 'Jackets, shoes and gloves', v: 'Counter on the first floor' },
     ],
+    // Shown on the Snow Park page once the file is in public/videos/.
+    video: '/videos/snow-park.mp4',
   },
 ]
 
@@ -165,7 +171,7 @@ export const rideKindLabel: Record<Ride['kind'], string> = {
 
 export const rideAccessLabel: Record<Ride['access'], string> = {
   day: 'In the Dry Park ticket',
-  package: 'In the Parks Package',
+  package: 'In the Water Park ticket',
   pay: 'Pay at the ride',
 }
 

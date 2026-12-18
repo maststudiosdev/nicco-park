@@ -10,7 +10,7 @@ import { WhatsappIcon } from '@/components/ui/icons'
 import { Img } from '@/components/ui/Img'
 import { SiteLink } from '@/components/ui/SiteLink'
 import type { Lang } from '@/i18n/config'
-import type { T } from '@/i18n/translate'
+import { monthName, type T } from '@/i18n/translate'
 import { getCrews, getEvents, getMoments, getPosts, getSiteSettings, getTickets, getWorlds, whatsappHref } from '@/lib/cms'
 import { inr } from '@/lib/format'
 import { section } from './tone'
@@ -104,7 +104,12 @@ export async function TicketCardsSection({ block, lang, t, id }: { block: BlockO
               </div>
               <div className="flex flex-1 flex-col gap-3 p-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <p className="display text-[52px] leading-none md:text-[60px]">{inr(x.price)}</p>
+                  <p className="display text-[52px] leading-none md:text-[60px]">{inr(x.onlinePrice ?? x.price)}</p>
+                  {x.onlinePrice ? (
+                    <span className="text-sm font-semibold text-ink-2">
+                      <s>{inr(x.price)}</s> {t('online price')}
+                    </span>
+                  ) : null}
                   {x.studentPrice && <span className="text-sm font-semibold text-ink-2">{t('Students {price}', { price: inr(x.studentPrice) })}</span>}
                 </div>
                 {/* The perforation: notches sit on the dashed line, wherever it falls. */}
@@ -136,12 +141,22 @@ export async function TicketCardsSection({ block, lang, t, id }: { block: BlockO
   )
 }
 
+/** The current month (0–11) at the park, whatever the server's own time zone. */
+const monthInKolkata = () => Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', month: 'numeric' }).format(new Date())) - 1
+
 const EVENT_TONE = { alert: 'bg-coral text-white', dry: 'bg-dry text-white', wet: 'bg-wet text-white', bowl: 'bg-bowl text-white' } as const
 
 export async function EventsRailSection({ block, lang, t, id }: { block: BlockOf<'eventsRail'>; lang: Lang; t: T; id: string }) {
   const all = await getEvents(lang)
   const want = pick(block.events, 'slug')
-  const events = want.length ? want.map((s) => all.find((e) => e.slug === s)).filter((e) => !!e) : all.filter((e) => e.highlight)
+  // Month by month: what is on now comes first, then what is next. Counted from the
+  // month the page was built (the site rebuilds on every content change).
+  const now = monthInKolkata()
+  const until = (months: number[]) => (months.length ? Math.min(...months.map((m) => (m - now + 12) % 12)) : 12)
+  const soonest = (list: typeof all) => [...list].sort((x, y) => until(x.months) - until(y.months) || Number(x.kind === 'weekly') - Number(y.kind === 'weekly'))
+  const chosen = want.length ? want.map((s) => all.find((e) => e.slug === s)).filter((e) => !!e) : all.filter((e) => e.highlight)
+  // Nothing hand-picked: the next four events on the calendar, skipping closures and anything more than two months away.
+  const events = chosen.length ? soonest(chosen) : soonest(all.filter((e) => e.kind !== 'closure' && until(e.months) <= 2)).slice(0, 4)
   if (!events.length) return null
   const tone = section(block.tone, 'wet')
   return (
@@ -170,6 +185,11 @@ export async function EventsRailSection({ block, lang, t, id }: { block: BlockOf
               <div className="relative h-[180px] flex-none md:h-[200px]">
                 <Img media={e.image} fill sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 82vw" alt="" />
                 <span className={`absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold ${EVENT_TONE[e.tone]}`}>{t(e.when)}</span>
+                {e.kind !== 'weekly' && (
+                  <span className="absolute top-3 right-3 rounded-full bg-white px-3 py-1 text-xs font-bold text-ink">
+                    {until(e.months) === 0 ? t('On this month') : monthName(lang, (now + until(e.months)) % 12)}
+                  </span>
+                )}
               </div>
               <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
                 <h3 className="text-[22px] leading-tight font-bold">
@@ -234,7 +254,7 @@ export async function WorldsGridSection({ block, lang, t, id }: { block: BlockOf
               ) : (
                 <Snowflake aria-hidden="true" strokeWidth={1.1} className="absolute top-6 right-6 size-32 text-snow md:size-36" />
               )}
-              <div className={`relative flex flex-col gap-2 p-5 md:p-6 ${w.key === 'snow' ? '' : WORLD_BG[w.key]}`}>
+              <div className={`relative flex flex-col gap-2 p-5 md:p-6 ${WORLD_BG[w.key]}`}>
                 {w.comingSoon && <span className="eyebrow self-start rounded-full bg-snow px-2.5 py-1 text-white">{t('Coming soon')}</span>}
                 <span className={`eyebrow ${WORLD_SUB[w.key]}`}>{t(w.kicker.replace(' · Coming soon', ' · Snow park'))}</span>
                 <h3 className="display text-[36px] md:text-[40px]">{t(w.name)}</h3>
@@ -355,7 +375,8 @@ export async function MomentsWallSection({ block, lang, t, id }: { block: BlockO
 
 export async function TodayStatusSection({ block, lang, t, id }: { block: BlockOf<'todayStatus'>; lang: Lang; t: T; id: string }) {
   const site = await getSiteSettings(lang)
-  const h = (i: number) => site.hours[i]?.value ?? ''
+  // By what the row is for, not its position, so adding a row in the CMS never shifts the others.
+  const h = (tone: string, nth = 0) => site.hours.filter((x) => x.tone === tone)[nth]?.value ?? ''
   return (
     <section aria-labelledby={id} className={'wrap grid gap-4 py-12 md:py-16 ' + (block.showWhatsapp !== false ? 'md:grid-cols-[2fr_1fr]' : '')}>
       <div className="rounded-[24px] border-2 border-ink p-5 md:rounded-[28px] md:p-8">
@@ -368,13 +389,14 @@ export async function TodayStatusSection({ block, lang, t, id }: { block: BlockO
             {t('Open now')}
           </span>
         </div>
-        <dl className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-2.5 lg:grid-cols-5">
           {[
-            { k: 'Gates', v: h(0), c: 'bg-cream', x: 'text-muted' },
-            { k: 'Rides', v: h(1), c: 'bg-mint', x: 'text-dry-ink' },
-            { k: 'Wet-O-Wild entry', v: '11:00 AM – 5:00 PM', c: 'bg-wet-soft', x: 'text-wet-ink' },
-            { k: 'Super Bowl', v: h(3), c: 'bg-bowl-soft', x: 'text-bowl-ink' },
-          ].map((row) => (
+            { k: 'Gates', v: h('dry'), c: 'bg-cream', x: 'text-muted' },
+            { k: 'Rides', v: h('dry', 1), c: 'bg-mint', x: 'text-dry-ink' },
+            { k: 'Wet-O-Wild', v: h('wet'), c: 'bg-wet-soft', x: 'text-wet-ink' },
+            { k: 'Snow Park', v: h('snow'), c: 'bg-snow-soft', x: 'text-snow-ink' },
+            { k: 'Super Bowl', v: h('bowl'), c: 'bg-bowl-soft', x: 'text-bowl-ink' },
+          ].filter((row) => row.v).map((row) => (
             <div key={row.k} className={`rounded-2xl px-4 py-3.5 ${row.c}`}>
               <dt className={`text-[13px] ${row.x}`}>{t(row.k)}</dt>
               <dd className="mt-0.5 font-bold">{row.v}</dd>
