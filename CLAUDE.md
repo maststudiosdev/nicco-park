@@ -211,9 +211,9 @@ When you give them commands, give PowerShell-ready ones, one per line.
 
 - **Prices come from tickets.niccoparks.com** (from 13 Dec 2026: Dry 700, Water
   700, Snow 600, Any Two 1,200, Three 1,600; online 10% less). `price` is the
-  gate price, `onlinePrice` what the ticket site charges. Only Snow Park has
-  its own product link so far; the other four fall back to the ticket site's
-  home page until their links are added (`links.standard` / CMS "Booking page").
+  gate price, `onlinePrice` what the ticket site charges. All five tickets
+  link to their own product page (`links.standard` / CMS "Booking page");
+  the ticket site calls Water Park "Wet Park" (`/product/wet-park/`).
 - Snow Park session times (`snowSlots`) are empty: the park's timings board
   (a 40 MB PDF) has not been transcribed. Snow Park hours (11 AM – 7:45 PM)
   are from the park's District listing; the 45-minute session is from
