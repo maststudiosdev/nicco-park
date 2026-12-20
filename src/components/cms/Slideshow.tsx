@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Pause, Play, Ticket } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Media } from '@/content/types'
 import { useLang } from '@/i18n/LangProvider'
+import { keyboardHold } from '@/lib/autoplay-hold'
 import { Img } from '../ui/Img'
 import { SiteLink } from '../ui/SiteLink'
 
@@ -12,8 +13,8 @@ export type Slide = { id: string; image: Media; heading?: string; text?: string;
 /**
  * Photos one after another. Every slide is in the page (readable and
  * swipeable without JavaScript, as a scroll strip); the arrows, dots and
- * auto-advance are added on top. Auto-advance pauses on hover, on focus and
- * for visitors who prefer reduced motion, and has a pause button (WCAG 2.2.2).
+ * auto-advance are added on top. Auto-advance pauses while keyboard focus is
+ * inside, is off for visitors who prefer reduced motion, and has a pause button (WCAG 2.2.2).
  *
  * framed: one photo at a time near its real size, with the same photo blurred behind.
  * cards:  several cards in view, swipe for more.
@@ -81,10 +82,7 @@ export function Slideshow({ slides, style = 'framed', seconds = 5, dark = false,
       role="region"
       aria-roledescription={t('carousel')}
       aria-label={label}
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
-      onBlur={() => setHold(false)}
+      {...keyboardHold(setHold)}
     >
       <ul ref={rail} className={'rail m-0 flex list-none snap-x snap-mandatory overflow-x-auto p-0 ' + (style === 'cards' ? 'gap-4' : 'gap-0')}>
         {slides.map((s, k) => (
