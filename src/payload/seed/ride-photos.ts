@@ -1,0 +1,47 @@
+/**
+ * Gives existing databases the ride photos added to the starter content after
+ * they were created. Runs on every start (from payload.config onInit) and is
+ * cheap when there is nothing to do.
+ *
+ * A ride gets the starter photo when it has none, or when it still shows a
+ * starter photo that the starter content has since replaced (REPLACED). A
+ * photo that staff chose is never touched.
+ */
+import fs from 'node:fs'
+import path from 'node:path'
+import type { Payload } from 'payload'
+import { rides } from '../../content/worlds'
+
+const CTX = { disableRevalidate: true, skipAudit: true }
+
+/** Old starter file (without extension) → the file that replaced it. */
+const REPLACED: Record<string, string> = { vortex: 'vortex2.jpg' }
+
+type RideDoc = { id: number | string; slug?: string; image?: { filename?: string } | number | string | null }
+
+export async function fillRidePhotos(payload: Payload) {
+  const starter = new Map(rides.filter((r) => r.image).map((r) => [r.slug, r.image!]))
+  const { docs } = await payload.find({ collection: 'rides', depth: 1, limit: 0, pagination: false, context: CTX })
+  const dir = path.resolve(process.cwd(), 'public/images')
+  const made = new Map<string, number | string>()
+  let filled = 0
+  for (const ride of docs as unknown as RideDoc[]) {
+    const want = ride.slug ? starter.get(ride.slug) : undefined
+    if (!want) continue
+    const file = want.url.split('/').pop() as string
+    const current = typeof ride.image === 'object' ? ride.image?.filename : ride.image ? '?' : undefined
+    const stale = current ? Object.entries(REPLACED).some(([old, by]) => by === file && new RegExp(`^${old}(-\\d+)?\\.jpg$`).test(current)) : false
+    if (current && !stale) continue
+    const filePath = path.join(dir, file)
+    if (!fs.existsSync(filePath)) continue
+    let id = made.get(file)
+    if (!id) {
+      const doc = await payload.create({ collection: 'media', data: { alt: want.alt }, filePath, context: CTX })
+      id = doc.id
+      made.set(file, id)
+    }
+    await payload.update({ collection: 'rides', id: ride.id, data: { image: id } as never, context: CTX })
+    filled++
+  }
+  return filled
+}
