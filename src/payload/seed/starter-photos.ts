@@ -1,6 +1,6 @@
 /**
- * Gives existing databases the ride photos added to the starter content after
- * they were created. Runs on every start (from payload.config onInit) and is
+ * Gives existing databases the ride photos and park map added to the starter
+ * content after they were created. Runs on every start (from payload.config onInit) and is
  * cheap when there is nothing to do.
  *
  * A ride gets the starter photo when it has none, or when it still shows a
@@ -44,4 +44,17 @@ export async function fillRidePhotos(payload: Payload) {
     filled++
   }
   return filled
+}
+
+export const PARK_MAP = { url: '/images/park-map.jpg', alt: 'Nicco Park map, from the main gate' }
+
+/** Plan your visit → Park map, when nobody has set one yet. */
+export async function fillParkMap(payload: Payload) {
+  const visit = (await payload.findGlobal({ slug: 'visit', depth: 0, context: CTX })) as { mapPdf?: unknown }
+  if (visit.mapPdf) return false
+  const filePath = path.resolve(process.cwd(), 'public/images/park-map.jpg')
+  if (!fs.existsSync(filePath)) return false
+  const doc = await payload.create({ collection: 'media', data: { alt: PARK_MAP.alt }, filePath, context: CTX })
+  await payload.updateGlobal({ slug: 'visit', data: { mapPdf: doc.id } as never, context: CTX })
+  return true
 }

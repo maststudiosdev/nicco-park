@@ -349,9 +349,11 @@ export async function getTips(lang: Lang = 'en'): Promise<Tip[]> {
 export async function getRoutes(lang: Lang = 'en'): Promise<Route[]> {
   return ((await visit(lang)).routes ?? []).map((f: Doc) => ({ title: f.title ?? '', body: f.body ?? '' }))
 }
-export async function getMapPdf(lang: Lang = 'en') {
+/** The park map from Plan your visit → Park map: an image (shown on the page) or a PDF (download only). */
+export async function getParkMap(lang: Lang = 'en') {
   const m = (await visit(lang)).mapPdf as MediaDoc | undefined
-  return m?.url ?? null
+  if (!m?.url) return null
+  return { url: m.url, image: m.mimeType?.startsWith('image/') ? toMedia(m) : undefined }
 }
 
 /* ------------------------------------------------------------------ */

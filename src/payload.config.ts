@@ -212,9 +212,10 @@ export default buildConfig({
       const { corporateMissing, seedCorporate } = await import('./payload/seed/corporate')
       if (await corporateMissing(payload)) await seedCorporate(payload)
       // Ride photos added to the starter content later: fill rides that still have none.
-      const { fillRidePhotos } = await import('./payload/seed/ride-photos')
+      const { fillParkMap, fillRidePhotos } = await import('./payload/seed/starter-photos')
       const photos = await fillRidePhotos(payload)
       if (photos) payload.logger.info(`[cms] added photos to ${photos} rides`)
+      if (await fillParkMap(payload)) payload.logger.info('[cms] added the park map')
       const { syncTranslations } = await import('./payload/seed')
       const added = await syncTranslations(payload)
       if (added) payload.logger.info(`[cms] added ${added} new interface strings`)

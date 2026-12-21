@@ -226,7 +226,7 @@ export const Visit: GlobalConfig = {
       ],
     },
     { name: 'tips', label: 'Good to know', type: 'array', fields: [{ name: 'title', type: 'text', localized: true }, { name: 'body', type: 'textarea', localized: true }] },
-    { name: 'mapPdf', label: 'Park map (PDF)', type: 'upload', relationTo: 'media' },
+    { name: 'mapPdf', label: 'Park map', type: 'upload', relationTo: 'media', admin: { description: 'The map on Plan your visit. An image is shown on the page and can be downloaded; a PDF is download only.' } },
   ],
 }
 

@@ -19,6 +19,7 @@ import type { Media as M } from '../../content/types'
 import { siteSettings } from '../../content/site'
 import { bowlRates, extras, laneTimes, tickets } from '../../content/tickets'
 import { rides, worlds } from '../../content/worlds'
+import { PARK_MAP } from './starter-photos'
 import bnJson from '../../i18n/messages/bn.json'
 import hiJson from '../../i18n/messages/hi.json'
 import { seedCorporate } from './corporate'
@@ -326,7 +327,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
   })
   await updateGlobal('header', { ...defaultHeader, announcements: [{ text: 'Winter Masti: 10% off online', href: '/offers/winter-masti', tone: 'yellow' }, { text: 'Snow Park is open', href: '/worlds/snow-park', tone: 'yellow' }] })
   await updateGlobal('footer', defaultFooter)
-  await updateGlobal('visit', { routes, food, tips })
+  await updateGlobal('visit', { routes, food, tips, mapPdf: await mediaId(PARK_MAP) })
   await updateGlobal('theme', { logo: await mediaId({ url: '/images/logo.png', alt: 'Nicco Park logo' }), favicon: await mediaId({ url: '/images/logo.png', alt: 'Nicco Park logo' }) })
   await updateGlobal('assistant', {
     enabled: true,
