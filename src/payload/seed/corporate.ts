@@ -12,6 +12,7 @@ import type { Payload } from 'payload'
 import { corporate } from './legacy/corporate'
 import { filings } from './legacy/filings'
 import { albums, mediaVideos } from './legacy/media-centre'
+import { defaultFooter } from './defaults'
 
 const CTX = { disableRevalidate: true, skipAudit: true }
 
@@ -123,4 +124,27 @@ function albumDate(images: string[]): string | undefined {
   }
   // A year in a title alone ("Durga Puja 2019") is not a date, so none is invented.
   return undefined
+}
+
+type FooterLink = { id?: string; label?: string | null; href?: string | null }
+type FooterColumn = { id?: string; heading?: string | null; links?: FooterLink[] | null }
+
+/**
+ * Footers created before the corporate pages had "Investors → /" (the home
+ * page). Point the site at the new pages: drop that placeholder link and add
+ * the Company column new sites get. Leaves any footer staff already fixed.
+ */
+export async function fixFooterInvestors(payload: Payload) {
+  const f = (await payload.findGlobal({ slug: 'footer', locale: 'en', depth: 0, context: CTX })) as { columns?: FooterColumn[] }
+  const columns = f.columns ?? []
+  const isPlaceholder = (l: FooterLink) => l.label?.trim() === 'Investors' && (l.href ?? '').replace(/#.*$/, '') === '/'
+  if (!columns.some((c) => (c.links ?? []).some(isPlaceholder))) return false
+  const next: FooterColumn[] = columns.map((c) => ({ ...c, links: (c.links ?? []).filter((l) => !isPlaceholder(l)) }))
+  const linked = next.some((c) => (c.links ?? []).some((l) => l.href === '/investors'))
+  if (!linked) {
+    const company = defaultFooter.columns.find((c) => c.heading === 'Company')
+    if (company) next.push({ heading: company.heading, links: company.links.map((l) => ({ ...l })) })
+  }
+  await payload.updateGlobal({ slug: 'footer', locale: 'en', data: { columns: next, _status: 'published' } as never, context: CTX })
+  return true
 }

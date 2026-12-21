@@ -209,8 +209,9 @@ export default buildConfig({
     // New interface strings from developers become editable in Settings → Interface text.
     if (totalDocs > 0) {
       // Sites that existed before the corporate & investor pages: load their content once.
-      const { corporateMissing, seedCorporate } = await import('./payload/seed/corporate')
+      const { corporateMissing, fixFooterInvestors, seedCorporate } = await import('./payload/seed/corporate')
       if (await corporateMissing(payload)) await seedCorporate(payload)
+      if (await fixFooterInvestors(payload)) payload.logger.info('[cms] footer: Investors now links to the investor pages')
       // Ride photos added to the starter content later: fill rides that still have none.
       const { fillParkMap, fillRidePhotos } = await import('./payload/seed/starter-photos')
       const photos = await fillRidePhotos(payload)
