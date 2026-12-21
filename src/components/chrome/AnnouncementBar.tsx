@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, Megaphone } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useLang } from '@/i18n/LangProvider'
+import { keyboardHold } from '@/lib/autoplay-hold'
 import type { Announcement } from '@/lib/cms'
 import { useSiteData } from '@/lib/site-data'
 import { SiteLink } from '../ui/SiteLink'
@@ -18,7 +19,7 @@ const TONE: Record<string, string> = {
 
 /**
  * CMS → Header → Announcement bar. One message at a time; several rotate
- * every 6 s (paused on hover/focus, never for reduced motion) with arrows.
+ * every 6 s (paused on hover and keyboard focus, never for reduced motion) with arrows.
  * Without JavaScript the first message shows.
  */
 export function AnnouncementBar({ items }: { items: Announcement[] }) {
@@ -41,7 +42,7 @@ export function AnnouncementBar({ items }: { items: Announcement[] }) {
     </>
   )
   return (
-    <div className={TONE[a.tone] ?? TONE.yellow} role="region" aria-label={t('Announcements')} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+    <div className={TONE[a.tone] ?? TONE.yellow} role="region" aria-label={t('Announcements')} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} {...keyboardHold(setHold)}>
       <div className="wrap flex min-h-10 items-center justify-center gap-2 py-1.5 text-center text-sm font-bold">
         {items.length > 1 && (
           <button type="button" aria-label={t('Previous message')} onClick={() => setI((x) => (x - 1 + items.length) % items.length)} className="grid size-8 flex-none place-items-center rounded-full hover:bg-black/10">
