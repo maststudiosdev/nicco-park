@@ -7,6 +7,7 @@ import { landingField } from '../fields/landing'
 import { previewUrl } from '../preview'
 import { revalidateAfterChange } from '../hooks/revalidate'
 import { slugRedirect } from '../hooks/redirects'
+import { Albums, Filings } from './investors'
 
 /** Standard access for a content area: public read (or published only), staff by level. */
 const areaAccess = (area: Area, read: 'public' | 'published' | 'staff' = 'public') => ({
@@ -831,6 +832,8 @@ export const collections: CollectionConfig[] = [
   Moments,
   Venues,
   Occasions,
+  Filings,
+  Albums,
   AuditLog,
   SavedSections,
   Redirects,

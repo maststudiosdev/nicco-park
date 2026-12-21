@@ -80,6 +80,8 @@ export interface Config {
     moments: Moment;
     venues: Venue;
     occasions: Occasion;
+    filings: Filing;
+    albums: Album;
     'audit-log': AuditLog;
     sections: Section;
     redirects: Redirect;
@@ -114,6 +116,8 @@ export interface Config {
     moments: MomentsSelect<false> | MomentsSelect<true>;
     venues: VenuesSelect<false> | VenuesSelect<true>;
     occasions: OccasionsSelect<false> | OccasionsSelect<true>;
+    filings: FilingsSelect<false> | FilingsSelect<true>;
+    albums: AlbumsSelect<false> | AlbumsSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     sections: SectionsSelect<false> | SectionsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -140,6 +144,7 @@ export interface Config {
     footer: Footer;
     visit: Visit;
     bowling: Bowling;
+    corporate: Corporate;
     tracking: Tracking;
     integrations: Integration;
     email: Email;
@@ -153,6 +158,7 @@ export interface Config {
     footer: FooterSelect<false> | FooterSelect<true>;
     visit: VisitSelect<false> | VisitSelect<true>;
     bowling: BowlingSelect<false> | BowlingSelect<true>;
+    corporate: CorporateSelect<false> | CorporateSelect<true>;
     tracking: TrackingSelect<false> | TrackingSelect<true>;
     integrations: IntegrationsSelect<false> | IntegrationsSelect<true>;
     email: EmailSelect<false> | EmailSelect<true>;
@@ -10117,6 +10123,88 @@ export interface Occasion {
   createdAt: string;
 }
 /**
+ * Every document on the Investors page: results, stock exchange letters, notices, policies. Upload the PDF, pick the section, and for yearly lists type the financial year (e.g. 2026-27). Newest first: set "Filed on" so it sorts to the top.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "filings".
+ */
+export interface Filing {
+  id: number;
+  /**
+   * As it should read on the page, e.g. "Financial results for 31.12.2026".
+   */
+  title: string;
+  section:
+    | 'corporate-overview'
+    | 'annual-reports'
+    | 'annual-returns'
+    | 'results'
+    | 'shareholder-meetings'
+    | 'board-meetings'
+    | 'announcements'
+    | 'newspaper'
+    | 'secretarial'
+    | 'policies'
+    | 'iepf'
+    | 'shareholder-services'
+    | 'other';
+  /**
+   * Financial year like 2026-27, or a sub-heading such as "Details of unpaid dividend". Leave empty for none.
+   */
+  group?: string | null;
+  source?: ('upload' | 'link') | null;
+  /**
+   * MP4 (H.264) or WebM, 1280 × 720 or 1920 × 1080, 10–60 seconds, under 20 MB. No sound needed for "silent loop".
+   */
+  file?: (number | null) | Media;
+  /**
+   * Full address, e.g. https://www.bseindia.com/… Files from the old website keep their https://www.niccoparks.com/wp-content/uploads/… address.
+   */
+  url?: string | null;
+  date?: string | null;
+  isNew?: boolean | null;
+  /**
+   * Only used when two filings have the same date (lower first).
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Photo albums and press clippings on the Media centre page. Newest first.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "albums".
+ */
+export interface Album {
+  id: number;
+  title: string;
+  kind: 'gallery' | 'press';
+  date?: string | null;
+  summary?: string | null;
+  images?:
+    | {
+        source?: ('upload' | 'link') | null;
+        /**
+         * MP4 (H.264) or WebM, 1280 × 720 or 1920 × 1080, 10–60 seconds, under 20 MB. No sound needed for "silent loop".
+         */
+        file?: (number | null) | Media;
+        /**
+         * Pictures from the old website keep their https://www.niccoparks.com/wp-content/uploads/… address.
+         */
+        url?: string | null;
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Lower numbers show first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Who changed what, across the whole CMS. Read-only.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -10194,6 +10282,7 @@ export interface Role {
     pages?: ('none' | 'view' | 'edit' | 'publish' | 'full') | null;
     campaigns?: ('none' | 'view' | 'edit' | 'publish' | 'full') | null;
     journal?: ('none' | 'view' | 'edit' | 'publish' | 'full') | null;
+    investors?: ('none' | 'view' | 'edit' | 'publish' | 'full') | null;
     park?: ('none' | 'view' | 'edit' | 'publish' | 'full') | null;
     moments?: ('none' | 'view' | 'edit' | 'publish' | 'full') | null;
     products?: ('none' | 'view' | 'edit' | 'publish' | 'full') | null;
@@ -10445,6 +10534,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'occasions';
         value: number | Occasion;
+      } | null)
+    | ({
+        relationTo: 'filings';
+        value: number | Filing;
+      } | null)
+    | ({
+        relationTo: 'albums';
+        value: number | Album;
       } | null)
     | ({
         relationTo: 'audit-log';
@@ -15953,6 +16050,45 @@ export interface OccasionsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "filings_select".
+ */
+export interface FilingsSelect<T extends boolean = true> {
+  title?: T;
+  section?: T;
+  group?: T;
+  source?: T;
+  file?: T;
+  url?: T;
+  date?: T;
+  isNew?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "albums_select".
+ */
+export interface AlbumsSelect<T extends boolean = true> {
+  title?: T;
+  kind?: T;
+  date?: T;
+  summary?: T;
+  images?:
+    | T
+    | {
+        source?: T;
+        file?: T;
+        url?: T;
+        alt?: T;
+        id?: T;
+      };
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "audit-log_select".
  */
 export interface AuditLogSelect<T extends boolean = true> {
@@ -17295,6 +17431,7 @@ export interface RolesSelect<T extends boolean = true> {
         pages?: T;
         campaigns?: T;
         journal?: T;
+        investors?: T;
         park?: T;
         moments?: T;
         products?: T;
@@ -17702,6 +17839,144 @@ export interface Bowling {
   createdAt?: string | null;
 }
 /**
+ * Company profile, investor contacts, projects, awards, certifications and videos.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "corporate".
+ */
+export interface Corporate {
+  id: number;
+  profile?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  vision?: string | null;
+  mission?: string | null;
+  policy?: string | null;
+  company?: {
+    heading?: string | null;
+    body?: string | null;
+  };
+  registeredOffice?: {
+    name?: string | null;
+    address?: string | null;
+    phone?: string | null;
+    email?: string | null;
+    cin?: string | null;
+    gstin?: string | null;
+    /**
+     * Used for the BSE links on the Investors page.
+     */
+    bseCode?: string | null;
+  };
+  grievance?:
+    | {
+        name: string;
+        role?: string | null;
+        email?: string | null;
+        phone?: string | null;
+        address?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  management?:
+    | {
+        name: string;
+        role?: string | null;
+        email?: string | null;
+        phone?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  nodalOfficers?:
+    | {
+        name: string;
+        role?: string | null;
+        email?: string | null;
+        phone?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  registrar?: {
+    name?: string | null;
+    address?: string | null;
+    phone?: string | null;
+    fax?: string | null;
+    email?: string | null;
+    website?: string | null;
+  };
+  projects?:
+    | {
+        heading: string;
+        intro?: string | null;
+        body?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        bullets?:
+          | {
+              heading?: string | null;
+              items?:
+                | {
+                    text: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  awards?:
+    | {
+        year: string;
+        items?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  certificationsIntro?: string | null;
+  certifications?:
+    | {
+        name: string;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  certificateImages?:
+    | {
+        /**
+         * Upload, or leave empty and use the old address below.
+         */
+        image?: (number | null) | Media;
+        /**
+         * https://www.niccoparks.com/wp-content/uploads/…
+         */
+        url?: string | null;
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  videos?:
+    | {
+        youtubeId: string;
+        title?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Google Analytics 4, Google Ads, Meta Pixel, consent banner, and what search engines and AI assistants may read.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -18080,6 +18355,139 @@ export interface BowlingSelect<T extends boolean = true> {
     | T
     | {
         time?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "corporate_select".
+ */
+export interface CorporateSelect<T extends boolean = true> {
+  profile?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  vision?: T;
+  mission?: T;
+  policy?: T;
+  company?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+      };
+  registeredOffice?:
+    | T
+    | {
+        name?: T;
+        address?: T;
+        phone?: T;
+        email?: T;
+        cin?: T;
+        gstin?: T;
+        bseCode?: T;
+      };
+  grievance?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        email?: T;
+        phone?: T;
+        address?: T;
+        id?: T;
+      };
+  management?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        email?: T;
+        phone?: T;
+        id?: T;
+      };
+  nodalOfficers?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        email?: T;
+        phone?: T;
+        id?: T;
+      };
+  registrar?:
+    | T
+    | {
+        name?: T;
+        address?: T;
+        phone?: T;
+        fax?: T;
+        email?: T;
+        website?: T;
+      };
+  projects?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        body?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        bullets?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  awards?:
+    | T
+    | {
+        year?: T;
+        items?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  certificationsIntro?: T;
+  certifications?:
+    | T
+    | {
+        name?: T;
+        note?: T;
+        id?: T;
+      };
+  certificateImages?:
+    | T
+    | {
+        image?: T;
+        url?: T;
+        alt?: T;
+        id?: T;
+      };
+  videos?:
+    | T
+    | {
+        youtubeId?: T;
+        title?: T;
         id?: T;
       };
   updatedAt?: T;

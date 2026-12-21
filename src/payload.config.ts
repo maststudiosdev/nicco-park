@@ -208,6 +208,9 @@ export default buildConfig({
     }
     // New interface strings from developers become editable in Settings → Interface text.
     if (totalDocs > 0) {
+      // Sites that existed before the corporate & investor pages: load their content once.
+      const { corporateMissing, seedCorporate } = await import('./payload/seed/corporate')
+      if (await corporateMissing(payload)) await seedCorporate(payload)
       const { syncTranslations } = await import('./payload/seed')
       const added = await syncTranslations(payload)
       if (added) payload.logger.info(`[cms] added ${added} new interface strings`)

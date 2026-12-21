@@ -21,6 +21,7 @@ import { bowlRates, extras, laneTimes, tickets } from '../../content/tickets'
 import { rides, worlds } from '../../content/worlds'
 import bnJson from '../../i18n/messages/bn.json'
 import hiJson from '../../i18n/messages/hi.json'
+import { seedCorporate } from './corporate'
 import { aboutLayout, defaultFooter, defaultHeader, eventSlug, homeLayout, offerSlug, showcaseLayout, TICKER } from './defaults'
 
 type Dict = Record<string, string>
@@ -387,6 +388,8 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
   /* ------------------------------------------------------------------ */
   /*  Interface text (buttons, labels, small print)                     */
   /* ------------------------------------------------------------------ */
+  await seedCorporate(payload, { log })
+
   log('interface text')
   const added = await syncTranslations(payload)
 

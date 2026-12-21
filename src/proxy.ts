@@ -34,7 +34,13 @@ async function redirectFor(req: NextRequest): Promise<Rule | undefined> {
     }
   }
   const p = norm(req.nextUrl.pathname)
-  return rules.map.get(p) ?? rules.map.get(p.replace(/^\/(en|bn|hi)(?=\/|$)/, '') || '/')
+  const exact = rules.map.get(p)
+  if (exact) return exact
+  // A rule for an old address without a language ("/projects") also covers "/bn/projects",
+  // and then sends the visitor to the new page in their own language.
+  const lang = p.match(/^\/(en|bn|hi)(?=\/|$)/)?.[1]
+  const loose = rules.map.get(p.replace(/^\/(en|bn|hi)(?=\/|$)/, '') || '/')
+  return loose && lang ? { ...loose, to: loose.to.replace(/^\/(en|bn|hi)(?=[/#?]|$)/, `/${lang}`) } : loose
 }
 /** This server's own address, for calls it makes to itself. */
 const self = (req: NextRequest) => (process.env.INTERNAL_URL || `http://127.0.0.1:${process.env.PORT || (/^\d{2,5}$/.test(req.nextUrl.port) ? req.nextUrl.port : 3000)}`).replace(/\/$/, '')
@@ -52,7 +58,7 @@ export async function proxy(req: NextRequest) {
   const set: [string, string, number][] = []
 
   const rule = await redirectFor(req)
-  if (rule && norm(rule.to) !== norm(url.pathname)) {
+  if (rule && norm(rule.to.split('#')[0]) !== norm(url.pathname)) {
     // Keep ad and tracking tags (gclid, utm_…) through the redirect.
     const dest = new URL(rule.to, req.url)
     url.searchParams.forEach((v, k) => dest.searchParams.has(k) || dest.searchParams.set(k, v))
@@ -96,5 +102,5 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   // Old site addresses (.html, .php, .aspx) come through too, so they can be redirected.
-  matcher: ['/((?!admin|api|next|_next|media|images|fonts|favicon|robots.txt|llms.txt|sitemap.xml|.*\\.(?:png|jpe?g|gif|webp|avif|svg|ico|css|js|map|woff2?|ttf|otf|txt|xml|mp4|webm|pdf|json)$).*)'],
+  matcher: ['/((?!admin|api|next|_next|media/.|images|fonts|favicon|robots.txt|llms.txt|sitemap.xml|.*\\.(?:png|jpe?g|gif|webp|avif|svg|ico|css|js|map|woff2?|ttf|otf|txt|xml|mp4|webm|pdf|json)$).*)'],
 }
