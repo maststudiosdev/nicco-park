@@ -176,6 +176,7 @@ export const getSiteSettings = cache(async (lang: Lang = 'en'): Promise<SiteSett
     phones: ((g.phones ?? []) as Doc[]).filter((p) => p.display && p.tel).map((p) => ({ display: p.display, tel: p.tel })),
     email: g.email ?? '',
     eventsEmail: g.eventsEmail || g.email || '',
+    bowlPhone: g.bowlPhoneDisplay && g.bowlPhoneTel ? { display: g.bowlPhoneDisplay, tel: g.bowlPhoneTel } : undefined,
     companyLine: g.companyLine ?? '',
     cin: g.cin ?? '',
     gstn: g.gstn ?? '',

@@ -57,6 +57,13 @@ export const SiteSettings: GlobalConfig = {
               ],
             },
             {
+              type: 'row',
+              fields: [
+                { name: 'bowlPhoneDisplay', label: 'Super Bowl phone', type: 'text', admin: { width: '50%', description: 'Shown on the Super Bowl page, e.g. 033 6521 5530. Empty = the main number.' } },
+                { name: 'bowlPhoneTel', label: 'Super Bowl phone (for dialling)', type: 'text', admin: { width: '50%', description: 'e.g. +913365215530' } },
+              ],
+            },
+            {
               name: 'eventsEmail',
               label: 'Events enquiries email',
               type: 'email',

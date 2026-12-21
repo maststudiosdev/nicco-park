@@ -421,7 +421,7 @@ export async function TodayStatusSection({ block, lang, t, id }: { block: BlockO
           </span>
           <h2 className="display text-[32px] md:text-[36px]">{t('Book on WhatsApp')}</h2>
           <p className="text-[17px] leading-relaxed">{t('Buy tickets, change a date or ask anything, in English, বাংলা or हिन्दी. Your QR ticket arrives in the same chat.')}</p>
-          <a href={whatsappHref(site)} className="mt-auto inline-flex min-h-14 items-center justify-center rounded-2xl bg-wa-ink font-bold text-white">
+          <a href={whatsappHref(site)} {...(site.whatsapp && { target: "_blank", rel: "noopener" })} className="mt-auto inline-flex min-h-14 items-center justify-center rounded-2xl bg-wa-ink font-bold text-white">
             {t('Chat with Nicco Park')}
           </a>
         </div>

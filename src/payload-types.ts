@@ -17579,6 +17579,14 @@ export interface SiteSetting {
   cin?: string | null;
   gstn?: string | null;
   /**
+   * Shown on the Super Bowl page, e.g. 033 6521 5530. Empty = the main number.
+   */
+  bowlPhoneDisplay?: string | null;
+  /**
+   * e.g. +913365215530
+   */
+  bowlPhoneTel?: string | null;
+  /**
    * Where event, party and group enquiries go (Groups & events, What’s on). Empty = the main email above.
    */
   eventsEmail?: string | null;
@@ -18146,6 +18154,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   email?: T;
   cin?: T;
   gstn?: T;
+  bowlPhoneDisplay?: T;
+  bowlPhoneTel?: T;
   eventsEmail?: T;
   officialChannels?: T;
   todayHours?: T;

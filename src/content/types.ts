@@ -28,6 +28,8 @@ export type SiteSettings = {
   /** Every public number, for the footer. The first is `phone`. */
   phones: { display: string; tel: string }[]
   email: string
+  /** Super Bowl's own line (lanes, parties). */
+  bowlPhone?: { display: string; tel: string }
   /** Event, party and group enquiries. */
   eventsEmail?: string
   /** Shown under the company name in the footer. */

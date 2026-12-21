@@ -6,6 +6,7 @@ import * as migration_20261211_063714_ticket_booking_links from './20261211_0637
 import * as migration_20261218_061226_winter_prices_snow_park from './20261218_061226_winter_prices_snow_park';
 import * as migration_20261221_052938_investors_corporate from './20261221_052938_investors_corporate';
 import * as migration_20261221_125259_events_email from './20261221_125259_events_email';
+import * as migration_20261221_130933_bowl_phone from './20261221_130933_bowl_phone';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261221_125259_events_email.up,
     down: migration_20261221_125259_events_email.down,
-    name: '20261221_125259_events_email'
+    name: '20261221_125259_events_email',
+  },
+  {
+    up: migration_20261221_130933_bowl_phone.up,
+    down: migration_20261221_130933_bowl_phone.down,
+    name: '20261221_130933_bowl_phone'
   },
 ];

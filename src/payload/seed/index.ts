@@ -313,6 +313,8 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
     phones: siteSettings.phones,
     email: siteSettings.email,
     eventsEmail: siteSettings.eventsEmail,
+    bowlPhoneDisplay: siteSettings.bowlPhone?.display,
+    bowlPhoneTel: siteSettings.bowlPhone?.tel,
     companyLine: siteSettings.companyLine,
     cin: siteSettings.cin,
     gstn: siteSettings.gstn,
