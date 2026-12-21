@@ -140,7 +140,7 @@ export const rides: Ride[] = [
   r('dry', 'Octopus', 'little', 'octopus', 'Colourful pods that spin as the platform turns.', 'day'),
   r('dry', 'Children’s Corner', 'little', 'corner', 'Slides, swings and see-saws for little adventurers.', 'day'),
   r('dry', 'Water Merry-Go-Round', 'little', 'watermerry', 'Pick a boat and set sail on a gentle ride.', 'day'),
-  r('dry', 'Flume Ride', 'little', null, 'A splashy water ride in the Children’s Corner.', 'day'),
+  r('dry', 'Flume Ride', 'little', 'flumeride', 'A splashy water ride in the Children’s Corner.', 'day'),
   r('dry', 'Shoot the Bhoot', 'sights', 'shootthebhoot', 'A laser-shooting game on a rotating deck, for up to 45 players at a time.', 'day'),
   r('dry', '7D Virtual Theatre', 'sights', 'theatre7d', '3D visuals with sensory effects, 28 seats a show.', 'day'),
   r('dry', 'Eiffel Tower', 'sights', 'eiffel', 'Panoramic views across the park.', 'day'),
@@ -159,7 +159,7 @@ export const rides: Ride[] = [
   r('wet', 'Rain Dance', 'family', 'raindance', 'Music, sprinklers and the best party in the park.', 'package'),
   r('wet', 'Pirate Bay', 'little', 'piratebay2', 'A water-play fortress with sprays and a giant tipping bucket.', 'package'),
   r('wet', 'Niagara', 'sights', 'niagara', 'Our rock waterfall, the classic photo spot.', 'package'),
-  r('wet', 'Lazy River', 'family', null, 'A slow float around the Crusader island.', 'package', 'maintenance'),
+  r('wet', 'Lazy River', 'family', 'lazyriver', 'A slow float around the Crusader island.', 'package', 'maintenance'),
 ]
 
 export const rideKindLabel: Record<Ride['kind'], string> = {
