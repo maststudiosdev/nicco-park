@@ -227,8 +227,14 @@ export default buildConfig({
       if (photos) payload.logger.info(`[cms] added photos to ${photos} rides`)
       if (await fillParkMap(payload)) payload.logger.info('[cms] added the park map')
       const { syncTranslations } = await import('./payload/seed')
-      const added = await syncTranslations(payload)
-      if (added) payload.logger.info(`[cms] added ${added} new interface strings`)
+      // `next build` starts several workers at once, and each runs this. Only one can insert the
+      // new strings; for the others a locked database or a duplicate row is expected, not fatal.
+      try {
+        const added = await syncTranslations(payload)
+        if (added) payload.logger.info(`[cms] added ${added} new interface strings`)
+      } catch (e) {
+        payload.logger.warn(`[cms] interface strings not synced this time (another process is doing it): ${(e as Error).message.split('\n')[0].slice(0, 120)}`)
+      }
     }
     // Demo bookings, scans and A/B traffic for the Operations dashboard. On while developing
     // (OPS_DEMO_DATA=0 to skip); in production only when OPS_DEMO_DATA=1 is set on purpose.
