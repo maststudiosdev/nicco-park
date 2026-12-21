@@ -180,3 +180,60 @@ export type Faq = { q: string; a: string }
 export type FoodOutlet = { name: string; where: string; blurb: string; tone: 'yellow' | 'wet' | 'neutral' | 'bowl' }
 export type Tip = { title: string; body: string }
 export type Route = { title: string; body: string }
+
+/* ------------------------------------------------------------------ */
+/*  Corporate & investor pages (copied from the old niccoparks.com)    */
+/* ------------------------------------------------------------------ */
+
+/** Where a filing is listed on the Investors page. Order here = order on the page. */
+export const FILING_SECTIONS = [
+  { value: 'corporate-overview', label: 'Corporate overview' },
+  { value: 'annual-reports', label: 'Annual reports & AGM notices' },
+  { value: 'annual-returns', label: 'Annual returns (MGT-7)' },
+  { value: 'results', label: 'Financial results' },
+  { value: 'shareholder-meetings', label: 'AGM, EGM & postal ballot notices' },
+  { value: 'board-meetings', label: 'Notices of board meetings' },
+  { value: 'announcements', label: 'Stock exchange communications' },
+  { value: 'newspaper', label: 'Newspaper publications' },
+  { value: 'secretarial', label: 'Secretarial compliance reports' },
+  { value: 'policies', label: 'Charters, policies & codes' },
+  { value: 'iepf', label: 'Unclaimed dividends & IEPF' },
+  { value: 'shareholder-services', label: 'Shareholder services' },
+  { value: 'other', label: 'Other disclosures' },
+] as const
+export type FilingSection = (typeof FILING_SECTIONS)[number]['value']
+
+/** Starter data for CMS → Investor filings. */
+export type FilingSeed = { section: FilingSection; group?: string; title: string; url: string; isNew?: boolean }
+
+/** Payload collection `filings`, as the Investors page reads it. */
+export type Filing = { id: string; section: FilingSection; group?: string; title: string; href: string; isNew: boolean; date?: string; kind: 'pdf' | 'video' | 'link' }
+
+/** A picture that is either in the media library or still at its old niccoparks.com address. */
+export type PictureRef = { url: string; alt: string; width?: number; height?: number }
+
+/** Payload collection `albums` (Media centre). */
+export type Album = { id: string; kind: 'gallery' | 'press'; title: string; date?: string; summary?: string; images: PictureRef[] }
+
+export type Person = { name: string; role: string; email?: string; phone?: string; address?: string }
+
+/** Payload global `corporate`. */
+export type CorporateInfo = {
+  profile: string[]
+  vision: string
+  mission: string
+  policy: string
+  company: { heading: string; body: string }
+  grievance: Person[]
+  registrar: { name: string; address: string; phone: string; fax?: string; email: string; website?: string }
+  management: Person[]
+  nodalOfficers: Person[]
+  registeredOffice: { name: string; address: string; phone: string; email: string; cin: string; gstin: string }
+  bseCode?: string
+  projects: { heading: string; intro: string; body: string[]; bullets: { heading: string; items: string[] }[] }[]
+  awards: { year: string; items: string[] }[]
+  certifications: { name: string; note: string }[]
+  certificateImages: PictureRef[]
+  certificationsIntro: string
+  videos: { youtubeId: string; title: string }[]
+}

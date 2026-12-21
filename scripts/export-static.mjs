@@ -107,4 +107,6 @@ writeFileSync(
 <script>var l='en';try{l=localStorage.getItem('np-lang')||'en'}catch(e){}if(!/^(en|bn|hi)$/.test(l))l='en';location.replace(l+'.html'+location.hash)</script>
 `,
 )
+// Apache / LiteSpeed hosting: redirects from the CMS and extensionless addresses.
+execSync('npx payload run scripts/write-htaccess.ts', { cwd: root, stdio: 'inherit', env: { ...process.env, AUTO_SEED: '0' } })
 console.log('\nStatic site ready in out/. Preview with: npx serve out')

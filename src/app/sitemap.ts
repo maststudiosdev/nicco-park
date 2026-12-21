@@ -5,7 +5,7 @@ import { absUrl } from '@/lib/seo'
 
 export const dynamic = 'force-static'
 
-const BUILT_IN = new Set(['book', 'offers', 'whats-on', 'plan', 'groups', 'moments', 'journal', 'my-nicco', 'worlds', 'hero-options', 'section-library'])
+const BUILT_IN = new Set(['book', 'offers', 'whats-on', 'plan', 'groups', 'moments', 'journal', 'my-nicco', 'worlds', 'hero-options', 'section-library', 'investors', 'corporate', 'projects', 'media-centre', 'certifications'])
 
 /** Every public page in all three languages, each listing its translations. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -18,6 +18,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/groups', priority: 0.7 },
     { path: '/moments', priority: 0.6 },
     { path: '/journal', priority: 0.8 },
+    { path: '/investors', priority: 0.6 },
+    { path: '/corporate', priority: 0.5 },
+    { path: '/projects', priority: 0.4 },
+    { path: '/media-centre', priority: 0.4 },
+    { path: '/certifications', priority: 0.4 },
     ...worlds.map((w) => ({ path: `/worlds/${w.slug}`, priority: 0.8 })),
     ...posts.map((p) => ({ path: `/journal/${p.slug}`, priority: 0.7, lastModified: p.updated ?? p.published })),
     ...offers.filter((o) => o.hasLanding).map((o) => ({ path: `/offers/${o.slug}`, priority: 0.7 })),

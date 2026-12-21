@@ -13,6 +13,7 @@
     "build": "next build",
     "start": "next start",
     "export": "node scripts/export-static.mjs",
+    "htaccess": "payload run scripts/write-htaccess.ts",
     "typecheck": "tsc --noEmit",
     "i18n:check": "node scripts/i18n-check.mjs",
     "payload": "payload",
@@ -22,6 +23,7 @@
     "generate:importmap": "payload generate:importmap",
     "migrate:create": "payload migrate:create",
     "migrate": "payload migrate",
+    "seed:corporate": "payload run scripts/seed-corporate.ts",
     "seed:fresh": "node scripts/reset-cms.mjs && payload run scripts/seed.ts"
   },
   "dependencies": {

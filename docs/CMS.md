@@ -291,6 +291,38 @@ lands in the Leads inbox.
   IDs, the website channel/POS, webhooks and written permission. The status
   box on that tab shows whether the connection works.
 
+## Investors, corporate pages and the Media centre
+
+These pages replace the company section of the old niccoparks.com (copied on 21 Dec 2026):
+
+| Page | Address | Edited in |
+|---|---|---|
+| Investor information | `/en/investors` | Investors & corporate → **Investor filings** (one row per PDF or link) and **Corporate & investors** (contacts) |
+| Corporate profile | `/en/corporate` | Corporate & investors → Company profile, Investor contacts |
+| Projects | `/en/projects` | Corporate & investors → Projects |
+| Media centre | `/en/media-centre` | **Media centre albums**, and Corporate & investors → Videos |
+| Certifications | `/en/certifications` | Corporate & investors → Certifications |
+
+**Adding a new filing** (results, stock exchange letter, notice): Investor filings → Create new → upload the PDF,
+pick the section, type the financial year (e.g. `2026-27`) for yearly lists, set "Filed on", Save. Rows sort
+newest first. On the static copy of the site a new filing goes live with the next `pnpm export` and upload.
+
+**Old files stay where they are.** The ~440 filings and ~90 press/gallery pictures copied from the old site
+still point at `https://www.niccoparks.com/wp-content/uploads/…`. When our build replaces WordPress on Nicco's
+server, keep the `wp-content/uploads/` folder in place so those links (and links from BSE, Google and emails)
+keep working. New uploads go to the media library (`/media/…`).
+
+**Old addresses** (`/corporates/`, `/annual-reports/`, `/financials/`, `/projects/`, `/media/`, `/gallery/`,
+`/video/`, `/certifications/`, `/certification/`) are in Marketing → Redirects. `pnpm export` also writes them
+into `out/.htaccess` for Apache/LiteSpeed hosting, together with the rule that serves `/en/investors` from
+`/en/investors.html`.
+
+Staff need the **Investor filings, corporate pages & media centre** permission (Settings → Roles) to edit these.
+Filing titles and the company text are kept in English; the Bengali and Hindi pages show English for them
+until someone fills in those languages in the CMS.
+
+Existing databases load this content once on the next start (or run `pnpm seed:corporate`).
+
 ## What is stored where (and why)
 
 The research behind this design: theme parks and ticketing systems

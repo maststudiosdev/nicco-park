@@ -3,6 +3,7 @@ import { allow, anyone, hiddenUnless, loggedIn, type Area } from '../access'
 import { revalidateGlobal } from '../hooks/revalidate'
 import { linkField } from '../fields/common'
 import { previewUrl } from '../preview'
+import { Corporate } from './corporate'
 
 const live = (path: string) => ({ url: ({ locale, req }: { locale: { code: string }; req: Parameters<typeof previewUrl>[2] }) => previewUrl(path, locale?.code, req) })
 
@@ -589,4 +590,4 @@ export const Assistant: GlobalConfig = {
   ],
 }
 
-export const globals: GlobalConfig[] = [SiteSettings, Theme, Header, Footer, Visit, Bowling, Tracking, Integrations, Email, Assistant]
+export const globals: GlobalConfig[] = [SiteSettings, Theme, Header, Footer, Visit, Bowling, Corporate, Tracking, Integrations, Email, Assistant]
