@@ -150,7 +150,7 @@ export const rides: Ride[] = [
   r('wet', 'Aqua Drop', 'thrill', 'aquadrop', 'New: steep drops and sudden turns in a closed tube.', 'package'),
   r('wet', 'Aqua Curl', 'thrill', 'newrides', 'New: twists all the way down.', 'package'),
   r('wet', 'Crusader Ride', 'thrill', 'crusader', 'A bright orange-and-white slide with twists and a splash finish.', 'package'),
-  r('wet', 'Body Slide', 'thrill', null, 'Race down the bright red slide into a burst of water.', 'package'),
+  r('wet', 'Body Slide', 'thrill', 'bodyslide', 'Race down the bright red slide into a burst of water.', 'package'),
   r('wet', 'Wave Runner', 'thrill', 'waverunner', 'Race your friends down the colourful slides.', 'package'),
   r('wet', 'Crazy River', 'family', 'crazyriver', 'Grab a tube and a friend and go with the flow.', 'package'),
   r('wet', 'Family Swirl Ride', 'family', 'squirl', 'A twisting flume into a giant funnel, for the whole crew.', 'package'),
