@@ -13,6 +13,7 @@ import { corporate } from './legacy/corporate'
 import { filings } from './legacy/filings'
 import { albums, mediaVideos } from './legacy/media-centre'
 import { defaultFooter } from './defaults'
+import { siteRedirects } from './legacy/site-redirects'
 
 const CTX = { disableRevalidate: true, skipAudit: true }
 
@@ -96,10 +97,23 @@ export async function seedCorporate(payload: Payload, opts: { log?: (m: string) 
     }
   }
 
-  for (const r of legacyRedirects) {
-    const have = await payload.count({ collection: 'redirects', where: { from: { equals: r.from } } })
-    if (!have.totalDocs) await payload.create({ collection: 'redirects', context: CTX, data: { ...r, type: '301' } as never })
+  await ensureRedirects(payload)
+}
+
+/**
+ * Adds any old-site redirect this database doesn't have yet (by its "from"
+ * address). Runs on every start; never changes a redirect staff edited.
+ */
+export async function ensureRedirects(payload: Payload) {
+  const { docs } = await payload.find({ collection: 'redirects', depth: 0, limit: 0, pagination: false, context: CTX })
+  const have = new Set((docs as { from?: string }[]).map((d) => (d.from ?? '').replace(/\/$/, '').toLowerCase()))
+  let added = 0
+  for (const r of [...legacyRedirects, ...siteRedirects]) {
+    if (have.has(r.from.toLowerCase())) continue
+    await payload.create({ collection: 'redirects', context: CTX, data: { ...r, type: '301' } as never })
+    added++
   }
+  return added
 }
 
 /** A date written in the title or file name (18.10.2026, 30-09-2013, 14.11.25), as an ISO date. */
