@@ -142,7 +142,7 @@ export const rides: Ride[] = [
   r('dry', 'Water Merry-Go-Round', 'little', 'watermerry', 'Pick a boat and set sail on a gentle ride.', 'day'),
   r('dry', 'Flume Ride', 'little', null, 'A splashy water ride in the Children’s Corner.', 'day'),
   r('dry', 'Shoot the Bhoot', 'sights', 'shootthebhoot', 'A laser-shooting game on a rotating deck, for up to 45 players at a time.', 'day'),
-  r('dry', '7D Virtual Theatre', 'sights', null, '3D visuals with sensory effects, 28 seats a show.', 'day'),
+  r('dry', '7D Virtual Theatre', 'sights', 'theatre7d', '3D visuals with sensory effects, 28 seats a show.', 'day'),
   r('dry', 'Eiffel Tower', 'sights', 'eiffel', 'Panoramic views across the park.', 'day'),
   r('dry', 'MiG-21', 'sights', 'mig', 'A real fighter jet from the Indian Air Force.', 'day'),
   r('wet', 'Tornado Funnel', 'thrill', 'funnel', 'A 260-foot tunnel into a 40-foot cone, with a moment of zero gravity.', 'package'),
