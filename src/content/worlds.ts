@@ -136,7 +136,7 @@ export const rides: Ride[] = [
   r('dry', 'Cruiser', 'family', 'cruiser', 'One more ride to add to your day.', 'day'),
   r('dry', 'Mirror Maze', 'family', 'mirror', 'Find your way out before your friends do.', 'day'),
   r('dry', 'Vortex', 'family', 'vortex2', 'A spinning ride that sweeps you up in the movement.', 'day'),
-  r('dry', 'Caterpillar', 'family', 'caterpillar', 'Connected seats on a cheerful, colourful track.', 'day'),
+  r('dry', 'Caterpillar', 'family', 'caterpillar2', 'Connected seats on a cheerful, colourful track.', 'day'),
   r('dry', 'Octopus', 'little', 'octopus', 'Colourful pods that spin as the platform turns.', 'day'),
   r('dry', 'Children’s Corner', 'little', 'corner', 'Slides, swings and see-saws for little adventurers.', 'day'),
   r('dry', 'Water Merry-Go-Round', 'little', 'watermerry', 'Pick a boat and set sail on a gentle ride.', 'day'),

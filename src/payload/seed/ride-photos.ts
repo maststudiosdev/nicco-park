@@ -15,7 +15,7 @@ import { rides } from '../../content/worlds'
 const CTX = { disableRevalidate: true, skipAudit: true }
 
 /** Old starter file (without extension) → the file that replaced it. */
-const REPLACED: Record<string, string> = { vortex: 'vortex2.jpg' }
+const REPLACED: Record<string, string> = { vortex: 'vortex2.jpg', caterpillar: 'caterpillar2.jpg' }
 
 type RideDoc = { id: number | string; slug?: string; image?: { filename?: string } | number | string | null }
 
