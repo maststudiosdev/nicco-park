@@ -226,6 +226,8 @@ export default buildConfig({
       const photos = await fillRidePhotos(payload)
       if (photos) payload.logger.info(`[cms] added photos to ${photos} rides`)
       if (await fillParkMap(payload)) payload.logger.info('[cms] added the park map')
+      const { fillEventsEmail } = await import('./payload/seed/contacts')
+      if (await fillEventsEmail(payload)) payload.logger.info('[cms] set the events enquiries email')
       const { syncTranslations } = await import('./payload/seed')
       // `next build` starts several workers at once, and each runs this. Only one can insert the
       // new strings; for the others a locked database or a duplicate row is expected, not fatal.

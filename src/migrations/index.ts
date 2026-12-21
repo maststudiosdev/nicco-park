@@ -5,6 +5,7 @@ import * as migration_20261203_060251_ticket_choose from './20261203_060251_tick
 import * as migration_20261211_063714_ticket_booking_links from './20261211_063714_ticket_booking_links';
 import * as migration_20261218_061226_winter_prices_snow_park from './20261218_061226_winter_prices_snow_park';
 import * as migration_20261221_052938_investors_corporate from './20261221_052938_investors_corporate';
+import * as migration_20261221_125259_events_email from './20261221_125259_events_email';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261221_052938_investors_corporate.up,
     down: migration_20261221_052938_investors_corporate.down,
-    name: '20261221_052938_investors_corporate'
+    name: '20261221_052938_investors_corporate',
+  },
+  {
+    up: migration_20261221_125259_events_email.up,
+    down: migration_20261221_125259_events_email.down,
+    name: '20261221_125259_events_email'
   },
 ];

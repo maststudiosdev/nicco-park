@@ -56,6 +56,12 @@ export const SiteSettings: GlobalConfig = {
                 { name: 'gstn', label: 'GSTN', type: 'text', admin: { width: '33%' } },
               ],
             },
+            {
+              name: 'eventsEmail',
+              label: 'Events enquiries email',
+              type: 'email',
+              admin: { description: 'Where event, party and group enquiries go (Groups & events, What’s on). Empty = the main email above.' },
+            },
             { name: 'officialChannels', type: 'textarea', localized: true },
           ],
         },

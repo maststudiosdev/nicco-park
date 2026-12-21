@@ -7,6 +7,7 @@ import { isLang, type Lang } from '@/i18n/config'
 import { getEvents, getOffers, getT } from '@/lib/cms'
 import { alternates } from '@/lib/seo'
 import { PageSections } from '@/blocks/PageSections'
+import { EventsContact } from '@/components/groups/EventsContact'
 
 type Props = { params: Promise<{ lang: string }> }
 
@@ -106,6 +107,7 @@ export default async function WhatsOnPage({ params }: Props) {
               </article>
             ))}
           </div>
+          <EventsContact className="mt-8 rounded-2xl bg-white px-4 py-3" />
         </div>
       </section>
 

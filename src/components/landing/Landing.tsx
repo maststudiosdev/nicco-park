@@ -11,6 +11,7 @@ import { section } from '@/blocks/tone'
 import { Img } from '../ui/Img'
 import { SiteLink } from '../ui/SiteLink'
 import { LandingTracker } from './LandingTracker'
+import { EventsContact } from '../groups/EventsContact'
 
 export type LandingVariant = {
   key: string
@@ -41,6 +42,7 @@ export async function Landing({
   cta,
   blocks,
   fallback,
+  eventEnquiry,
 }: {
   lang: Lang
   campaign: string
@@ -55,6 +57,8 @@ export async function Landing({
   cta: { label: string; href: string }
   blocks?: LayoutBlock[] | null
   fallback: LayoutBlock[]
+  /** Show the events team's email under the button (event pages). */
+  eventEnquiry?: boolean
 }) {
   const t = await getT(lang)
   const tone = section(variant.tone, 'coral')
@@ -104,6 +108,7 @@ export async function Landing({
               />
             </div>
             <HandoverNote className={'mt-3 text-sm ' + tone.muted} />
+            {eventEnquiry && <EventsContact text="Questions about this event? Email our events team:" className={'mt-4 ' + tone.muted} />}
             <ShareButtons title={t(variant.headline)} dark={tone.dark} className="mt-6" />
           </div>
           <div className="relative">

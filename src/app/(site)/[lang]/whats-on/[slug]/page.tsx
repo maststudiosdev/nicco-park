@@ -82,6 +82,7 @@ export default async function EventLanding({ params, searchParams }: Props) {
         cta={cta}
         blocks={doc.landing?.layout}
         fallback={FALLBACK}
+        eventEnquiry
       />
     </>
   )

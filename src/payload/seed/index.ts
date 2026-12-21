@@ -312,6 +312,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
     phoneTel: siteSettings.phone.tel,
     phones: siteSettings.phones,
     email: siteSettings.email,
+    eventsEmail: siteSettings.eventsEmail,
     companyLine: siteSettings.companyLine,
     cin: siteSettings.cin,
     gstn: siteSettings.gstn,

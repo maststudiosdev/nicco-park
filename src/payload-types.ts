@@ -17578,6 +17578,10 @@ export interface SiteSetting {
   email?: string | null;
   cin?: string | null;
   gstn?: string | null;
+  /**
+   * Where event, party and group enquiries go (Groups & events, What’s on). Empty = the main email above.
+   */
+  eventsEmail?: string | null;
   officialChannels?: string | null;
   todayHours?: string | null;
   hours?:
@@ -18142,6 +18146,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   email?: T;
   cin?: T;
   gstn?: T;
+  eventsEmail?: T;
   officialChannels?: T;
   todayHours?: T;
   hours?:

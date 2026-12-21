@@ -15,6 +15,8 @@ export const siteSettings: SiteSettings = {
     { display: '75960 46221', tel: '+917596046221' },
   ],
   email: 'niccopark@niccoparks.com',
+  // Event enquiries, from Nicco (Chetna), 21 Dec 2026.
+  eventsEmail: 'niladrigupta@niccoparks.com',
   cin: 'L92419WB1989PLC046487',
   gstn: '19AABCN4597M1ZQ',
   // TO CONFIRM: the park's WhatsApp Business number. Until it is set, every
