@@ -219,6 +219,9 @@ export default buildConfig({
       if (await fixFooterLegal(payload)) payload.logger.info('[cms] footer: legal links now point to the legal pages')
       if (await fixFooterInvestors(payload)) payload.logger.info('[cms] footer: Investors now links to the investor pages')
       // Ride photos added to the starter content later: fill rides that still have none.
+      const { unpublishStaleEvents } = await import('./payload/seed/stale-events')
+      const stale = await unpublishStaleEvents(payload)
+      if (stale) payload.logger.info(`[cms] unpublished ${stale} out-of-season events`)
       const { fillParkMap, fillRidePhotos } = await import('./payload/seed/starter-photos')
       const photos = await fillRidePhotos(payload)
       if (photos) payload.logger.info(`[cms] added photos to ${photos} rides`)
