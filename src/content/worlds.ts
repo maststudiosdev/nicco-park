@@ -129,7 +129,7 @@ export const rides: Ride[] = [
   r('dry', 'Toy Train', 'family', 'toytrain', 'Eight coaches and a diesel engine on a relaxed tour of the park.', 'day'),
   r('dry', 'River Cave', 'family', 'rivercave', 'India’s first dark ride: a boat journey past dinosaurs, a volcano and a giant T-Rex.', 'day'),
   r('dry', 'Family Carousel', 'family', 'carousel', '64 horses in different sizes on a timeless favourite.', 'day'),
-  r('dry', 'Cable Car', 'family', null, 'Eight gondolas, four seats each, with a view over the whole park.', 'day'),
+  r('dry', 'Cable Car', 'family', 'cablecar', 'Eight gondolas, four seats each, with a view over the whole park.', 'day'),
   r('dry', 'Crazy Tea Party', 'family', 'teacups', 'Spinning teacups for the whole family.', 'day'),
   r('dry', 'Spider Wheel', 'family', 'spider2', 'Eight gondolas on a 36-foot wheel, 32 riders a trip.', 'day', 'maintenance'),
   r('dry', 'Paddle Boat', 'family', 'paddle', 'A slow loop across the lake.', 'day'),
