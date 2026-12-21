@@ -213,6 +213,10 @@ export default buildConfig({
       if (await corporateMissing(payload)) await seedCorporate(payload)
       const redirects = await ensureRedirects(payload)
       if (redirects) payload.logger.info(`[cms] added ${redirects} redirects from old niccoparks.com addresses`)
+      const { ensureLegalPages, fixFooterLegal } = await import('./payload/seed/legal')
+      const legal = await ensureLegalPages(payload)
+      if (legal) payload.logger.info(`[cms] added ${legal} legal pages`)
+      if (await fixFooterLegal(payload)) payload.logger.info('[cms] footer: legal links now point to the legal pages')
       if (await fixFooterInvestors(payload)) payload.logger.info('[cms] footer: Investors now links to the investor pages')
       // Ride photos added to the starter content later: fill rides that still have none.
       const { fillParkMap, fillRidePhotos } = await import('./payload/seed/starter-photos')

@@ -2,11 +2,6 @@
  * The rest of the old niccoparks.com (WordPress) addresses, from its Rank Math
  * sitemaps (20 Dec 2026), sent to the closest page on this site. The company
  * pages are in corporate.ts → legacyRedirects.
- *
- * Not here on purpose: the old legal pages (/privacy-policy, /terms-conditions,
- * /cancellation-refund, /rules-regulations, /safety,
- * /snow-park-terms-and-conditions). This site has no pages for them yet, and
- * sending them to the home page would hide that.
  */
 const to = (target: string, note: string) => (from: string) => ({ from, to: target, note })
 
@@ -26,9 +21,13 @@ const groups: [string[], ReturnType<typeof to>][] = [
   [['/amusement-park', '/park-attractions', '/shows-attractions', '/main-parks'], to('/en/worlds', 'Old attractions page')],
   [['/promotional-events', '/disneyland-calling', '/sit-and-draw-with-sheroo', '/mens-knockout-bowling-championship'], to('/en/whats-on', 'Old event page')],
   [['/event-booking-calendar', '/branding-with-us', '/best-group-outing-destinations', '/rentals'], to('/en/groups', 'Old groups / venue page')],
+  [['/safety'], to('/en/rules-regulations', 'Old safety page (it had no text)')],
   [['/careers-2'], to('/en/about', 'Old careers page')],
   [['/thank-you', '/wpwbot-mobile-app', '/sitemap', '/testimonials', '/feedback', '/nivo2'], to('/en', 'Old page with no equivalent')],
   [['/blog'], to('/en/journal', 'Old blog')],
+  ...['/privacy-policy', '/terms-conditions', '/cancellation-refund', '/rules-regulations', '/snow-park-terms-and-conditions'].map(
+    (path): [string[], ReturnType<typeof to>] => [[path], to(`/en${path}`, 'Old legal page')],
+  ),
   [
     [
       '/summer-tips-to-keep-children-healthy-fun-fresh-and-full-of-energy',

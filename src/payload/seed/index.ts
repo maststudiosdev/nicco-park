@@ -20,6 +20,7 @@ import { siteSettings } from '../../content/site'
 import { bowlRates, extras, laneTimes, tickets } from '../../content/tickets'
 import { rides, worlds } from '../../content/worlds'
 import { PARK_MAP } from './starter-photos'
+import { ensureLegalPages } from './legal'
 import bnJson from '../../i18n/messages/bn.json'
 import hiJson from '../../i18n/messages/hi.json'
 import { seedCorporate } from './corporate'
@@ -373,6 +374,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
   })
 
   await seedAbout(payload, slides[0] as AnyObj, create)
+  await ensureLegalPages(payload)
 
   // An internal page (hidden from Google) showing every kind of section, to copy from.
   const pic = async (f: string, alt: string) => (await mediaId({ url: `/images/${f}.jpg`, alt })) ?? undefined

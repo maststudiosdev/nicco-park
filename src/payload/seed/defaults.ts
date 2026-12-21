@@ -68,9 +68,11 @@ export const defaultFooter = {
     { heading: 'Company', links: [{ label: 'Investors', href: '/investors' }, { label: 'Corporate profile', href: '/corporate' }, { label: 'Projects', href: '/projects' }, { label: 'Media centre', href: '/media-centre' }, { label: 'Certifications', href: '/certifications' }] },
   ],
   legal: [
-    { label: 'Privacy', href: '/' },
-    { label: 'Cancellation & refund', href: '/' },
-    { label: 'Terms', href: '/' },
+    { label: 'Privacy', href: '/privacy-policy' },
+    { label: 'Terms', href: '/terms-conditions' },
+    { label: 'Cancellation & refund', href: '/cancellation-refund' },
+    { label: 'Park rules', href: '/rules-regulations' },
+    { label: 'Snow Park terms', href: '/snow-park-terms-and-conditions' },
   ],
 }
 
