@@ -58,6 +58,26 @@ RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
 
 ErrorDocument 404 /404.html
+
+# Same security headers as the Next.js server (next.config.mjs), which a static copy can't send.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  # Pages: always check for a new version. Built files have a hash in their name: keep for a year.
+  <FilesMatch "\\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/(_next|assets-next)/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/(images|fonts|videos)/#">
+    Header set Cache-Control "public, max-age=604800"
+  </If>
+</IfModule>
 `
 writeFileSync(path.join(out, '.htaccess'), file)
 console.log(`htaccess: wrote out/.htaccess with ${rules.length} redirects`)
