@@ -10,14 +10,18 @@ import { resolveHref, withCampaign } from '@/lib/booking/handover'
 import { useSiteDataOptional } from '@/lib/site-data'
 
 const STATIC = process.env.NEXT_PUBLIC_STATIC === '1'
+// Static copy on a host that serves /en/groups from en/groups.html (Apache with our .htaccess).
+const PRETTY = process.env.NEXT_PUBLIC_PRETTY_URLS === '1'
 
 /**
  * Static preview build only: every page is a plain .html file on a simple
  * file host, so "/bn/book" becomes "/bn/book.html" and navigation is a normal
- * page load. Everywhere else hrefs are left as they are.
+ * page load. Everywhere else hrefs are left as they are, including a static
+ * copy built with NEXT_PUBLIC_PRETTY_URLS=1 for Apache, where .htaccess maps
+ * /bn/book to bn/book.html.
  */
 export function staticHref(href: string) {
-  if (!STATIC || !href.startsWith('/') || href.startsWith('//')) return href
+  if (!STATIC || PRETTY || !href.startsWith('/') || href.startsWith('//')) return href
   const [pathAndQuery, hash] = href.split('#')
   const [path, query] = pathAndQuery.split('?')
   const file = path === '/' ? '/en.html' : `${path.replace(/\/$/, '')}.html`

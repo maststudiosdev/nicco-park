@@ -15,7 +15,7 @@ export const metadata: Metadata = {
  * address, so it shows English with the three home pages to choose from.
  * Plain <a> links: they work in the static copy and on the server.
  */
-const home = (lang: string) => (process.env.NEXT_PUBLIC_STATIC === '1' ? `/${lang}.html` : `/${lang}`)
+const home = (lang: string) => (process.env.NEXT_PUBLIC_STATIC === '1' && process.env.NEXT_PUBLIC_PRETTY_URLS !== '1' ? `/${lang}.html` : `/${lang}`)
 
 export default function GlobalNotFound() {
   const t = makeT('en')

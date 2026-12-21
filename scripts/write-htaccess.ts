@@ -46,6 +46,12 @@ RewriteBase /
 # Old addresses → new pages (CMS → Redirects)
 ${rules.join('\n')}
 
+# Old-style addresses with .html (bookmarks, the first static build) → the clean address
+RewriteCond %{THE_REQUEST} \\s/+([^?\\s]+?)\\.html[\\s?]
+RewriteCond %1 !^(404|index)$
+RewriteCond %1 !/index$
+RewriteRule ^ /%1 [R=301,L,NE]
+
 # Pretty addresses: /en/investors → /en/investors.html, /bn → /bn.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
