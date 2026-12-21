@@ -17810,7 +17810,7 @@ export interface Visit {
       }[]
     | null;
   /**
-   * Photo, 1200 × 900 px or larger (4:3). JPG or WebP, under 400 KB.
+   * The map on Plan your visit. An image is shown on the page and can be downloaded; a PDF is download only.
    */
   mapPdf?: (number | null) | Media;
   updatedAt?: string | null;
