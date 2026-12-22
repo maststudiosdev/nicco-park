@@ -1,3 +1,4 @@
+import { WorldVideo } from '@/components/worlds/WorldVideo'
 import { Snowflake } from 'lucide-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -164,16 +165,11 @@ export default async function WorldPage({ params }: { params: Params }) {
             {t('Watch: inside {name}', { name: t(world.name) })}
           </h2>
           <div className="overflow-hidden rounded-[24px] border-4 border-white bg-ink shadow-[0_24px_50px_-24px_rgba(16,20,24,0.5)] md:rounded-[32px]">
-            <video
-              controls
-              playsInline
-              preload="metadata"
+            <WorldVideo
+              src={world.video.startsWith('/') ? staticAsset(world.video) : world.video}
               poster={world.hero && !banner ? staticAsset(world.hero.url) : undefined}
-              aria-label={t('Video of {name}', { name: t(world.name) })}
-              className="mx-auto block max-h-[78vh] w-full bg-ink"
-            >
-              <source src={world.video.startsWith('/') ? staticAsset(world.video) : world.video} />
-            </video>
+              label={t('Video of {name}', { name: t(world.name) })}
+            />
           </div>
         </section>
       )}
