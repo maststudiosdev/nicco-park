@@ -1882,5 +1882,9 @@
   "Email app didn't open?": "ইমেল অ্যাপ খোলেনি?",
   "Try again": "আবার চেষ্টা করুন",
   "or write to {email}.": "অথবা {email} ঠিকানায় লিখুন।",
-  "niladrigupta@niccoparks.com": "niladrigupta@niccoparks.com"
+  "niladrigupta@niccoparks.com": "niladrigupta@niccoparks.com",
+  "Taking you to the ticket site…": "টিকিট সাইটে নিয়ে যাওয়া হচ্ছে…",
+  "You’ll pick your date and pay on tickets.niccoparks.com. This can take a few seconds, so please don’t click again.": "tickets.niccoparks.com-এ আপনি তারিখ বেছে পেমেন্ট করবেন। কয়েক সেকেন্ড লাগতে পারে, তাই দয়া করে আবার ক্লিক করবেন না।",
+  "Still waiting?": "এখনও অপেক্ষা করছেন?",
+  "Open the ticket site": "টিকিট সাইট খুলুন"
 }

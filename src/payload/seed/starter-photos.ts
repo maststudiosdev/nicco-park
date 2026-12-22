@@ -64,3 +64,18 @@ export async function fillParkMap(payload: Payload) {
   await payload.updateGlobal({ slug: 'visit', data: { mapPdf: doc.id } as never, context: CTX })
   return true
 }
+
+/** A world's starter video (e.g. /videos/snow-park.mp4), once its file is in public/ and nobody set one. */
+export async function fillWorldVideos(payload: Payload) {
+  const { worlds } = await import('../../content/worlds')
+  let filled = 0
+  for (const w of worlds) {
+    if (!w.video || !fs.existsSync(path.join(process.cwd(), 'public', w.video))) continue
+    const { docs } = await payload.find({ collection: 'worlds', where: { slug: { equals: w.slug } }, depth: 0, limit: 1, context: CTX })
+    const doc = docs[0] as { id: number | string; video?: string | null } | undefined
+    if (!doc || doc.video) continue
+    await payload.update({ collection: 'worlds', id: doc.id, data: { video: w.video } as never, context: CTX })
+    filled++
+  }
+  return filled
+}
