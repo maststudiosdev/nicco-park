@@ -159,7 +159,7 @@ export const rides: Ride[] = [
   r('wet', 'Rain Dance', 'family', 'raindance', 'Music, sprinklers and the best party in the park.', 'package'),
   r('wet', 'Pirate Bay', 'little', 'piratebay2', 'A water-play fortress with sprays and a giant tipping bucket.', 'package'),
   r('wet', 'Niagara', 'sights', 'niagara', 'Our rock waterfall, the classic photo spot.', 'package'),
-  r('wet', 'Lazy River', 'family', 'lazyriver', 'A slow float around the Crusader island.', 'package', 'maintenance'),
+  r('dry', 'Lazy River', 'family', 'lazyriver', 'A slow float around the Crusader island.', 'day', 'maintenance'),
 ]
 
 export const rideKindLabel: Record<Ride['kind'], string> = {

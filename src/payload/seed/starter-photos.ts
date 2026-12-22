@@ -79,3 +79,19 @@ export async function fillWorldVideos(payload: Payload) {
   }
   return filled
 }
+
+/** Rides moved to another park after a site was created (Lazy River is in Dry Park, 22 Dec 2026). */
+const MOVED: Record<string, { from: string; to: string; access: string }> = { 'lazy-river': { from: 'wet', to: 'dry', access: 'day' } }
+
+export async function fixMovedRides(payload: Payload) {
+  let fixed = 0
+  for (const [slug, m] of Object.entries(MOVED)) {
+    const { docs } = await payload.find({ collection: 'rides', where: { slug: { equals: slug } }, depth: 0, limit: 1, context: CTX })
+    const ride = docs[0] as { id: number | string; world?: string } | undefined
+    // Only rides still in the old park: a park chosen by staff since is kept.
+    if (!ride || ride.world !== m.from) continue
+    await payload.update({ collection: 'rides', id: ride.id, data: { world: m.to, access: m.access } as never, context: CTX })
+    fixed++
+  }
+  return fixed
+}
