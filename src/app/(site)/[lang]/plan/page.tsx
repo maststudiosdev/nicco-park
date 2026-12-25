@@ -1,6 +1,7 @@
 import { Car, CarTaxiFront, DoorOpen, Download, TrainFront, TrainFrontTunnel } from 'lucide-react'
 import type { Metadata } from 'next'
-import { getFaqs, getFood, getRoutes, getSiteSettings, getTips, getT } from '@/lib/cms'
+import { getFaqs, getFood, getParkMap, getRoutes, getSiteSettings, getTips, getT } from '@/lib/cms'
+import { Img } from '@/components/ui/Img'
 import { isLang, type Lang } from '@/i18n/config'
 import { alternates } from '@/lib/seo'
 import { PageSections } from '@/blocks/PageSections'
@@ -24,7 +25,7 @@ const ROUTE_ICON = [TrainFrontTunnel, TrainFront, Car, CarTaxiFront]
 export default async function PlanPage({ params }: Props) {
   const lang = (await params).lang as Lang
   const t = await getT(lang)
-  const [site, faqs, food, tips, routes] = await Promise.all([getSiteSettings(lang), getFaqs(lang), getFood(lang), getTips(lang), getRoutes(lang)])
+  const [site, faqs, food, tips, routes, map] = await Promise.all([getSiteSettings(lang), getFaqs(lang), getFood(lang), getTips(lang), getRoutes(lang), getParkMap(lang)])
   return (
     <>
       <section aria-labelledby="p-h" className="wrap pt-8 pb-6 md:pt-14">
@@ -93,11 +94,18 @@ export default async function PlanPage({ params }: Props) {
           <h2 id="map-h" className="h2">
             {t("Find your way")}
           </h2>
-          <a href="#map" className="inline-flex items-center gap-2 font-bold underline">
-            <Download size={18} aria-hidden="true" />
-            {t('Download the park map (PDF)')}
-          </a>
+          {map && (
+            <a href={map.url} download className="inline-flex items-center gap-2 font-bold underline">
+              <Download size={18} aria-hidden="true" />
+              {map.image ? t('Download the park map') : t('Download the park map (PDF)')}
+            </a>
+          )}
         </div>
+        {map?.image ? (
+          <a href={map.url} target="_blank" rel="noopener" className="block overflow-hidden rounded-[24px] border border-line bg-white md:rounded-[28px]">
+            <Img media={map.image} sizes="(min-width: 1280px) 1232px, 100vw" className="h-auto w-full" />
+          </a>
+        ) : (
         <div
           role="img"
           aria-label={t("Simplified park map: main gate at the bottom, Dry Park in the centre, Wet-O-Wild on the left, Super Bowl and Snow Park on the right, food court beside the gate, lake at the top")}
@@ -126,7 +134,12 @@ export default async function PlanPage({ params }: Props) {
             {t("Main gate")}
           </div>
         </div>
-        <p className="mt-2 text-sm text-muted">{t("Illustrative layout for the demo, not the real map.")}</p>
+        )}
+        {map?.image ? (
+          <p className="mt-2 text-sm text-muted">{t('Tap the map to open it full size.')}</p>
+        ) : (
+          <p className="mt-2 text-sm text-muted">{t("Illustrative layout for the demo, not the real map.")}</p>
+        )}
       </section>
 
       <section id="reach" aria-labelledby="re-h" className="wrap scroll-mt-32 pt-12 md:pt-16">

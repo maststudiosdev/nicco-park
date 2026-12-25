@@ -164,7 +164,7 @@ export default async function OffersPage({ params }: Props) {
         <SiteLink href="/whats-on" className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-coral p-6 text-white md:p-8">
           <span>
             <strong className="display block text-[32px] md:text-[44px]">{t('Planning around an occasion?')}</strong>
-            <span className="text-lg text-white/90">{t('Winter Wonderland, Durga Puja, Summer Splash and weekend nights: see the calendar.')}</span>
+            <span className="text-lg text-white/90">{t('Winter Wonderland, Snow Park and weekend nights: see the calendar.')}</span>
           </span>
           <span className="inline-flex min-h-13 items-center rounded-2xl bg-yellow px-6 font-bold text-ink">{t("See what's on")} →</span>
         </SiteLink>

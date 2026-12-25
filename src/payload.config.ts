@@ -208,9 +208,44 @@ export default buildConfig({
     }
     // New interface strings from developers become editable in Settings → Interface text.
     if (totalDocs > 0) {
+      // Sites that existed before the corporate & investor pages: load their content once.
+      const { corporateMissing, ensureRedirects, fixFooterInvestors, seedCorporate } = await import('./payload/seed/corporate')
+      if (await corporateMissing(payload)) await seedCorporate(payload)
+      const redirects = await ensureRedirects(payload)
+      if (redirects) payload.logger.info(`[cms] added ${redirects} redirects from old niccoparks.com addresses`)
+      const { ensureLegalPages, fixFooterLegal } = await import('./payload/seed/legal')
+      const legal = await ensureLegalPages(payload)
+      if (legal) payload.logger.info(`[cms] added ${legal} legal pages`)
+      if (await fixFooterLegal(payload)) payload.logger.info('[cms] footer: legal links now point to the legal pages')
+      if (await fixFooterInvestors(payload)) payload.logger.info('[cms] footer: Investors now links to the investor pages')
+      // Ride photos added to the starter content later: fill rides that still have none.
+      const { unpublishStaleEvents } = await import('./payload/seed/stale-events')
+      const stale = await unpublishStaleEvents(payload)
+      if (stale) payload.logger.info(`[cms] unpublished ${stale} out-of-season events`)
+      const { fillParkMap, fillRidePhotos, fillWorldVideos, fixMovedRides } = await import('./payload/seed/starter-photos')
+      const photos = await fillRidePhotos(payload)
+      if (photos) payload.logger.info(`[cms] added photos to ${photos} rides`)
+      if (await fillParkMap(payload)) payload.logger.info('[cms] added the park map')
+      const { applyContentFixes } = await import('./payload/seed/content-fixes')
+      const fixes = await applyContentFixes(payload)
+      if (fixes) payload.logger.info(`[cms] applied ${fixes} content corrections`)
+      const moved = await fixMovedRides(payload)
+      if (moved) payload.logger.info(`[cms] moved ${moved} rides to their right park`)
+      const videos = await fillWorldVideos(payload)
+      if (videos) payload.logger.info(`[cms] added videos to ${videos} worlds`)
+      const { fillBowlPhone, fillEventsEmail, fillWhatsapp } = await import('./payload/seed/contacts')
+      if (await fillBowlPhone(payload)) payload.logger.info('[cms] set the Super Bowl phone')
+      if (await fillWhatsapp(payload)) payload.logger.info('[cms] set the WhatsApp number')
+      if (await fillEventsEmail(payload)) payload.logger.info('[cms] set the events enquiries email')
       const { syncTranslations } = await import('./payload/seed')
-      const added = await syncTranslations(payload)
-      if (added) payload.logger.info(`[cms] added ${added} new interface strings`)
+      // `next build` starts several workers at once, and each runs this. Only one can insert the
+      // new strings; for the others a locked database or a duplicate row is expected, not fatal.
+      try {
+        const added = await syncTranslations(payload)
+        if (added) payload.logger.info(`[cms] added ${added} new interface strings`)
+      } catch (e) {
+        payload.logger.warn(`[cms] interface strings not synced this time (another process is doing it): ${(e as Error).message.split('\n')[0].slice(0, 120)}`)
+      }
     }
     // Demo bookings, scans and A/B traffic for the Operations dashboard. On while developing
     // (OPS_DEMO_DATA=0 to skip); in production only when OPS_DEMO_DATA=1 is set on purpose.

@@ -64,6 +64,9 @@ const nextConfig = {
   images: { unoptimized: isStatic, localPatterns: [{ pathname: '/media/**' }, { pathname: '/images/**' }] },
   env: { NEXT_PUBLIC_STATIC: isStatic ? '1' : '0' },
   turbopack: { root: dirname },
+  // One branded 404 for any address no route matches (the site and the CMS have separate root
+  // layouts, so there is no shared layout for a not-found page). Also becomes out/404.html.
+  experimental: { globalNotFound: true },
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })

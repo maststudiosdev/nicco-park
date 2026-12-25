@@ -19,8 +19,11 @@ import type { Media as M } from '../../content/types'
 import { siteSettings } from '../../content/site'
 import { bowlRates, extras, laneTimes, tickets } from '../../content/tickets'
 import { rides, worlds } from '../../content/worlds'
+import { PARK_MAP } from './starter-photos'
+import { ensureLegalPages } from './legal'
 import bnJson from '../../i18n/messages/bn.json'
 import hiJson from '../../i18n/messages/hi.json'
+import { seedCorporate } from './corporate'
 import { aboutLayout, defaultFooter, defaultHeader, eventSlug, homeLayout, offerSlug, showcaseLayout, TICKER } from './defaults'
 
 type Dict = Record<string, string>
@@ -309,6 +312,9 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
     phoneTel: siteSettings.phone.tel,
     phones: siteSettings.phones,
     email: siteSettings.email,
+    eventsEmail: siteSettings.eventsEmail,
+    bowlPhoneDisplay: siteSettings.bowlPhone?.display,
+    bowlPhoneTel: siteSettings.bowlPhone?.tel,
     companyLine: siteSettings.companyLine,
     cin: siteSettings.cin,
     gstn: siteSettings.gstn,
@@ -325,7 +331,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
   })
   await updateGlobal('header', { ...defaultHeader, announcements: [{ text: 'Winter Masti: 10% off online', href: '/offers/winter-masti', tone: 'yellow' }, { text: 'Snow Park is open', href: '/worlds/snow-park', tone: 'yellow' }] })
   await updateGlobal('footer', defaultFooter)
-  await updateGlobal('visit', { routes, food, tips })
+  await updateGlobal('visit', { routes, food, tips, mapPdf: await mediaId(PARK_MAP) })
   await updateGlobal('theme', { logo: await mediaId({ url: '/images/logo.png', alt: 'Nicco Park logo' }), favicon: await mediaId({ url: '/images/logo.png', alt: 'Nicco Park logo' }) })
   await updateGlobal('assistant', {
     enabled: true,
@@ -371,6 +377,7 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
   })
 
   await seedAbout(payload, slides[0] as AnyObj, create)
+  await ensureLegalPages(payload)
 
   // An internal page (hidden from Google) showing every kind of section, to copy from.
   const pic = async (f: string, alt: string) => (await mediaId({ url: `/images/${f}.jpg`, alt })) ?? undefined
@@ -387,6 +394,8 @@ export async function seed(payload: Payload, opts: { log?: (m: string) => void }
   /* ------------------------------------------------------------------ */
   /*  Interface text (buttons, labels, small print)                     */
   /* ------------------------------------------------------------------ */
+  await seedCorporate(payload, { log })
+
   log('interface text')
   const added = await syncTranslations(payload)
 

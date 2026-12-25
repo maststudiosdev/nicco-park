@@ -15,7 +15,7 @@ import { draftMode } from 'next/headers'
 import { getPayload, type Where } from 'payload'
 import { cache } from 'react'
 import { snowPlans } from '@/content/worlds'
-import type { Crew, Extra, Faq, FoodOutlet, Media, Moment, Occasion, Offer, ParkEvent, Ride, Route, SiteSettings, Ticket, Tip, Venue, World, WorldKey, WorldSlug } from '@/content/types'
+import type { Album, CorporateInfo, Crew, Extra, Faq, Filing, Person, PictureRef, FoodOutlet, Media, Moment, Occasion, Offer, ParkEvent, Ride, Route, SiteSettings, Ticket, Tip, Venue, World, WorldKey, WorldSlug } from '@/content/types'
 import type { JournalBlock, JournalPost } from '@/content/journal'
 import type { Lang } from '@/i18n/config'
 import { mergeOverrides } from '@/i18n/translate'
@@ -175,6 +175,8 @@ export const getSiteSettings = cache(async (lang: Lang = 'en'): Promise<SiteSett
     phone: { display: g.phoneDisplay ?? '', tel: g.phoneTel ?? '' },
     phones: ((g.phones ?? []) as Doc[]).filter((p) => p.display && p.tel).map((p) => ({ display: p.display, tel: p.tel })),
     email: g.email ?? '',
+    eventsEmail: g.eventsEmail || g.email || '',
+    bowlPhone: g.bowlPhoneDisplay && g.bowlPhoneTel ? { display: g.bowlPhoneDisplay, tel: g.bowlPhoneTel } : undefined,
     companyLine: g.companyLine ?? '',
     cin: g.cin ?? '',
     gstn: g.gstn ?? '',
@@ -349,9 +351,11 @@ export async function getTips(lang: Lang = 'en'): Promise<Tip[]> {
 export async function getRoutes(lang: Lang = 'en'): Promise<Route[]> {
   return ((await visit(lang)).routes ?? []).map((f: Doc) => ({ title: f.title ?? '', body: f.body ?? '' }))
 }
-export async function getMapPdf(lang: Lang = 'en') {
+/** The park map from Plan your visit → Park map: an image (shown on the page) or a PDF (download only). */
+export async function getParkMap(lang: Lang = 'en') {
   const m = (await visit(lang)).mapPdf as MediaDoc | undefined
-  return m?.url ?? null
+  if (!m?.url) return null
+  return { url: m.url, image: m.mimeType?.startsWith('image/') ? toMedia(m) : undefined }
 }
 
 /* ------------------------------------------------------------------ */
@@ -517,5 +521,99 @@ export const getSiteData = cache(async (lang: Lang) => {
     announcements,
     minPrice: prices.length ? Math.min(...prices) : 0,
     whatsapp: whatsappHref(settings),
+  }
+})
+
+/* ------------------------------------------------------------------ */
+/*  Corporate & investor pages                                         */
+/* ------------------------------------------------------------------ */
+
+/** Link of a "file or link" field: the uploaded file, else the typed address. */
+function fileHref(d: Doc): string | undefined {
+  if (d.source !== 'link' && d.file && typeof d.file === 'object' && d.file.url) return d.file.url as string
+  const u = typeof d.url === 'string' ? d.url.trim() : ''
+  return /^(https:\/\/|\/(?![/\\]))/.test(u) ? u : undefined
+}
+
+/** Start of a financial year named in a title or group ("2025-26" → 2025-04-01), for sorting undated rows. */
+function fyStart(s?: string) {
+  const m = s?.match(/(20\d\d)\s*-\s*(?:20\d\d|\d\d)(?!\d)/)
+  return m ? `${m[1]}-04-01` : ''
+}
+
+export const getFilings = cache(async (): Promise<Filing[]> => {
+  const docs = await find('filings', 'en', { depth: 1, limit: 5000, sort: 'order' })
+  const rows = docs
+    .map((d) => {
+      const href = fileHref(d)
+      if (!href) return null
+      const kind: Filing['kind'] = /\.pdf($|\?)/i.test(href) || (d.file && typeof d.file === 'object' && d.file.mimeType === 'application/pdf') ? 'pdf' : /\.(mp4|webm)($|\?)/i.test(href) || /youtu/.test(href) ? 'video' : 'link'
+      const f: Filing & { key: string; order: number } = {
+        id: String(d.id),
+        section: d.section,
+        group: d.group || undefined,
+        title: d.title,
+        href,
+        isNew: !!d.isNew,
+        date: d.date || undefined,
+        kind,
+        key: (d.date as string | undefined)?.slice(0, 10) || fyStart(d.group) || fyStart(d.title),
+        order: d.order ?? 0,
+      }
+      return f
+    })
+    .filter((f): f is NonNullable<typeof f> => !!f)
+  // Newest first. Rows with no date keep their place among others of the same year.
+  rows.sort((a, b) => (a.key === b.key ? a.order - b.order : !a.key ? 1 : !b.key ? -1 : a.key < b.key ? 1 : -1))
+  return rows.map(({ key: _k, order: _o, ...f }) => f)
+})
+
+function toPicture(d: Doc): PictureRef | undefined {
+  const m = d.source !== 'link' ? toMedia(d.file ?? d.image) : undefined
+  if (m) return { ...m, alt: d.alt || m.alt }
+  const u = typeof d.url === 'string' ? d.url.trim() : ''
+  return /^https:\/\//.test(u) ? { url: u, alt: d.alt ?? '' } : undefined
+}
+
+export const getAlbums = cache(async (lang: Lang = 'en'): Promise<Album[]> =>
+  (await find('albums', lang, { depth: 1, sort: '-date' })).map((d) => ({
+    id: String(d.id),
+    kind: d.kind === 'press' ? 'press' : 'gallery',
+    title: d.title ?? '',
+    date: d.date || undefined,
+    summary: d.summary || undefined,
+    images: ((d.images ?? []) as Doc[]).map(toPicture).filter((p): p is PictureRef => !!p),
+  })),
+)
+
+const people = (rows?: Doc[] | null): Person[] =>
+  (rows ?? []).map((p) => ({ name: p.name ?? '', role: p.role ?? '', email: p.email || undefined, phone: p.phone || undefined, address: p.address || undefined })).filter((p) => p.name)
+
+export const getCorporate = cache(async (lang: Lang = 'en'): Promise<CorporateInfo> => {
+  const g = await global('corporate', lang)
+  const ro = g.registeredOffice ?? {}
+  return {
+    profile: texts(g.profile),
+    vision: g.vision ?? '',
+    mission: g.mission ?? '',
+    policy: g.policy ?? '',
+    company: { heading: g.company?.heading ?? '', body: g.company?.body ?? '' },
+    grievance: people(g.grievance),
+    management: people(g.management),
+    nodalOfficers: people(g.nodalOfficers),
+    registrar: { name: g.registrar?.name ?? '', address: g.registrar?.address ?? '', phone: g.registrar?.phone ?? '', fax: g.registrar?.fax || undefined, email: g.registrar?.email ?? '', website: g.registrar?.website || undefined },
+    registeredOffice: { name: ro.name ?? '', address: ro.address ?? '', phone: ro.phone ?? '', email: ro.email ?? '', cin: ro.cin ?? '', gstin: ro.gstin ?? '' },
+    bseCode: ro.bseCode || undefined,
+    projects: ((g.projects ?? []) as Doc[]).map((p) => ({
+      heading: p.heading ?? '',
+      intro: p.intro ?? '',
+      body: texts(p.body),
+      bullets: ((p.bullets ?? []) as Doc[]).map((b) => ({ heading: b.heading ?? '', items: texts(b.items) })),
+    })),
+    awards: ((g.awards ?? []) as Doc[]).map((a) => ({ year: a.year ?? '', items: texts(a.items) })),
+    certificationsIntro: g.certificationsIntro ?? '',
+    certifications: ((g.certifications ?? []) as Doc[]).map((c) => ({ name: c.name ?? '', note: c.note ?? '' })),
+    certificateImages: ((g.certificateImages ?? []) as Doc[]).map(toPicture).filter((p): p is PictureRef => !!p),
+    videos: ((g.videos ?? []) as Doc[]).filter((v) => /^[\w-]{6,20}$/.test(v.youtubeId ?? '')).map((v) => ({ youtubeId: v.youtubeId, title: v.title ?? '' })),
   }
 })

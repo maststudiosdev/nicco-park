@@ -6,8 +6,8 @@ import type { Extra, Ticket } from './types'
  * `price` is the gate price; `onlinePrice` is what the ticket site charges
  * (10% off online, the "Winter Masti" offer).
  *
- * `links.standard` is the ticket's own page on the ticket site. A ticket
- * without one opens the ticket site's home page, where all five are listed.
+ * `links.standard` is the ticket's own page on the ticket site. All five
+ * tickets have one; a ticket without one would open the ticket site's home page.
  */
 export const tickets: Ticket[] = [
   {
@@ -20,6 +20,7 @@ export const tickets: Ticket[] = [
     description: 'Entry to the amusement park and its rides and attractions, from the Cyclone and the Skyloop to the Toy Train.',
     includes: ['Entry + the Dry Park rides and attractions', 'Cyclone, Skyloop and Sky Diver included'],
     excludes: ['Water Park and Snow Park', 'Bull Ride, Game Zone and Fun Games'],
+    links: { standard: 'https://tickets.niccoparks.com/product/dry-park/' },
   },
   {
     id: 'water',
@@ -31,6 +32,7 @@ export const tickets: Ticket[] = [
     description: 'Entry to the Wet-O-Wild Water Park, its slides and pools.',
     includes: ['Entry to Wet-O-Wild Water Park', 'The slides, the wave pool and the splash zones'],
     excludes: ['Dry Park rides and Snow Park', 'Lockers, towels and swimwear'],
+    links: { standard: 'https://tickets.niccoparks.com/product/wet-park/' },
   },
   {
     id: 'snow',
@@ -56,6 +58,7 @@ export const tickets: Ticket[] = [
     description: 'Choose any two of the Dry Park, Water Park and Snow Park. Saves up to ₹200 on single-park tickets.',
     includes: ['Any two parks', 'Saves up to ₹200 on single-park tickets'],
     excludes: ['Bull Ride, Game Zone and Fun Games'],
+    links: { standard: 'https://tickets.niccoparks.com/product/any-two-parks/' },
   },
   {
     id: 'three',
@@ -67,6 +70,7 @@ export const tickets: Ticket[] = [
     description: 'All three parks: Dry Park, Water Park and Snow Park. Saves ₹400 on single-park tickets.',
     includes: ['Dry Park rides', 'Wet-O-Wild Water Park', 'A Snow Park session'],
     excludes: ['Bull Ride, Game Zone and Fun Games'],
+    links: { standard: 'https://tickets.niccoparks.com/product/all-three-parks/' },
   },
 ]
 

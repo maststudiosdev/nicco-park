@@ -16,6 +16,7 @@ export const AREAS = [
   { value: 'pages', label: 'Pages & home page' },
   { value: 'campaigns', label: 'Offers & events (ad landing pages, A/B tests)' },
   { value: 'journal', label: 'Joyride Journal' },
+  { value: 'investors', label: 'Investor filings, corporate pages & media centre' },
   { value: 'park', label: 'Worlds, rides, FAQs, venues, day plans' },
   { value: 'moments', label: '#NiccoMoments (visitor photos)' },
   { value: 'products', label: 'Ticket prices & add-ons' },
