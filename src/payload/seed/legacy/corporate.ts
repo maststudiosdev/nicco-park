@@ -37,7 +37,7 @@ export const corporate: CorporateInfo = {
   },
   management: [
     { name: 'Mr. Rahul Mitra', role: 'Managing Director & CEO', email: 'rahul@niccoparks.com', phone: '+91 33 6521 5528' },
-    { name: 'Mr. Sumit Datta', role: 'VP – Human Resources & Operations', email: 'sumitdatta@niccoparks.com', phone: '+91 33 6521 5533' },
+    { name: 'Mr. Sumit Datta', role: 'Sr.VP – Human Resources & Operations', email: 'sumitdatta@niccoparks.com', phone: '+91 33 6521 5533' },
     { name: 'Mrs. Subhra Das Mukherjee', role: 'VP & CFO', email: 'smukherjee@niccoparks.com', phone: '+91 33 6521 5526' },
     { name: 'Mr. Ankit Kumar Bhardwaj', role: 'Company Secretary & Compliance Officer', email: 'ankit@niccoparks.com', phone: '+91 33 6521 5518' },
   ],

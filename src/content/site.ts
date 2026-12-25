@@ -36,8 +36,8 @@ export const siteSettings: SiteSettings = {
   ],
   alerts: [
     {
-      title: 'Three rides closed for maintenance',
-      detail: 'Lazy River, Spider Wheel and Moon Raker are closed for scheduled maintenance. Every other ride is running.',
+      title: 'Lazy River closed for maintenance',
+      detail: 'Lazy River is closed for scheduled maintenance. Every other ride is running.',
       href: '/plan#status',
     },
   ],
