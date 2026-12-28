@@ -7,6 +7,7 @@
 import type { FilingSeed } from '../../../content/types'
 
 export const filings: FilingSeed[] = [
+  {"section": "announcements", "title": "SW Reg. 46 Website Update 25.12.2026", "url": "/filings/SW-Reg-46-Website-Update-25.12.2026.pdf", "isNew": true},
   {"section": "newspaper", "group": "2026-27", "title": "NEWSPAPER PUBLICATION 18.12.2026", "url": "https://www.niccoparks.com/wp-content/uploads/2026/12/NEWSPAPER-PUBLICATION-18.12.2026.pdf"},
   {"section": "newspaper", "group": "2026-27", "title": "NEWSPAPER PUBLICATION 17.12.2026", "url": "https://www.niccoparks.com/wp-content/uploads/2026/12/NEWSPAPER-PUBLICATION-17.12.2026.pdf"},
   {"section": "newspaper", "group": "2026-27", "title": "SW PRESS RELEASE 14.12.2026", "url": "https://www.niccoparks.com/wp-content/uploads/2026/12/SW_PRESS-RELEASE-14.12.2026.pdf"},

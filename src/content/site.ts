@@ -30,7 +30,7 @@ export const siteSettings: SiteSettings = {
     { label: 'Dry Park rides', value: '10:45 AM – 7:30 PM', tone: 'dry' },
     { label: 'Wet-O-Wild (last entry 4 PM)', value: '11:00 AM – 5:00 PM', tone: 'wet' },
     // Session length from niccoparks.com; hours from the park's District listing. Slot times: see snowSlots.
-    { label: 'Snow Park (45-minute sessions)', value: '11:00 AM – 7:45 PM', tone: 'snow' },
+    { label: 'Snow Park (open 364 days · 45-minute sessions)', value: '11:00 AM – 7:45 PM', tone: 'snow' },
     { label: 'Super Bowl', value: '1:00 – 9:00 PM', tone: 'bowl' },
     { label: 'Food court', value: '11:00 AM – 8:00 PM', tone: 'neutral' },
   ],

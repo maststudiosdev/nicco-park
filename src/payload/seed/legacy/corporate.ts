@@ -42,7 +42,7 @@ export const corporate: CorporateInfo = {
     { name: 'Mr. Ankit Kumar Bhardwaj', role: 'Company Secretary & Compliance Officer', email: 'ankit@niccoparks.com', phone: '+91 33 6521 5518' },
   ],
   nodalOfficers: [
-    { name: 'Mr. Rahul Mitra', role: 'Nodal Officer (IEPF) · Managing Director & CEO', email: 'rahul@niccoparks.com', phone: '033 6521 5528' },
+    { name: 'Mr. Ankit Kumar Bhardwaj', role: 'Nodal Officer (IEPF) · Company Secretary & Compliance Officer', email: 'ankit@niccoparks.com', phone: '033 6521 5518' },
     { name: 'Mrs. Subhra Das Mukherjee', role: 'Deputy Nodal Officer (IEPF) · VP & CFO', email: 'smukherjee@niccoparks.com', phone: '033 6521 5526' },
   ],
   registeredOffice: {

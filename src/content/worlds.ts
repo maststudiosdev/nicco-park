@@ -87,6 +87,7 @@ export const worlds: World[] = [
     tabCta: { label: 'Buy tickets', sub: 'Snow Park ₹540', href: '/book?ticket=snow' },
     facts: [
       { k: 'Ticket', v: '₹600 · ₹540 online' },
+      { k: 'Open all year', v: '364 days' },
       { k: 'One session', v: '45 minutes' },
       { k: 'Sessions run', v: '11:00 AM – 7:45 PM' },
       { k: 'Jackets, shoes and gloves', v: 'Counter on the first floor' },

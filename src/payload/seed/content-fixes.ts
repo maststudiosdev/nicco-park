@@ -1,13 +1,23 @@
 /**
  * Corrections to starter content that existing sites already loaded. Runs on every start
  * (payload.config onInit). Each fix only replaces the exact old starter text or value, so
- * anything staff have changed since is left alone.
+ * anything staff have changed since is left alone. Localized text is fixed in Bengali and
+ * Hindi too, where the old dictionary translation is still in place.
  */
 import type { Payload } from 'payload'
+import bnJson from '../../i18n/messages/bn.json'
+import hiJson from '../../i18n/messages/hi.json'
+import { filedOn } from './corporate'
 
 const CTX = { disableRevalidate: true, skipAudit: true }
+const DICTS = { bn: bnJson as Record<string, string>, hi: hiJson as Record<string, string> }
+const LOCALES = ['en', 'bn', 'hi'] as const
+type Locale = (typeof LOCALES)[number]
 
 type Row = Record<string, unknown> & { id?: string }
+
+/** English text and its dictionary translation for `locale`. */
+const say = (en: string, locale: Locale) => (locale === 'en' ? en : DICTS[locale][en] ?? en)
 
 /** 25 Dec 2026: Sumit Datta's title. */
 const ROLES: [string, string, string][] = [['Mr. Sumit Datta', 'VP – Human Resources & Operations', 'Sr.VP – Human Resources & Operations']]
@@ -19,45 +29,94 @@ const ALERTS: [string, string][] = [
 ]
 const REOPENED = ['spider-wheel', 'moon-raker']
 
+/** 28 Dec 2026: Snow Park is open 364 days a year (Plan your visit timings). */
+const HOURS: [string, string][] = [['Snow Park (45-minute sessions)', 'Snow Park (open 364 days · 45-minute sessions)']]
+const SNOW_FACT = { k: 'Open all year', v: '364 days', after: 'Sessions run' }
+
+/** 28 Dec 2026: Ankit Kumar Bhardwaj replaces Rahul Mitra as Nodal Officer (IEPF). */
+const NODAL_FROM = 'Mr. Rahul Mitra'
+const NODAL_TO = { name: 'Mr. Ankit Kumar Bhardwaj', role: 'Nodal Officer (IEPF) · Company Secretary & Compliance Officer', email: 'ankit@niccoparks.com', phone: '033 6521 5518' }
+
+/** Filings added after the old site was copied. Created once, matched by address. */
+const NEW_FILINGS = [{ section: 'announcements', title: 'SW Reg. 46 Website Update 25.12.2026', url: '/filings/SW-Reg-46-Website-Update-25.12.2026.pdf', isNew: true }]
+
+/** Replace old → new in `keys` of every row, per locale. Returns the locales that changed. */
+async function fixArray(payload: Payload, slug: 'site-settings', field: string, keys: string[], pairs: [string, string][]) {
+  let n = 0
+  for (const locale of LOCALES) {
+    const g = (await payload.findGlobal({ slug, locale, fallbackLocale: false as never, depth: 0, context: CTX })) as unknown as Record<string, Row[] | undefined>
+    let changed = false
+    const rows = (g[field] ?? []).map((row) => {
+      const out = { ...row }
+      for (const key of keys) {
+        const hit = pairs.find(([from]) => out[key] === say(from, locale))
+        if (hit) {
+          out[key] = say(hit[1], locale)
+          changed = true
+        }
+      }
+      return out
+    })
+    if (changed) {
+      await payload.updateGlobal({ slug, locale, data: { [field]: rows } as never, context: CTX })
+      n++
+    }
+  }
+  return n
+}
+
 export async function applyContentFixes(payload: Payload) {
   let n = 0
 
-  const corp = (await payload.findGlobal({ slug: 'corporate', locale: 'en', depth: 0, context: CTX })) as { management?: Row[] }
-  let rolesChanged = false
+  const corp = (await payload.findGlobal({ slug: 'corporate', locale: 'en', depth: 0, context: CTX })) as { management?: Row[]; nodalOfficers?: Row[] }
+  let corpChanged = false
   const management = (corp.management ?? []).map((p) => {
     const hit = ROLES.find(([name, from]) => p.name === name && p.role === from)
     if (!hit) return p
-    rolesChanged = true
+    corpChanged = true
     return { ...p, role: hit[2] }
   })
-  if (rolesChanged) {
-    await payload.updateGlobal({ slug: 'corporate', locale: 'en', data: { management } as never, context: CTX })
+  const nodalOfficers = (corp.nodalOfficers ?? []).map((p) => {
+    if (p.name !== NODAL_FROM || !String(p.role ?? '').startsWith('Nodal Officer')) return p
+    corpChanged = true
+    return { ...p, ...NODAL_TO }
+  })
+  if (corpChanged) {
+    await payload.updateGlobal({ slug: 'corporate', locale: 'en', data: { management, nodalOfficers } as never, context: CTX })
     n++
   }
 
-  const site = (await payload.findGlobal({ slug: 'site-settings', locale: 'en', depth: 0, context: CTX })) as { alerts?: Row[] }
-  let alertsChanged = false
-  const alerts = (site.alerts ?? []).map((a) => {
-    const out = { ...a }
-    for (const key of ['title', 'detail']) {
-      const hit = ALERTS.find(([from]) => out[key] === from)
-      if (hit) {
-        out[key] = hit[1]
-        alertsChanged = true
-      }
-    }
-    return out
-  })
-  if (alertsChanged) {
-    await payload.updateGlobal({ slug: 'site-settings', locale: 'en', data: { alerts } as never, context: CTX })
-    n++
-  }
+  n += await fixArray(payload, 'site-settings', 'alerts', ['title', 'detail'], ALERTS)
+  n += await fixArray(payload, 'site-settings', 'hours', ['label'], HOURS)
 
   for (const slug of REOPENED) {
     const { docs } = await payload.find({ collection: 'rides', where: { slug: { equals: slug } }, depth: 0, limit: 1, context: CTX })
     const ride = docs[0] as { id: number | string; status?: string } | undefined
     if (ride?.status !== 'maintenance') continue
     await payload.update({ collection: 'rides', id: ride.id, data: { status: 'open' } as never, context: CTX })
+    n++
+  }
+
+  // Snow Park page facts: add "Open all year · 364 days" after "Sessions run", once.
+  const { docs: worlds } = await payload.find({ collection: 'worlds', where: { slug: { equals: 'snow-park' } }, depth: 0, limit: 1, locale: 'en', context: CTX })
+  const snow = worlds[0] as { id: number | string; facts?: Row[] } | undefined
+  const facts = snow?.facts ?? []
+  const at = facts.findIndex((f) => f.k === SNOW_FACT.after)
+  if (snow && at >= 0 && !facts.some((f) => f.k === SNOW_FACT.k)) {
+    // Write English first (adds the row), then fill its Bengali and Hindi text by row id.
+    const en = (await payload.update({ collection: 'worlds', id: snow.id, locale: 'en', data: { facts: [...facts.slice(0, at + 1), { k: SNOW_FACT.k, v: SNOW_FACT.v }, ...facts.slice(at + 1)] } as never, context: CTX })) as { facts?: Row[] }
+    for (const locale of ['bn', 'hi'] as const) {
+      const cur = (await payload.findByID({ collection: 'worlds', id: snow.id, locale, fallbackLocale: false as never, depth: 0, context: CTX })) as { facts?: Row[] }
+      const rows = (en.facts ?? []).map((f, i) => (i === at + 1 ? { id: f.id, k: say(SNOW_FACT.k, locale), v: say(SNOW_FACT.v, locale) } : { id: f.id, k: cur.facts?.[i]?.k, v: cur.facts?.[i]?.v }))
+      await payload.update({ collection: 'worlds', id: snow.id, locale, data: { facts: rows } as never, context: CTX })
+    }
+    n++
+  }
+
+  for (const [i, f] of NEW_FILINGS.entries()) {
+    const have = await payload.count({ collection: 'filings', where: { url: { equals: f.url } } })
+    if (have.totalDocs) continue
+    await payload.create({ collection: 'filings', context: CTX, data: { ...f, source: 'link', date: filedOn(f.title, f.url), order: -1 - i } as never })
     n++
   }
   return n
