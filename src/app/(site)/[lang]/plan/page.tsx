@@ -59,6 +59,9 @@ export default async function PlanPage({ params }: Props) {
               {t("Today's timings & ride status")}
             </h2>
             <p className="mt-3 text-subtle">{t("Open every day except Dol Yatra. Re-entry isn't allowed.")}</p>
+            <p className="mt-2 text-subtle">
+              <strong className="text-white">{t('All Snow Park tickets:')}</strong> {t('Entry will be on a first-come, first-served basis only.')}
+            </p>
           </div>
           <dl className="grid gap-2.5 sm:grid-cols-2">
             {site.hours.map((h) => (
