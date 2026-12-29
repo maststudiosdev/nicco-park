@@ -38,7 +38,10 @@ const NODAL_FROM = 'Mr. Rahul Mitra'
 const NODAL_TO = { name: 'Mr. Ankit Kumar Bhardwaj', role: 'Nodal Officer (IEPF) · Company Secretary & Compliance Officer', email: 'ankit@niccoparks.com', phone: '033 6521 5518' }
 
 /** Filings added after the old site was copied. Created once, matched by address. */
-const NEW_FILINGS = [{ section: 'announcements', title: 'SW Reg. 46 Website Update 25.12.2026', url: '/filings/SW-Reg-46-Website-Update-25.12.2026.pdf', isNew: true }]
+const NEW_FILINGS = [
+  { section: 'announcements', title: 'SW Reg. 46 Website Update 25.12.2026', url: '/filings/SW-Reg-46-Website-Update-25.12.2026.pdf', isNew: true },
+  { section: 'announcements', title: 'SW Closure of Trading Window 22.12.2026', url: '/filings/SW-Closure-of-Trading-Window-22.12.2026.pdf', isNew: true },
+]
 
 /** Replace old → new in `keys` of every row, per locale. Returns the locales that changed. */
 async function fixArray(payload: Payload, slug: 'site-settings', field: string, keys: string[], pairs: [string, string][]) {
