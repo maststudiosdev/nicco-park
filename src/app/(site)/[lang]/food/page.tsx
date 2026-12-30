@@ -1,6 +1,5 @@
-import { ExternalLink } from 'lucide-react'
 import type { Metadata } from 'next'
-import { getFood, getMenus, getT, type FoodMenu } from '@/lib/cms'
+import { getMenus, getT, type FoodMenu } from '@/lib/cms'
 import { Picture } from '@/components/corporate/Shared'
 import { SiteLink } from '@/components/ui/SiteLink'
 import { isLang, type Lang } from '@/i18n/config'
@@ -17,103 +16,80 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: alternates('/food', l),
     title: { absolute: t('Food & Drink at Nicco Park | Menus and Prices') },
-    description: t('Where to eat at Nicco Park in Kolkata: food outlets across the park, with menus and prices for burgers, rolls, thalis, South Indian, Chinese and snacks.'),
+    description: t('Menus and prices at Nicco Park in Kolkata: Bowlers’ Den, Beach Café and Burger Korner, plus Indian, South Indian, Chinese and snacks.'),
   }
 }
 
-const FOOD_BG = { yellow: 'bg-yellow-soft', wet: 'bg-wet-soft', neutral: 'bg-ground', bowl: 'bg-bowl-soft' } as const
-const anchor = (m: FoodMenu) => `menu-${m.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+/** The old page's tabs, in order, under the outlet menu boards. */
+const TABS = [
+  { value: 'indian', label: 'Indian' },
+  { value: 'chinese', label: 'Chinese' },
+  { value: 'snacks', label: 'Snacks' },
+] as const
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export default async function FoodPage({ params }: Props) {
   const lang = (await params).lang as Lang
   const t = await getT(lang)
-  const [outlets, menus] = await Promise.all([getFood(lang), getMenus()])
-  const hero = menus.find((m) => /burger/i.test(m.title) && m.board)
+  const menus = await getMenus()
+  const outlets = menus.filter((m) => m.tab === 'outlets')
+  const tabs = TABS.map((tb) => ({ ...tb, items: menus.filter((m) => m.tab === tb.value) })).filter((tb) => tb.items.length)
+  const jump = [...outlets.map((m) => ({ href: `#${slug(m.title)}`, label: m.title })), ...tabs.map((tb) => ({ href: `#${tb.value}`, label: tb.label }))]
 
   return (
     <>
-      <section aria-labelledby="food-h" className="relative overflow-hidden bg-cream">
-        <div aria-hidden="true" className="dots pointer-events-none absolute inset-0 opacity-40" />
-        <div className="wrap relative grid items-center gap-8 pt-8 pb-10 md:grid-cols-2 md:pt-14 md:pb-14">
-          <div>
-            <p className="eyebrow text-coral-ink">{t('Food & drink at Nicco Park')}</p>
-            <h1 id="food-h" className="display mt-2 text-[clamp(44px,9vw,96px)] leading-[0.9] [overflow-wrap:anywhere]">
-              {t('Eat, drink, ride again')}
-            </h1>
-            <p className="mt-4 max-w-[560px] text-lg leading-relaxed text-ink-2 md:text-xl">
-              {t('Burgers, rolls, thalis, dosas and Chinese, with places to eat in every part of the park. See where to eat, then check the menus and prices below.')}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <a href="#menus" className="inline-flex min-h-14 items-center rounded-2xl bg-ink px-6 font-bold text-white">
-                {t('See the menus')}
+      <section aria-labelledby="food-h" className="relative overflow-hidden bg-linear-to-br from-wet to-sea text-white">
+        <div aria-hidden="true" className="dots pointer-events-none absolute inset-0 opacity-15" />
+        <div className="wrap relative pt-10 pb-10 text-center md:pt-16 md:pb-14">
+          <p className="eyebrow text-white/80">{t('Food & drink at Nicco Park')}</p>
+          <h1 id="food-h" className="display mt-2 text-[clamp(52px,12vw,120px)] leading-[0.9]">
+            {t('Food')}
+          </h1>
+          <nav aria-label={t('Menus')} className="mt-7 flex flex-wrap justify-center gap-2">
+            {jump.map((j) => (
+              <a key={j.href} href={j.href} className="inline-flex min-h-11 items-center rounded-full bg-white/15 px-4 font-semibold hover:bg-white/25">
+                {t(j.label)}
               </a>
-              <a href="#outlets" className="inline-flex min-h-14 items-center rounded-2xl border-2 border-ink px-5 font-bold">
-                {t('Where to eat')}
-              </a>
-            </div>
-          </div>
-          {hero?.board && (
-            <div className="mx-auto w-full max-w-[560px] overflow-hidden rounded-[24px] border-4 border-white bg-white shadow-[0_24px_50px_-24px_rgba(16,20,24,0.5)] md:rounded-[32px]">
-              <Picture pic={{ url: hero.board, width: 1024, height: 768, alt: '' }} alt={t('{name} menu board', { name: hero.title })} className="h-auto w-full" sizes="(min-width: 768px) 560px, 100vw" />
-            </div>
-          )}
+            ))}
+          </nav>
         </div>
       </section>
 
-      {outlets.length > 0 && (
-        <section id="outlets" aria-labelledby="out-h" className="wrap scroll-mt-32 pt-12 md:pt-16">
-          <h2 id="out-h" className="h2 mb-5">
-            {t('Where to eat')}
+      <p className="wrap pt-6 text-center text-muted">{t('All prices are inclusive of GST.')}</p>
+
+      {outlets.map((m) => (
+        <section key={m.id} id={slug(m.title)} aria-labelledby={`${slug(m.title)}-h`} className="wrap scroll-mt-32 pt-10 md:pt-14">
+          <h2 id={`${slug(m.title)}-h`} className="h2 text-center [overflow-wrap:anywhere]">
+            {t('{name} menu', { name: m.title })}
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {outlets.map((f) => (
-              <div key={f.name} className={`rounded-[22px] p-5 ${FOOD_BG[f.tone]}`}>
-                <strong className="block text-xl">{t(f.name)}</strong>
-                <span className="text-sm text-muted">{t(f.where)}</span>
-                <p className="mt-2.5 leading-snug">{t(f.blurb)}</p>
+          {m.outlet && <p className="mt-1 text-center text-muted">{t(m.outlet)}</p>}
+          <Board m={m} t={t} wide />
+        </section>
+      ))}
+
+      {tabs.map((tb) => (
+        <section key={tb.value} id={tb.value} aria-labelledby={`${tb.value}-h`} className="wrap scroll-mt-32 pt-12 md:pt-16">
+          <h2 id={`${tb.value}-h`} className="h2 text-center">
+            {t(tb.label)}
+          </h2>
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            {tb.items.map((m) => (
+              <div key={m.id}>
+                <h3 className="text-center text-lg font-bold [overflow-wrap:anywhere]">{t(m.title)}</h3>
+                <Board m={m} t={t} />
               </div>
             ))}
           </div>
         </section>
-      )}
+      ))}
 
-      {menus.length > 0 && (
-        <section id="menus" aria-labelledby="menus-h" className="wrap scroll-mt-32 pt-12 md:pt-16">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <h2 id="menus-h" className="h2">
-              {t('Menus and prices')}
-            </h2>
-            <p className="flex flex-wrap items-center gap-4 text-sm text-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <Diet diet="veg" t={t} /> {t('Veg')}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Diet diet="nonveg" t={t} /> {t('Non-veg')}
-              </span>
-            </p>
-          </div>
-          <p className="max-w-[720px] text-muted">{t('Prices are in rupees and include GST, as printed on the menu boards in the park. They can change, so please check at the counter.')}</p>
-          <nav aria-label={t('Menus')} className="mt-5 flex flex-wrap gap-2">
-            {menus.map((m) => (
-              <a key={m.id} href={`#${anchor(m)}`} className="inline-flex min-h-11 items-center rounded-full bg-ground px-4 font-semibold hover:bg-line">
-                {t(m.title)}
-              </a>
-            ))}
-          </nav>
-          <div className="mt-6 grid gap-5">
-            {menus.map((m) => (
-              <MenuCard key={m.id} m={m} t={t} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section aria-labelledby="more-h" className="wrap pt-12 pb-4 md:pt-16">
-        <div className="rounded-[28px] bg-lilac p-6 md:p-8">
+      <section aria-labelledby="more-h" className="wrap pt-14 pb-4 md:pt-20">
+        <div className="rounded-[28px] bg-lilac p-6 text-center md:p-8">
           <h2 id="more-h" className="h2">
             {t('Planning your day?')}
           </h2>
-          <p className="mt-2 max-w-[640px] text-ink-2">{t('Check today’s timings, the park map and how to get here.')}</p>
+          <p className="mx-auto mt-2 max-w-[640px] text-ink-2">{t('Check today’s timings, the park map and how to get here.')}</p>
           <SiteLink href="/plan" className="mt-4 inline-flex min-h-12 items-center rounded-2xl border-2 border-ink px-5 font-bold">
             {t('Plan your visit')}
           </SiteLink>
@@ -124,41 +100,44 @@ export default async function FoodPage({ params }: Props) {
   )
 }
 
-function MenuCard({ m, t }: { m: FoodMenu; t: T }) {
-  const id = anchor(m)
+/** The menu-board picture, framed, with the same dishes as text underneath (folded away). */
+function Board({ m, t, wide }: { m: FoodMenu; t: T; wide?: boolean }) {
+  const count = m.sections.reduce((n, s) => n + s.items.length, 0)
   return (
-    <article id={id} aria-labelledby={`${id}-h`} className="scroll-mt-32 rounded-[26px] border border-line p-5 md:p-7">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <div>
-          <h3 id={`${id}-h`} className="display text-[28px] leading-tight [overflow-wrap:anywhere] md:text-[36px]">
-            {t(m.title)}
-          </h3>
-          {m.outlet && <p className="text-muted">{t(m.outlet)}</p>}
-        </div>
-        {m.board && (
-          <a href={m.board} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline">
-            {t('See the menu board')}
-            <ExternalLink size={16} aria-hidden="true" />
-          </a>
-        )}
-      </div>
-      <div className={`mt-4 grid gap-x-8 gap-y-5 ${m.sections.length > 1 ? 'md:grid-cols-2' : ''}`}>
-        {m.sections.map((sec, i) => (
-          <div key={i}>
-            {sec.heading && <h4 className="eyebrow mb-1 text-muted">{t(sec.heading)}</h4>}
-            <ul className={m.sections.length === 1 ? 'md:columns-2 md:gap-x-8' : ''}>
-              {sec.items.map((it, j) => (
-                <li key={j} className="flex break-inside-avoid items-baseline gap-2.5 border-b border-line py-2.5">
-                  <Diet diet={it.diet} t={t} />
-                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{it.name}</span>
-                  {it.price != null && <span className="shrink-0 font-bold tabular-nums">₹{it.price}</span>}
-                </li>
-              ))}
-            </ul>
+    // Never wider than the picture itself, so a small board isn't stretched.
+    <div className="mx-auto mt-4" style={m.board ? { maxWidth: Math.min(m.board.width, wide ? 1100 : m.board.width) } : undefined}>
+      {m.board && (
+        <a href={m.board.url} target="_blank" rel="noopener" className="block overflow-hidden rounded-[22px] border-4 border-white bg-white shadow-[0_24px_50px_-24px_rgba(16,20,24,0.45)]">
+          <Picture
+            pic={{ ...m.board, alt: '' }}
+            alt={t('{name} menu with prices', { name: t(m.title) })}
+            className="h-auto w-full"
+            sizes={wide ? '(min-width: 1148px) 1100px, 100vw' : '(min-width: 1024px) 50vw, 100vw'}
+          />
+        </a>
+      )}
+      {count > 0 && (
+        <details className="mt-2 rounded-2xl bg-ground px-4 py-2">
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{t('Read this menu as text')}</summary>
+          <div className="pb-2">
+            {m.sections.map((sec, i) => (
+              <div key={i} className="mt-2">
+                {sec.heading && <h4 className="eyebrow mb-1 text-muted">{t(sec.heading)}</h4>}
+                <ul>
+                  {sec.items.map((it, j) => (
+                    <li key={j} className="flex items-baseline gap-2.5 border-b border-line py-2 last:border-0">
+                      <Diet diet={it.diet} t={t} />
+                      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{it.name}</span>
+                      {it.price != null && <span className="shrink-0 font-bold tabular-nums">₹{it.price}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-    </article>
+        </details>
+      )}
+    </div>
   )
 }
 

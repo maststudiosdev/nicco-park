@@ -91471,9 +91471,31 @@
           "notNull": false,
           "autoincrement": false
         },
+        "tab": {
+          "name": "tab",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'outlets'"
+        },
         "board": {
           "name": "board",
           "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "board_width": {
+          "name": "board_width",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "board_height": {
+          "name": "board_height",
+          "type": "numeric",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
@@ -124831,6 +124853,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "2e8322db-0d38-49a4-8cc0-f56a56e1758f",
+  "id": "f9dd4a6d-db95-4671-890f-bd693a9000c9",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

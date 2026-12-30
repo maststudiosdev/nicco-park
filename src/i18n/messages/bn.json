@@ -1926,5 +1926,14 @@
   "Main course and fried rice": "মেন কোর্স ও ফ্রায়েড রাইস",
   "Combo meals": "কম্বো মিল",
   "Burgers, hot dogs and snacks": "বার্গার, হট ডগ ও স্ন্যাক্স",
-  "Drinks": "পানীয়"
+  "Drinks": "পানীয়",
+  "{name} menu": "{name} মেনু",
+  "{name} menu with prices": "দাম সহ {name} মেনু",
+  "All prices are inclusive of GST.": "সব দাম GST সহ।",
+  "Menus and prices at Nicco Park in Kolkata: Bowlers’ Den, Beach Café and Burger Korner, plus Indian, South Indian, Chinese and snacks.": "কলকাতার Nicco Park-এর মেনু ও দাম: Bowlers’ Den, Beach Café আর Burger Korner, সঙ্গে ভারতীয়, সাউথ ইন্ডিয়ান, চাইনিজ আর স্ন্যাক্স।",
+  "Read this menu as text": "এই মেনু লেখা হিসেবে পড়ুন",
+  "Salad, fish, egg and chicken": "স্যালাড, মাছ, ডিম ও চিকেন",
+  "Rolls, bread and thalis": "রোল, রুটি ও থালি",
+  "Chowmein and combo meals": "চাউমিন ও কম্বো মিল",
+  "Salad": "স্যালাড"
 }

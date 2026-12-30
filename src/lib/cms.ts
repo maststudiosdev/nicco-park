@@ -349,16 +349,18 @@ export type FoodMenu = {
   id: string
   title: string
   outlet?: string
-  board?: string
+  tab: 'outlets' | 'indian' | 'chinese' | 'snacks'
+  board?: { url: string; width: number; height: number }
   sections: { heading?: string; items: { name: string; price?: number; diet: 'veg' | 'nonveg' | 'none' }[] }[]
 }
-/** Menus for the Food & drink page. Dish names stay as the park prints them. */
+/** Menus for the Food page, in page order. Dish names stay as the park prints them. */
 export const getMenus = cache(async (): Promise<FoodMenu[]> =>
   (await find('menus', 'en', { depth: 0, limit: 100, sort: 'order' })).map((d) => ({
     id: String(d.id),
     title: d.title ?? '',
     outlet: d.outlet || undefined,
-    board: typeof d.board === 'string' && /^(https:\/\/|\/(?![/\\]))/.test(d.board) ? d.board : undefined,
+    tab: d.tab ?? 'outlets',
+    board: typeof d.board === 'string' && /^(https:\/\/|\/(?![/\\]))/.test(d.board) ? { url: d.board, width: d.boardWidth || 1200, height: d.boardHeight || 800 } : undefined,
     sections: (d.sections ?? []).map((sec: Doc) => ({
       heading: sec.heading || undefined,
       items: (sec.items ?? []).map((it: Doc) => ({ name: it.name ?? '', price: typeof it.price === 'number' ? it.price : undefined, diet: it.diet ?? 'none' })),

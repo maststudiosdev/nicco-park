@@ -5,9 +5,9 @@ import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidat
 import { previewUrl } from '../preview'
 
 /**
- * Food menus on the Food & drink page (/food): one per outlet or cuisine, with
- * the dishes and prices typed out so they are readable and searchable, plus a
- * link to the printed menu board.
+ * Food menus on the Food page (/food), laid out like the old niccoparks.com page:
+ * outlet menu boards first, then Indian, Chinese and Snacks. Each has its menu-board
+ * picture, with the dishes and prices also typed out for screen readers and search.
  */
 export const Menus: CollectionConfig = {
   slug: 'menus',
@@ -15,7 +15,7 @@ export const Menus: CollectionConfig = {
   admin: {
     group: 'The park',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'outlet', 'updatedAt'],
+    defaultColumns: ['title', 'tab', 'order', 'updatedAt'],
     description: 'Menus on the Food & drink page. Lower "Order" shows first. Prices are in rupees, including GST.',
     livePreview: { url: ({ locale, req }) => previewUrl('/food', locale?.code, req) },
   },
@@ -37,11 +37,31 @@ export const Menus: CollectionConfig = {
       ],
     },
     {
+      name: 'tab',
+      label: 'Shown under',
+      type: 'select',
+      required: true,
+      defaultValue: 'outlets',
+      options: [
+        { label: 'Outlet menu boards (top of the page)', value: 'outlets' },
+        { label: 'Indian', value: 'indian' },
+        { label: 'Chinese', value: 'chinese' },
+        { label: 'Snacks', value: 'snacks' },
+      ],
+    },
+    {
       name: 'board',
       label: 'Menu board picture',
       type: 'text',
-      admin: { description: 'Address of the printed menu board image (https://… or /…). Shown as "See the menu board".' },
+      admin: { description: 'Address of the menu board image (https://… or /…), shown on the page.' },
       validate: (v: unknown) => (v == null || v === '' || /^(https:\/\/|\/(?![/\\]))/.test(String(v)) ? true : 'Start with https:// or with /'),
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'boardWidth', label: 'Picture width (px)', type: 'number', min: 1, admin: { width: '50%' } },
+        { name: 'boardHeight', label: 'Picture height (px)', type: 'number', min: 1, admin: { width: '50%' } },
+      ],
     },
     {
       name: 'sections',

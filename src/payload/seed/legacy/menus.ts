@@ -1,14 +1,18 @@
 /**
  * Food menus from the old niccoparks.com /food/ page (Common Crawl copy of 16 May 2026).
  * Dishes and prices were typed from the menu-board pictures (uploaded Aug and Nov 2024);
- * prices include GST. Nicco Park to confirm they are current. The old page did not
- * say which outlet serves the Indian, South Indian, Chinese and Snacks menus.
+ * prices include GST; Nicco Park to confirm they are current. Order and grouping follow
+ * the old page: the three outlet menu boards, then its Indian, Chinese and Snacks tabs
+ * (one entry per picture). The old page did not say which outlet serves those three.
  * STARTER CONTENT ONLY: the seed loads it into CMS → Food menus.
  */
 export type MenuSeed = {
   title: string
   outlet?: string
-  board?: string
+  tab: 'outlets' | 'indian' | 'chinese' | 'snacks'
+  board: string
+  boardWidth: number
+  boardHeight: number
   sections: { heading?: string; items: { name: string; price: number; diet: 'veg' | 'nonveg' | 'none' }[] }[]
 }
 
@@ -16,7 +20,10 @@ export const menus: MenuSeed[] = [
   {
     "title": "Bowlers' Den",
     "outlet": "Nicco Super Bowl",
+    "tab": "outlets",
     "board": "https://www.niccoparks.com/wp-content/uploads/2024/11/Bowlers-Den-Menu-Board-1.webp",
+    "boardWidth": 1536,
+    "boardHeight": 525,
     "sections": [
       {
         "items": [
@@ -97,7 +104,10 @@ export const menus: MenuSeed[] = [
   {
     "title": "Beach Café",
     "outlet": "Wet-O-Wild",
+    "tab": "outlets",
     "board": "https://www.niccoparks.com/wp-content/uploads/2024/11/Beach-Cafe-Menu.webp",
+    "boardWidth": 1536,
+    "boardHeight": 614,
     "sections": [
       {
         "items": [
@@ -207,7 +217,10 @@ export const menus: MenuSeed[] = [
   },
   {
     "title": "Burger Korner",
+    "tab": "outlets",
     "board": "https://www.niccoparks.com/wp-content/uploads/2024/11/Burger-Corner-Menu-4x3-Feet.webp",
+    "boardWidth": 1024,
+    "boardHeight": 768,
     "sections": [
       {
         "heading": "Burgers, hot dogs and snacks",
@@ -327,8 +340,65 @@ export const menus: MenuSeed[] = [
     ]
   },
   {
-    "title": "Indian",
+    "title": "Salad, fish, egg and chicken",
+    "tab": "indian",
+    "board": "https://www.niccoparks.com/wp-content/uploads/2024/08/Indian-3.jpeg",
+    "boardWidth": 768,
+    "boardHeight": 340,
+    "sections": [
+      {
+        "heading": "Salad",
+        "items": [
+          {
+            "name": "Green Salad",
+            "price": 75,
+            "diet": "veg"
+          }
+        ]
+      },
+      {
+        "heading": "Fish, egg and chicken",
+        "items": [
+          {
+            "name": "Fish Masala (2 pcs)",
+            "price": 200,
+            "diet": "nonveg"
+          },
+          {
+            "name": "Fish Fry with Mustard Sauce (2 pcs)",
+            "price": 200,
+            "diet": "nonveg"
+          },
+          {
+            "name": "Chicken Kasha / Kadhai (3 pcs)",
+            "price": 220,
+            "diet": "nonveg"
+          },
+          {
+            "name": "Egg Tadka",
+            "price": 130,
+            "diet": "nonveg"
+          },
+          {
+            "name": "Chicken Tadka",
+            "price": 150,
+            "diet": "nonveg"
+          },
+          {
+            "name": "Egg Curry (2 pcs)",
+            "price": 100,
+            "diet": "nonveg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Rolls, bread and thalis",
+    "tab": "indian",
     "board": "https://www.niccoparks.com/wp-content/uploads/2024/08/Indian.jpeg",
+    "boardWidth": 768,
+    "boardHeight": 340,
     "sections": [
       {
         "heading": "Rolls",
@@ -394,9 +464,17 @@ export const menus: MenuSeed[] = [
             "diet": "none"
           }
         ]
-      },
+      }
+    ]
+  },
+  {
+    "title": "Paneer, vegetables and dal",
+    "tab": "indian",
+    "board": "https://www.niccoparks.com/wp-content/uploads/2024/08/Indian2.jpeg",
+    "boardWidth": 768,
+    "boardHeight": 340,
+    "sections": [
       {
-        "heading": "Paneer, vegetables and dal",
         "items": [
           {
             "name": "Paneer Butter Masala",
@@ -432,46 +510,6 @@ export const menus: MenuSeed[] = [
             "name": "Steamed Rice",
             "price": 50,
             "diet": "veg"
-          },
-          {
-            "name": "Green Salad",
-            "price": 75,
-            "diet": "veg"
-          }
-        ]
-      },
-      {
-        "heading": "Fish, egg and chicken",
-        "items": [
-          {
-            "name": "Fish Masala (2 pcs)",
-            "price": 200,
-            "diet": "nonveg"
-          },
-          {
-            "name": "Fish Fry with Mustard Sauce (2 pcs)",
-            "price": 200,
-            "diet": "nonveg"
-          },
-          {
-            "name": "Chicken Kasha / Kadhai (3 pcs)",
-            "price": 220,
-            "diet": "nonveg"
-          },
-          {
-            "name": "Egg Tadka",
-            "price": 130,
-            "diet": "nonveg"
-          },
-          {
-            "name": "Chicken Tadka",
-            "price": 150,
-            "diet": "nonveg"
-          },
-          {
-            "name": "Egg Curry (2 pcs)",
-            "price": 100,
-            "diet": "nonveg"
           }
         ]
       }
@@ -479,7 +517,10 @@ export const menus: MenuSeed[] = [
   },
   {
     "title": "South Indian",
+    "tab": "indian",
     "board": "https://www.niccoparks.com/wp-content/uploads/2024/08/South-indian.jpeg",
+    "boardWidth": 768,
+    "boardHeight": 293,
     "sections": [
       {
         "items": [
@@ -533,11 +574,13 @@ export const menus: MenuSeed[] = [
     ]
   },
   {
-    "title": "Chinese",
+    "title": "Soup and starters",
+    "tab": "chinese",
     "board": "https://www.niccoparks.com/wp-content/uploads/2024/08/chinese.jpeg",
+    "boardWidth": 768,
+    "boardHeight": 340,
     "sections": [
       {
-        "heading": "Soup and starters",
         "items": [
           {
             "name": "Veg Soup (Clear / Sweet Corn)",
@@ -565,7 +608,16 @@ export const menus: MenuSeed[] = [
             "diet": "nonveg"
           }
         ]
-      },
+      }
+    ]
+  },
+  {
+    "title": "Chowmein and combo meals",
+    "tab": "chinese",
+    "board": "https://www.niccoparks.com/wp-content/uploads/2024/08/Chinese2.jpeg",
+    "boardWidth": 768,
+    "boardHeight": 293,
+    "sections": [
       {
         "heading": "Chowmein",
         "items": [
@@ -607,7 +659,30 @@ export const menus: MenuSeed[] = [
         ]
       },
       {
-        "heading": "Main course and fried rice",
+        "heading": "Combo meals",
+        "items": [
+          {
+            "name": "Veg Chinese Combo Meal",
+            "price": 190,
+            "diet": "veg"
+          },
+          {
+            "name": "Chicken Chinese Combo Meal",
+            "price": 220,
+            "diet": "nonveg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Main course and fried rice",
+    "tab": "chinese",
+    "board": "https://www.niccoparks.com/wp-content/uploads/2024/08/Chinese3.jpeg",
+    "boardWidth": 768,
+    "boardHeight": 293,
+    "sections": [
+      {
         "items": [
           {
             "name": "Vegetables (Manchurian / Chilli / Hot Garlic / Sweet & Sour)",
@@ -645,27 +720,15 @@ export const menus: MenuSeed[] = [
             "diet": "nonveg"
           }
         ]
-      },
-      {
-        "heading": "Combo meals",
-        "items": [
-          {
-            "name": "Veg Chinese Combo Meal",
-            "price": 190,
-            "diet": "veg"
-          },
-          {
-            "name": "Chicken Chinese Combo Meal",
-            "price": 220,
-            "diet": "nonveg"
-          }
-        ]
       }
     ]
   },
   {
     "title": "Snacks",
+    "tab": "snacks",
     "board": "https://www.niccoparks.com/wp-content/uploads/2024/08/Snacks.jpeg",
+    "boardWidth": 768,
+    "boardHeight": 340,
     "sections": [
       {
         "items": [

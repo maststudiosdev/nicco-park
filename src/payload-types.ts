@@ -10140,10 +10140,13 @@ export interface Menu {
    * Outlet and area, e.g. Wet-O-Wild. Leave empty if not known.
    */
   outlet?: string | null;
+  tab: 'outlets' | 'indian' | 'chinese' | 'snacks';
   /**
-   * Address of the printed menu board image (https://… or /…). Shown as "See the menu board".
+   * Address of the menu board image (https://… or /…), shown on the page.
    */
   board?: string | null;
+  boardWidth?: number | null;
+  boardHeight?: number | null;
   sections?:
     | {
         /**
@@ -16105,7 +16108,10 @@ export interface OccasionsSelect<T extends boolean = true> {
 export interface MenusSelect<T extends boolean = true> {
   title?: T;
   outlet?: T;
+  tab?: T;
   board?: T;
+  boardWidth?: T;
+  boardHeight?: T;
   sections?:
     | T
     | {
