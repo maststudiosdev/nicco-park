@@ -4,6 +4,8 @@
  * anything staff have changed since is left alone. Localized text is fixed in Bengali and
  * Hindi too, where the old dictionary translation is still in place.
  */
+import fs from 'node:fs'
+import path from 'node:path'
 import type { Payload } from 'payload'
 import bnJson from '../../i18n/messages/bn.json'
 import hiJson from '../../i18n/messages/hi.json'
@@ -77,7 +79,48 @@ async function fixArray(payload: Payload, slug: 'site-settings', field: string, 
     await payload.update({ collection: 'redirects', id: r.id, data: { to: '/en/food' } as never, context: CTX })
     n++
   }
+  n += await fixHeroPictures(payload)
   return n
+}
+
+/** 30 Dec 2026: the home banner pictures, upscaled and all made 16:9 (public/images/*-wide.jpg). */
+const HERO_WIDE = ['cyclone2', 'wintermasti', 'winterwonderland', 'waverunner', 'bowling2', 'snowfall']
+
+async function fixHeroPictures(payload: Payload) {
+  const { docs } = await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, depth: 0, limit: 1, draft: false, context: CTX })
+  const home = docs[0] as { id: number | string; layout?: Row[] } | undefined
+  if (!home?.layout) return 0
+  const made = new Map<string, number | string>()
+  let changed = false
+  const layout: Row[] = []
+  for (const block of home.layout) {
+    if (block.blockType !== 'hero' || !Array.isArray(block.slides)) {
+      layout.push(block)
+      continue
+    }
+    const slides: Row[] = []
+    for (const slide of block.slides as Row[]) {
+      const id = slide.image as number | string | null | undefined
+      const m = id ? ((await payload.findByID({ collection: 'media', id, depth: 0, disableErrors: true, context: CTX })) as { filename?: string; alt?: string } | null) : null
+      const name = HERO_WIDE.find((n) => m?.filename && new RegExp(`^${n}(-\\d+)?\\.jpg$`).test(m.filename))
+      const file = name && path.resolve(process.cwd(), `public/images/${name}-wide.jpg`)
+      if (!name || !file || !fs.existsSync(file)) {
+        slides.push(slide)
+        continue
+      }
+      let next = made.get(name)
+      if (!next) {
+        next = (await payload.create({ collection: 'media', data: { alt: m?.alt ?? '' }, filePath: file, context: CTX })).id
+        made.set(name, next)
+      }
+      slides.push({ ...slide, image: next })
+      changed = true
+    }
+    layout.push({ ...block, slides })
+  }
+  if (!changed) return 0
+  await payload.update({ collection: 'pages', id: home.id, data: { layout, _status: 'published' } as never, context: CTX })
+  return 1
 }
 
 export async function applyContentFixes(payload: Payload) {

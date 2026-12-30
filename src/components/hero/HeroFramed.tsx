@@ -78,10 +78,11 @@ export function HeroFramed({
                   >
                     {s.image && s.artwork ? (
                       // A finished banner: shown whole at its own shape, straight, so its lettering is never cut.
+                      // The starter banners are 16:9, the same frame as the photos.
                       <div
                         className="relative mx-auto w-full max-w-[640px] overflow-hidden lg:max-w-[820px] rounded-[18px] border-4 border-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] md:rounded-[24px]"
                         style={{
-                          aspectRatio: `${s.image.width ?? 8} / ${s.image.height ?? 3}`,
+                          aspectRatio: `${s.image.width ?? 16} / ${s.image.height ?? 9}`,
                         }}
                       >
                         <Img
@@ -92,18 +93,18 @@ export function HeroFramed({
                         />
                       </div>
                     ) : s.image ? (
-                      <div className="relative mx-auto aspect-[2/1] w-full max-w-[560px] overflow-hidden rounded-[22px] border-4 border-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] md:aspect-[16/10] lg:max-w-[780px] md:rotate-2 md:rounded-[28px]">
+                      <div className="relative mx-auto aspect-video w-full max-w-[640px] overflow-hidden rounded-[18px] border-4 border-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] lg:max-w-[820px] md:rotate-2 md:rounded-[24px]">
                         <Img
                           media={s.image}
                           fill
                           priority={i === 0}
-                          sizes="(min-width: 1024px) 780px, (min-width: 768px) 560px, 92vw"
+                          sizes="(min-width: 1024px) 820px, (min-width: 768px) 640px, 92vw"
                         />
                       </div>
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="relative mx-auto grid aspect-[2/1] w-full max-w-[560px] place-items-center overflow-hidden rounded-[22px] border-4 border-white bg-[radial-gradient(circle_at_70%_30%,#CFE3FF_0,#6F9BFF_45%,#2F5DCC_100%)] md:aspect-[16/10] md:rotate-2 md:rounded-[28px]"
+                        className="relative mx-auto grid aspect-video w-full max-w-[640px] place-items-center overflow-hidden rounded-[18px] border-4 border-white bg-[radial-gradient(circle_at_70%_30%,#CFE3FF_0,#6F9BFF_45%,#2F5DCC_100%)] lg:max-w-[820px] md:rotate-2 md:rounded-[24px]"
                       >
                         <Snowflake
                           strokeWidth={0.8}
