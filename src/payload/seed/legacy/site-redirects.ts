@@ -11,7 +11,7 @@ const groups: [string[], ReturnType<typeof to>][] = [
   [['/park-hours-calendar'], to('/en/plan#status', 'Old park hours page')],
   [['/park-map'], to('/en/plan#map', 'Old park map page (QR codes in the park point here)')],
   [['/faq'], to('/en/plan#faq', 'Old FAQ page')],
-  [['/food'], to('/en/plan#food', 'Old food page')],
+  [['/food'], to('/en/food', 'Old food page')],
   [['/facilities'], to('/en/plan#rules', 'Old facilities page')],
   [['/transportation', '/location', '/bus-service', '/contact-us'], to('/en/plan#reach', 'Old location / contact page')],
   [['/snow-park'], to('/en/worlds/snow-park', 'Old Snow Park page')],

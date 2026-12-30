@@ -80,6 +80,7 @@ export interface Config {
     moments: Moment;
     venues: Venue;
     occasions: Occasion;
+    menus: Menu;
     filings: Filing;
     albums: Album;
     'audit-log': AuditLog;
@@ -116,6 +117,7 @@ export interface Config {
     moments: MomentsSelect<false> | MomentsSelect<true>;
     venues: VenuesSelect<false> | VenuesSelect<true>;
     occasions: OccasionsSelect<false> | OccasionsSelect<true>;
+    menus: MenusSelect<false> | MenusSelect<true>;
     filings: FilingsSelect<false> | FilingsSelect<true>;
     albums: AlbumsSelect<false> | AlbumsSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
@@ -10123,6 +10125,50 @@ export interface Occasion {
   createdAt: string;
 }
 /**
+ * Menus on the Food & drink page. Lower "Order" shows first. Prices are in rupees, including GST.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menus".
+ */
+export interface Menu {
+  id: number;
+  /**
+   * e.g. Beach Café, or Chinese
+   */
+  title: string;
+  /**
+   * Outlet and area, e.g. Wet-O-Wild. Leave empty if not known.
+   */
+  outlet?: string | null;
+  /**
+   * Address of the printed menu board image (https://… or /…). Shown as "See the menu board".
+   */
+  board?: string | null;
+  sections?:
+    | {
+        /**
+         * e.g. Rolls, Soup. Leave empty for none.
+         */
+        heading?: string | null;
+        items?:
+          | {
+              name: string;
+              price?: number | null;
+              diet?: ('none' | 'veg' | 'nonveg') | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Lower numbers show first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Every document on the Investors page: results, stock exchange letters, notices, policies. Upload the PDF, pick the section, and for yearly lists type the financial year (e.g. 2026-27). Newest first: set "Filed on" so it sorts to the top.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -10534,6 +10580,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'occasions';
         value: number | Occasion;
+      } | null)
+    | ({
+        relationTo: 'menus';
+        value: number | Menu;
       } | null)
     | ({
         relationTo: 'filings';
@@ -16044,6 +16094,32 @@ export interface OccasionsSelect<T extends boolean = true> {
         id?: T;
       };
   image?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menus_select".
+ */
+export interface MenusSelect<T extends boolean = true> {
+  title?: T;
+  outlet?: T;
+  board?: T;
+  sections?:
+    | T
+    | {
+        heading?: T;
+        items?:
+          | T
+          | {
+              name?: T;
+              price?: T;
+              diet?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   order?: T;
   updatedAt?: T;
   createdAt?: T;

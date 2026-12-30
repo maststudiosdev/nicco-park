@@ -345,6 +345,26 @@ const visit = (lang: Lang) => global('visit', lang)
 export async function getFood(lang: Lang = 'en'): Promise<FoodOutlet[]> {
   return ((await visit(lang)).food ?? []).map((f: Doc) => ({ name: f.name ?? '', where: f.where ?? '', blurb: f.blurb ?? '', tone: f.tone ?? 'neutral' }))
 }
+export type FoodMenu = {
+  id: string
+  title: string
+  outlet?: string
+  board?: string
+  sections: { heading?: string; items: { name: string; price?: number; diet: 'veg' | 'nonveg' | 'none' }[] }[]
+}
+/** Menus for the Food & drink page. Dish names stay as the park prints them. */
+export const getMenus = cache(async (): Promise<FoodMenu[]> =>
+  (await find('menus', 'en', { depth: 0, limit: 100, sort: 'order' })).map((d) => ({
+    id: String(d.id),
+    title: d.title ?? '',
+    outlet: d.outlet || undefined,
+    board: typeof d.board === 'string' && /^(https:\/\/|\/(?![/\\]))/.test(d.board) ? d.board : undefined,
+    sections: (d.sections ?? []).map((sec: Doc) => ({
+      heading: sec.heading || undefined,
+      items: (sec.items ?? []).map((it: Doc) => ({ name: it.name ?? '', price: typeof it.price === 'number' ? it.price : undefined, diet: it.diet ?? 'none' })),
+    })),
+  })),
+)
 export async function getTips(lang: Lang = 'en'): Promise<Tip[]> {
   return ((await visit(lang)).tips ?? []).map((f: Doc) => ({ title: f.title ?? '', body: f.body ?? '' }))
 }

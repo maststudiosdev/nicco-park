@@ -2,6 +2,7 @@ import { Car, CarTaxiFront, DoorOpen, Download, TrainFront, TrainFrontTunnel } f
 import type { Metadata } from 'next'
 import { getFaqs, getFood, getParkMap, getRoutes, getSiteSettings, getTips, getT } from '@/lib/cms'
 import { Img } from '@/components/ui/Img'
+import { SiteLink } from '@/components/ui/SiteLink'
 import { isLang, type Lang } from '@/i18n/config'
 import { alternates } from '@/lib/seo'
 import { PageSections } from '@/blocks/PageSections'
@@ -164,9 +165,14 @@ export default async function PlanPage({ params }: Props) {
       </section>
 
       <section id="food" aria-labelledby="fo-h" className="wrap scroll-mt-32 pt-12 md:pt-16">
-        <h2 id="fo-h" className="h2 mb-5">
-          {t('Food & drink')}
-        </h2>
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <h2 id="fo-h" className="h2">
+            {t('Food & drink')}
+          </h2>
+          <SiteLink href="/food" className="inline-flex min-h-11 items-center font-bold underline">
+            {t('See menus and prices')}
+          </SiteLink>
+        </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {food.map((f) => (
             <div key={f.name} className={`rounded-[22px] p-5 ${FOOD_BG[f.tone]}`}>

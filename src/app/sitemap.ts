@@ -5,7 +5,7 @@ import { absUrl } from '@/lib/seo'
 
 export const dynamic = 'force-static'
 
-const BUILT_IN = new Set(['book', 'offers', 'whats-on', 'plan', 'groups', 'moments', 'journal', 'my-nicco', 'worlds', 'hero-options', 'section-library', 'investors', 'corporate', 'projects', 'media-centre', 'certifications'])
+const BUILT_IN = new Set(['book', 'offers', 'whats-on', 'plan', 'groups', 'moments', 'journal', 'my-nicco', 'worlds', 'hero-options', 'section-library', 'investors', 'corporate', 'projects', 'media-centre', 'certifications', 'food'])
 
 /** Every public page in all three languages, each listing its translations. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/offers', priority: 0.9 },
     { path: '/whats-on', priority: 0.8 },
     { path: '/plan', priority: 0.8 },
+    { path: '/food', priority: 0.7 },
     { path: '/groups', priority: 0.7 },
     { path: '/moments', priority: 0.6 },
     { path: '/journal', priority: 0.8 },

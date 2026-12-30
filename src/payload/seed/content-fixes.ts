@@ -8,6 +8,7 @@ import type { Payload } from 'payload'
 import bnJson from '../../i18n/messages/bn.json'
 import hiJson from '../../i18n/messages/hi.json'
 import { filedOn } from './corporate'
+import { menus } from './legacy/menus'
 
 const CTX = { disableRevalidate: true, skipAudit: true }
 const DICTS = { bn: bnJson as Record<string, string>, hi: hiJson as Record<string, string> }
@@ -65,6 +66,17 @@ async function fixArray(payload: Payload, slug: 'site-settings', field: string, 
       n++
     }
   }
+  // 30 Dec 2026: the Food & drink page and its menus. The old /food address now goes there.
+  if ((await payload.count({ collection: 'menus' })).totalDocs === 0) {
+    for (const [i, m] of menus.entries()) await payload.create({ collection: 'menus', context: CTX, data: { ...m, order: i } as never })
+    n++
+  }
+  const { docs: food } = await payload.find({ collection: 'redirects', where: { from: { equals: '/food' } }, depth: 0, limit: 1, context: CTX })
+  const r = food[0] as { id: number | string; to?: string } | undefined
+  if (r?.to === '/en/plan#food') {
+    await payload.update({ collection: 'redirects', id: r.id, data: { to: '/en/food' } as never, context: CTX })
+    n++
+  }
   return n
 }
 
@@ -120,6 +132,17 @@ export async function applyContentFixes(payload: Payload) {
     const have = await payload.count({ collection: 'filings', where: { url: { equals: f.url } } })
     if (have.totalDocs) continue
     await payload.create({ collection: 'filings', context: CTX, data: { ...f, source: 'link', date: filedOn(f.title, f.url), order: -1 - i } as never })
+    n++
+  }
+  // 30 Dec 2026: the Food & drink page and its menus. The old /food address now goes there.
+  if ((await payload.count({ collection: 'menus' })).totalDocs === 0) {
+    for (const [i, m] of menus.entries()) await payload.create({ collection: 'menus', context: CTX, data: { ...m, order: i } as never })
+    n++
+  }
+  const { docs: food } = await payload.find({ collection: 'redirects', where: { from: { equals: '/food' } }, depth: 0, limit: 1, context: CTX })
+  const r = food[0] as { id: number | string; to?: string } | undefined
+  if (r?.to === '/en/plan#food') {
+    await payload.update({ collection: 'redirects', id: r.id, data: { to: '/en/food' } as never, context: CTX })
     n++
   }
   return n
