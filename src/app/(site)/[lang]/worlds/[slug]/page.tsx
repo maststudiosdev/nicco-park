@@ -108,6 +108,11 @@ export default async function WorldPage({ params }: { params: Params }) {
             <SiteLink href="/plan" className="inline-flex min-h-14 items-center rounded-2xl border-2 border-ink px-5 font-bold">
               {t('Timings & map')}
             </SiteLink>
+            {world.slug === 'snow-park' && (
+              <SiteLink href="/snow-park-terms-and-conditions" className="inline-flex min-h-14 items-center rounded-2xl border-2 border-ink px-5 font-bold">
+                {t('Snow Park Terms & Conditions')}
+              </SiteLink>
+            )}
           </div>
         </div>
         {world.hero && banner ? (
