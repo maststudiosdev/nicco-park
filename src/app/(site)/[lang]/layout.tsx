@@ -9,6 +9,7 @@ import { isLang, LANGS } from '@/i18n/config'
 import { LangProvider } from '@/i18n/LangProvider'
 import { CartProvider } from '@/lib/booking/cart-context'
 import { ChatAssistant } from '@/components/cms/ChatAssistant'
+import { HandoverOverlay } from '@/components/booking/HandoverOverlay'
 import { ThemeStyle } from '@/components/cms/ThemeStyle'
 import { Tags } from '@/components/tracking/Tags'
 import { getSiteData, getT, getTextOverrides, getTheme, getTracking, isPreview } from '@/lib/cms'
@@ -62,6 +63,7 @@ export default async function SiteLayout({ children, params }: { children: React
             <main id="main">{children}</main>
             <Footer />
             <MobileTabBar />
+            <HandoverOverlay />
             {!preview && <ChatAssistant />}
             {tagsOn && !preview && <Tags cfg={tracking.tags} banner={tracking.banner} privacyUrl={tracking.privacyUrl} />}
           </div>

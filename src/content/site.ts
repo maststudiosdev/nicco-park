@@ -15,25 +15,29 @@ export const siteSettings: SiteSettings = {
     { display: '75960 46221', tel: '+917596046221' },
   ],
   email: 'niccopark@niccoparks.com',
+  // Super Bowl's own line, from Nicco (Chetna), 21 Dec 2026.
+  bowlPhone: { display: '033 6521 5530', tel: '+913365215530' },
+  // Event enquiries, from Nicco (Chetna), 21 Dec 2026.
+  eventsEmail: 'niladrigupta@niccoparks.com',
   cin: 'L92419WB1989PLC046487',
   gstn: '19AABCN4597M1ZQ',
-  // TO CONFIRM: the park's WhatsApp Business number. Until it is set, every
-  // "WhatsApp us" button opens the phone dialer instead (see lib/cms.ts).
-  whatsapp: '',
+  // The park's WhatsApp number (75960 46221), from Nicco (Chetna), 21 Dec 2026.
+  // Empty would make every "WhatsApp us" button open the phone dialer (see lib/cms.ts).
+  whatsapp: 'https://wa.me/917596046221',
   todayHours: '10:30 AM – 6:45 PM',
   hours: [
     { label: 'Gates & ticket counters', value: '10:30 AM – 6:45 PM', tone: 'dry' },
     { label: 'Dry Park rides', value: '10:45 AM – 7:30 PM', tone: 'dry' },
     { label: 'Wet-O-Wild (last entry 4 PM)', value: '11:00 AM – 5:00 PM', tone: 'wet' },
     // Session length from niccoparks.com; hours from the park's District listing. Slot times: see snowSlots.
-    { label: 'Snow Park (45-minute sessions)', value: '11:00 AM – 7:45 PM', tone: 'snow' },
+    { label: 'Snow Park (open 364 days · 45-minute sessions)', value: '11:00 AM – 7:45 PM', tone: 'snow' },
     { label: 'Super Bowl', value: '1:00 – 9:00 PM', tone: 'bowl' },
     { label: 'Food court', value: '11:00 AM – 8:00 PM', tone: 'neutral' },
   ],
   alerts: [
     {
-      title: 'Three rides closed for maintenance',
-      detail: 'Lazy River, Spider Wheel and Moon Raker are closed for scheduled maintenance. Every other ride is running.',
+      title: 'Lazy River closed for maintenance',
+      detail: 'Lazy River is closed for scheduled maintenance. Every other ride is running.',
       href: '/plan#status',
     },
   ],

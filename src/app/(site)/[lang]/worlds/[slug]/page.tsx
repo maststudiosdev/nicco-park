@@ -1,3 +1,4 @@
+import { WorldVideo } from '@/components/worlds/WorldVideo'
 import { Snowflake } from 'lucide-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -62,8 +63,9 @@ export default async function WorldPage({ params }: { params: Params }) {
   if (!world) notFound()
   const [all, rides, rates, plans, site] = await Promise.all([getWorlds(lang as Lang), getRides(world.key, lang as Lang), getBowlRates(lang as Lang), getSnowPlans(), getSiteSettings(lang as Lang)])
   const th = THEME[world.key]
-  // A wide banner with its own lettering is shown whole; a photo fills the frame.
-  const banner = !!world.hero?.width && !!world.hero.height && world.hero.width / world.hero.height > 2.1
+  // A wide picture (16:9 or wider, including banners with their own lettering) is shown whole at its
+  // own shape; an older, squarer photo fills the frame.
+  const banner = !!world.hero?.width && !!world.hero.height && world.hero.width / world.hero.height >= 1.7
 
   return (
     <>
@@ -107,6 +109,11 @@ export default async function WorldPage({ params }: { params: Params }) {
             <SiteLink href="/plan" className="inline-flex min-h-14 items-center rounded-2xl border-2 border-ink px-5 font-bold">
               {t('Timings & map')}
             </SiteLink>
+            {world.slug === 'snow-park' && (
+              <SiteLink href="/snow-park-terms-and-conditions" className="inline-flex min-h-14 items-center rounded-2xl border-2 border-ink px-5 font-bold">
+                {t('Snow Park Terms & Conditions')}
+              </SiteLink>
+            )}
           </div>
         </div>
         {world.hero && banner ? (
@@ -164,16 +171,11 @@ export default async function WorldPage({ params }: { params: Params }) {
             {t('Watch: inside {name}', { name: t(world.name) })}
           </h2>
           <div className="overflow-hidden rounded-[24px] border-4 border-white bg-ink shadow-[0_24px_50px_-24px_rgba(16,20,24,0.5)] md:rounded-[32px]">
-            <video
-              controls
-              playsInline
-              preload="metadata"
+            <WorldVideo
+              src={world.video.startsWith('/') ? staticAsset(world.video) : world.video}
               poster={world.hero && !banner ? staticAsset(world.hero.url) : undefined}
-              aria-label={t('Video of {name}', { name: t(world.name) })}
-              className="mx-auto block max-h-[78vh] w-full bg-ink"
-            >
-              <source src={world.video.startsWith('/') ? staticAsset(world.video) : world.video} />
-            </video>
+              label={t('Video of {name}', { name: t(world.name) })}
+            />
           </div>
         </section>
       )}

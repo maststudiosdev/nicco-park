@@ -99,12 +99,16 @@ rewrite(out)
 // Pages live under a language: /en.html, /bn.html, /hi.html and /en/book.html…
 // index.html forwards to the visitor's last language (English by default),
 // so hosts that wrap or rewrite their entry page still land on a real page.
+// Apache build (NEXT_PUBLIC_PRETTY_URLS=1): addresses without .html, mapped by out/.htaccess.
+const ext = process.env.NEXT_PUBLIC_PRETTY_URLS === '1' ? '' : '.html'
 writeFileSync(
   join(out, 'index.html'),
   `<title>Nicco Park Website</title>
 <style>:root{--bg:#101418;--fg:#fff;--accent:#ffd400}body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:80vh;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}a{color:var(--accent);font-weight:700}</style>
-<p>Opening Nicco Park… <a href="en.html">English</a> · <a href="bn.html">বাংলা</a> · <a href="hi.html">हिन्दी</a></p>
-<script>var l='en';try{l=localStorage.getItem('np-lang')||'en'}catch(e){}if(!/^(en|bn|hi)$/.test(l))l='en';location.replace(l+'.html'+location.hash)</script>
+<p>Opening Nicco Park… <a href="/en${ext}">English</a> · <a href="/bn${ext}">বাংলা</a> · <a href="/hi${ext}">हिन्दी</a></p>
+<script>var l='en';try{l=localStorage.getItem('np-lang')||'en'}catch(e){}if(!/^(en|bn|hi)$/.test(l))l='en';location.replace('/'+l+'${ext}'+location.hash)</script>
 `,
 )
+// Apache / LiteSpeed hosting: redirects from the CMS and extensionless addresses.
+execSync('npx payload run scripts/write-htaccess.ts', { cwd: root, stdio: 'inherit', env: { ...process.env, AUTO_SEED: '0' } })
 console.log('\nStatic site ready in out/. Preview with: npx serve out')

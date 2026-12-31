@@ -103,7 +103,7 @@ export function MobileTabBar() {
               </SiteLink>
             )}
             <div className="mt-2.5 grid grid-cols-2 gap-2">
-              <a href={whatsapp} className="grid min-h-12 place-items-center rounded-xl bg-wa font-bold text-white">
+              <a href={whatsapp} {...(whatsapp.startsWith("https:") && { target: "_blank", rel: "noopener" })} className="grid min-h-12 place-items-center rounded-xl bg-wa font-bold text-white">
                 {t('WhatsApp us')}
               </a>
               <a href={`tel:${siteSettings.phone.tel}`} className="grid min-h-12 place-items-center rounded-xl border border-line-2 font-bold">

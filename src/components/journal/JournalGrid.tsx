@@ -38,7 +38,7 @@ export function JournalGrid({ posts, categories }: { posts: JournalPost[]; categ
           <PostCard key={p.slug} post={p} />
         ))}
         {cat === 'all' && (
-          <a href={whatsapp} className="flex min-h-[280px] flex-col justify-between gap-4 rounded-[24px] bg-yellow p-6 sm:col-span-2 lg:col-span-1">
+          <a href={whatsapp} {...(whatsapp.startsWith("https:") && { target: "_blank", rel: "noopener" })} className="flex min-h-[280px] flex-col justify-between gap-4 rounded-[24px] bg-yellow p-6 sm:col-span-2 lg:col-span-1">
             <span className="eyebrow">{t('Your turn')}</span>
             <span className="display text-[34px] leading-[0.95]">{t('What should we write about next?')}</span>
             <span className="leading-snug">{t('Ask us anything about your visit on WhatsApp. The best questions become the next guide.')}</span>

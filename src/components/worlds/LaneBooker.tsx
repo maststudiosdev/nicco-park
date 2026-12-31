@@ -16,6 +16,7 @@ export function LaneBooker() {
   const { setCart } = useCart()
   const { lang, t } = useLang()
   const [slot, setSlot] = useState(3)
+  const phone = site.settings.bowlPhone ?? site.settings.phone
   const book = () => {
     setCart((c) => ({ laneSlot: slot, extras: { ...c.extras, bowl: Math.max(1, c.extras.bowl) } }))
     const href = withLang('/book?step=extras', lang)
@@ -28,9 +29,9 @@ export function LaneBooker() {
       <div id="lane" className="flex scroll-mt-32 flex-col gap-4 rounded-[24px] bg-bowl-soft p-5 md:rounded-[28px] md:p-8">
         <h2 className="display text-[32px] md:text-[40px]">{t('Getting a lane')}</h2>
         <p className="text-lg text-[#3D2272]">{t('Lanes aren’t booked online at the moment. Come to the Super Bowl counter, or call us to ask about a lane. Entry, games and pool are paid at the counter.')}</p>
-        <a href={`tel:${site.settings.phone.tel}`} className="inline-flex min-h-14 items-center justify-center gap-2 self-start rounded-2xl bg-bowl px-6 font-bold text-white">
+        <a href={`tel:${phone.tel}`} className="inline-flex min-h-14 items-center justify-center gap-2 self-start rounded-2xl bg-bowl px-6 font-bold text-white">
           <Phone size={18} aria-hidden="true" />
-          {t('Call {phone}', { phone: site.settings.phone.display })}
+          {t('Call {phone}', { phone: phone.display })}
         </a>
       </div>
     )

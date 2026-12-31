@@ -41,7 +41,7 @@ export function AccountHandover() {
           </div>
           <p className="mt-6 text-ink-2">
             {t('Need help with a booking?')}{' '}
-            <a href={whatsapp} className="font-bold underline underline-offset-4">
+            <a href={whatsapp} {...(whatsapp.startsWith("https:") && { target: "_blank", rel: "noopener" })} className="font-bold underline underline-offset-4">
               {settings.whatsapp ? t('WhatsApp us') : t('Call {phone}', { phone: settings.phone.display })}
             </a>
           </p>

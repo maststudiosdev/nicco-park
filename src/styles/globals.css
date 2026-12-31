@@ -274,6 +274,55 @@
 /* rules only apply when the editor changed something.                 */
 /* ------------------------------------------------------------------ */
 @layer components {
+  /* CMS "Text" sections (Lexical rich text): the journal's reading style. */
+  .prose-np {
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  .prose-np :where(p, ul, ol) {
+    margin-top: 1rem;
+  }
+  .prose-np :where(h2) {
+    margin-top: 2.5rem;
+    font-family: var(--np-display);
+    font-weight: 800;
+    font-stretch: 80%;
+    letter-spacing: -0.02em;
+    font-size: clamp(26px, 4vw, 34px);
+    line-height: 1;
+  }
+  .prose-np :where(h3, h4) {
+    margin-top: 1.75rem;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .prose-np :where(ul) {
+    list-style: disc;
+    padding-left: 1.4rem;
+  }
+  .prose-np :where(ol) {
+    list-style: decimal;
+    padding-left: 1.4rem;
+  }
+  .prose-np :where(li) {
+    margin-top: 0.5rem;
+    padding-left: 0.2rem;
+  }
+  .prose-np :where(a) {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .prose-np :where(strong) {
+    font-weight: 700;
+  }
+  .prose-np > :first-child > :first-child {
+    margin-top: 0;
+  }
+}
+
+@layer components {
   /* Space inside the section */
   .np-sec[data-pt] > :not(.np-anchor) > .wrap,
   .np-sec[data-pt] > :not(.np-anchor) > .relative > .wrap {

@@ -43,7 +43,7 @@ export function Header() {
             )}
           </div>
           <div className="flex items-center gap-4">
-            <a href={whatsapp} className="hidden items-center gap-1.5 whitespace-nowrap hover:text-white md:flex">
+            <a href={whatsapp} {...(whatsapp.startsWith("https:") && { target: "_blank", rel: "noopener" })} className="hidden items-center gap-1.5 whitespace-nowrap hover:text-white md:flex">
               <WhatsappIcon size={15} className="text-[#2BD17E]" />
               {t('WhatsApp us')}
             </a>

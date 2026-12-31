@@ -125,7 +125,7 @@ export function Footer() {
               )}
             </dl>
           </div>
-          <nav aria-label={t('Footer')} className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+          <nav aria-label={t('Footer')} className={`grid grid-cols-2 gap-x-6 gap-y-8 ${footer.columns.length > 4 ? 'sm:grid-cols-3 xl:grid-cols-5' : 'sm:grid-cols-4'}`}>
             {footer.columns.map((c) => (
               <div key={c.heading}>
                 <h2 className="mb-3 text-sm font-bold text-yellow">{t(c.heading)}</h2>

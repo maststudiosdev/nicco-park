@@ -3,6 +3,7 @@ import { allow, anyone, hiddenUnless, loggedIn, type Area } from '../access'
 import { revalidateGlobal } from '../hooks/revalidate'
 import { linkField } from '../fields/common'
 import { previewUrl } from '../preview'
+import { Corporate } from './corporate'
 
 const live = (path: string) => ({ url: ({ locale, req }: { locale: { code: string }; req: Parameters<typeof previewUrl>[2] }) => previewUrl(path, locale?.code, req) })
 
@@ -54,6 +55,19 @@ export const SiteSettings: GlobalConfig = {
                 { name: 'cin', label: 'CIN', type: 'text', admin: { width: '33%' } },
                 { name: 'gstn', label: 'GSTN', type: 'text', admin: { width: '33%' } },
               ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'bowlPhoneDisplay', label: 'Super Bowl phone', type: 'text', admin: { width: '50%', description: 'Shown on the Super Bowl page, e.g. 033 6521 5530. Empty = the main number.' } },
+                { name: 'bowlPhoneTel', label: 'Super Bowl phone (for dialling)', type: 'text', admin: { width: '50%', description: 'e.g. +913365215530' } },
+              ],
+            },
+            {
+              name: 'eventsEmail',
+              label: 'Events enquiries email',
+              type: 'email',
+              admin: { description: 'Where event, party and group enquiries go (Groups & events, What’s on). Empty = the main email above.' },
             },
             { name: 'officialChannels', type: 'textarea', localized: true },
           ],
@@ -225,7 +239,7 @@ export const Visit: GlobalConfig = {
       ],
     },
     { name: 'tips', label: 'Good to know', type: 'array', fields: [{ name: 'title', type: 'text', localized: true }, { name: 'body', type: 'textarea', localized: true }] },
-    { name: 'mapPdf', label: 'Park map (PDF)', type: 'upload', relationTo: 'media' },
+    { name: 'mapPdf', label: 'Park map', type: 'upload', relationTo: 'media', admin: { description: 'The map on Plan your visit. An image is shown on the page and can be downloaded; a PDF is download only.' } },
   ],
 }
 
@@ -589,4 +603,4 @@ export const Assistant: GlobalConfig = {
   ],
 }
 
-export const globals: GlobalConfig[] = [SiteSettings, Theme, Header, Footer, Visit, Bowling, Tracking, Integrations, Email, Assistant]
+export const globals: GlobalConfig[] = [SiteSettings, Theme, Header, Footer, Visit, Bowling, Corporate, Tracking, Integrations, Email, Assistant]

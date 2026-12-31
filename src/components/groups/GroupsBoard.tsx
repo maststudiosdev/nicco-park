@@ -6,6 +6,7 @@ import type { Occasion } from '@/content/types'
 import { useLang } from '@/i18n/LangProvider'
 import { useSiteData } from '@/lib/site-data'
 import { Img } from '../ui/Img'
+import { EventsContact } from './EventsContact'
 
 export function OccasionTabs({ occasions }: { occasions: Occasion[] }) {
   const { t } = useLang()
@@ -59,6 +60,27 @@ export function Enquiry({ occasions }: { occasions: Occasion[] }) {
   const { t } = useLang()
   const [step, setStep] = useState(1)
   const [pick, setPick] = useState(occasions[0].id)
+  // Kept here so the answers survive moving between steps; sent as an email at the end.
+  const [f, setF] = useState({ guests: '100 – 300', date: '', notes: '', name: '', mobile: '', email: '', company: '' })
+  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }))
+  const eventsEmail = siteSettings.eventsEmail || siteSettings.email
+  // The site may be static (no server), so the enquiry goes out from the visitor's own email app.
+  const send = () => {
+    const occasion = occasions.find((o) => o.id === pick)?.label ?? pick
+    const lines = [
+      `Occasion: ${occasion}`,
+      `Guests: ${f.guests}`,
+      `Preferred date: ${f.date || '-'}`,
+      `Name: ${f.name}`,
+      `Mobile: ${f.mobile}`,
+      `Email: ${f.email || '-'}`,
+      `Company or school: ${f.company || '-'}`,
+      '',
+      f.notes,
+    ]
+    const subject = `Event enquiry: ${occasion}`
+    window.location.href = `mailto:${eventsEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n').trim())}`
+  }
   const field = 'h-13 w-full rounded-2xl border border-[#C9CFD6] bg-white px-4'
   return (
     <section id="enquire" aria-labelledby="eq-h" className="wrap scroll-mt-32 pt-12 pb-16 md:pt-16 md:pb-24">
@@ -68,8 +90,9 @@ export function Enquiry({ occasions }: { occasions: Occasion[] }) {
             {t("Get a quote in three taps")}
           </h2>
           <p className="text-lg leading-relaxed">
-            {t('Our events team replies with venue options, menus and a price. Prefer to talk? WhatsApp us or call {phone}.', { phone: siteSettings.phone.display })}
+            {t('Our events team replies with venue options, menus and a price. Prefer to talk? Call {phone}.', { phone: siteSettings.phone.display })}
           </p>
+          <EventsContact text="Or email them directly:" />
           <ol aria-label={t("Progress")} className="mt-auto grid grid-cols-3 gap-2">
             {[1, 2, 3].map((n) => (
               <li key={n} aria-current={n === Math.min(step, 3) ? 'step' : undefined} className={'h-2 rounded-full ' + (n <= Math.min(step, 3) ? 'bg-ink' : 'bg-ink/20')}>
@@ -112,7 +135,7 @@ export function Enquiry({ occasions }: { occasions: Occasion[] }) {
                   <label htmlFor="gq" className="mb-1.5 block font-semibold">
                     {t("Guests")}
                   </label>
-                  <select id="gq" defaultValue="100 – 300" className={field}>
+                  <select id="gq" value={f.guests} onChange={set('guests')} className={field}>
                     {['Under 50', '50 – 100', '100 – 300', '300 – 1,000', '1,000 – 5,000'].map((g) => (
                       <option key={g} value={g}>
                         {t(g)}
@@ -124,13 +147,13 @@ export function Enquiry({ occasions }: { occasions: Occasion[] }) {
                   <label htmlFor="dq" className="mb-1.5 block font-semibold">
                     {t("Preferred date")}
                   </label>
-                  <input id="dq" type="date" className={field} />
+                  <input id="dq" type="date" value={f.date} onChange={set('date')} className={field} />
                 </div>
                 <div className="sm:col-span-2">
                   <label htmlFor="nq" className="mb-1.5 block font-semibold">
                     {t("Anything we should know?")} <span className="font-normal text-muted">{t("(optional)")}</span>
                   </label>
-                  <textarea id="nq" rows={3} className="w-full rounded-2xl border border-[#C9CFD6] p-4" />
+                  <textarea id="nq" rows={3} value={f.notes} onChange={set('notes')} className="w-full rounded-2xl border border-[#C9CFD6] p-4" />
                 </div>
               </fieldset>
               <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:justify-end">
@@ -147,6 +170,7 @@ export function Enquiry({ occasions }: { occasions: Occasion[] }) {
             <form
               onSubmit={(e) => {
                 e.preventDefault()
+                send()
                 setStep(4)
               }}
             >
@@ -156,39 +180,46 @@ export function Enquiry({ occasions }: { occasions: Occasion[] }) {
                   <label htmlFor="cn" className="mb-1.5 block font-semibold">
                     {t("Your name")}
                   </label>
-                  <input id="cn" autoComplete="name" required className={field} />
+                  <input id="cn" autoComplete="name" required value={f.name} onChange={set('name')} className={field} />
                 </div>
                 <div>
                   <label htmlFor="cm" className="mb-1.5 block font-semibold">
-                    Mobile (WhatsApp)
+                    {t('Mobile number')}
                   </label>
-                  <input id="cm" type="tel" autoComplete="tel" required className={field} />
+                  <input id="cm" type="tel" autoComplete="tel" required value={f.mobile} onChange={set('mobile')} className={field} />
                 </div>
                 <div>
                   <label htmlFor="ce" className="mb-1.5 block font-semibold">
                     {t("Email")}
                   </label>
-                  <input id="ce" type="email" autoComplete="email" className={field} />
+                  <input id="ce" type="email" autoComplete="email" value={f.email} onChange={set('email')} className={field} />
                 </div>
                 <div>
                   <label htmlFor="co" className="mb-1.5 block font-semibold">
                     {t("Company or school")} <span className="font-normal text-muted">{t("(optional)")}</span>
                   </label>
-                  <input id="co" autoComplete="organization" className={field} />
+                  <input id="co" autoComplete="organization" value={f.company} onChange={set('company')} className={field} />
                 </div>
               </fieldset>
               <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:justify-end">
                 <button type="button" onClick={() => setStep(2)} className="min-h-14 rounded-2xl border-2 border-ink px-6 font-bold">
                   {t("Back")}
                 </button>
-                <button className="min-h-14 rounded-2xl bg-yellow px-8 font-bold">{t("Send enquiry")}</button>
+                <button className="min-h-14 rounded-2xl bg-yellow px-8 font-bold">{t("Send enquiry by email")}</button>
               </div>
             </form>
           )}
           {step === 4 && (
             <div role="status" className="flex h-full flex-col justify-center gap-3">
-              <h3 className="display text-[34px]">{t("Got it. Let's make it a big one.")}</h3>
-              <p className="text-lg text-muted">{t("Our events team will reach you on WhatsApp with options and a quote.")}</p>
+              <h3 className="display text-[34px]">{t("Almost there: press Send in your email.")}</h3>
+              <p className="text-lg text-muted">{t("Your enquiry is ready in your email app. Once you send it, our events team will reply with options and a quote.")}</p>
+              <p className="text-muted">
+                {t("Email app didn't open?")}{' '}
+                <button type="button" onClick={send} className="font-bold text-ink underline underline-offset-4">
+                  {t('Try again')}
+                </button>{' '}
+                {t('or write to {email}.', { email: eventsEmail })}
+              </p>
               <button type="button" onClick={() => setStep(1)} className="min-h-12 self-start rounded-xl border-2 border-ink px-5 font-bold">
                 {t("Start another enquiry")}
               </button>

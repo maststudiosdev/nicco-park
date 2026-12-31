@@ -4,6 +4,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Ticket } from 'luci
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Media } from '@/content/types'
 import { useLang } from '@/i18n/LangProvider'
+import { keyboardHold } from '@/lib/autoplay-hold'
 import { SiteLink } from '../ui/SiteLink'
 
 /** One banner slide, as edited in the CMS (Home page → Hero banner → Slides). */
@@ -36,7 +37,7 @@ export const TONE: Record<Slide['tone'], { chip: string; wash: string; bar: stri
 
 /**
  * Carousel state shared by every banner style: which slide is showing,
- * autoplay (off for reduced motion, paused on hover and focus) and a pause
+ * autoplay (off for reduced motion, paused while keyboard focus is inside) and a pause
  * button. `scroller` styles move a scroll-snap track so phones can swipe.
  */
 export function useCarousel(count: number, autoplayMs: number, scroller = false) {
@@ -87,12 +88,9 @@ export function useCarousel(count: number, autoplayMs: number, scroller = false)
     return () => window.clearTimeout(id)
   }, [index, running, go, autoplayMs])
 
-  const holdProps = {
-    onMouseEnter: () => setHold(true),
-    onMouseLeave: () => setHold(false),
-    onFocus: () => setHold(true),
-    onBlur: () => setHold(false),
-  }
+  // No hover pause: the banner fills the first screen, so the pointer is
+  // nearly always on it. The pause button stops it for good.
+  const holdProps = keyboardHold(setHold)
   return { track, index, go, playing, setPlaying, running, holdProps }
 }
 
