@@ -57,7 +57,7 @@ export const journal: JournalPost[] = [
     category: 'Plan your day',
     published: '2026-10-20',
     readMins: 5,
-    hero: media('cyclone2', 'Riders on the Cyclone wooden roller coaster'),
+    hero: media('cyclone2-wide.jpg', 'Riders on the Cyclone wooden roller coaster'),
     keywords: ['best time to visit Nicco Park', 'Nicco Park timings', 'Nicco Park crowd', 'Nicco Park winter'],
     body: [
       { type: 'p', text: 'Nicco Park is open 364 days a year, so the real question is not when it is open but when it is at its best for you. The answer changes with the season, the day of the week and even the hour you walk through the gate.' },
@@ -253,7 +253,7 @@ export const journal: JournalPost[] = [
     category: 'Super Bowl',
     published: '2026-10-05',
     readMins: 4,
-    hero: media('bowling2', 'Friends bowling at Super Bowl'),
+    hero: media('bowling2-wide.jpg', 'Friends bowling at Super Bowl'),
     keywords: ['bowling in Kolkata', 'Nicco Super Bowl', 'bowling alley Salt Lake', 'Super Bowl price'],
     body: [
       { type: 'p', text: 'Super Bowl is Kolkata’s bowling alley, inside Nicco Park. Four lanes, four pool tables, two air hockey tables and coin games, with DJ music and food. Here is what a first-timer needs to know.' },

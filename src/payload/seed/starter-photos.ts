@@ -21,6 +21,9 @@ const REPLACED: Record<string, string> = {
   aquadrop: 'aquadrop2.jpg',
   wavepool: 'wavepool2.jpg',
   rivercave: 'rivercave2.jpg',
+  // 31 Dec 2026: the 16:9 versions made for the home banner
+  cyclone2: 'cyclone2-wide.jpg',
+  waverunner: 'waverunner-wide.jpg',
 }
 
 type RideDoc = { id: number | string; slug?: string; image?: { filename?: string } | number | string | null }

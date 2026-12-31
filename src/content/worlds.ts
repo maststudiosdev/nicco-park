@@ -9,7 +9,7 @@ export const worlds: World[] = [
     kicker: 'Ride · Amusement park',
     pitch: 'Coasters and classics',
     lede: '29+ rides and attractions, from high-energy roller coasters to family favourites and fun for children. Kolkata’s favourite rides since 1991.',
-    hero: media('cyclone2', 'Riders on the Cyclone wooden roller coaster'),
+    hero: media('cyclone2-wide.jpg', 'Riders on the Cyclone wooden roller coaster'),
     card: {
       image: media('skydiver2', 'The Sky Diver tower'),
       blurb: 'The Cyclone, the Skyloop spinning coaster, a 56-foot Sky Diver and gentle rides for little ones.',
@@ -34,7 +34,7 @@ export const worlds: World[] = [
     lede: 'Race down 10+ water slides, ride the waves in the pool or cool off beneath the Niagara Falls-inspired waterfall.',
     hero: media('raftduo', 'Two friends on a raft at Wet-O-Wild'),
     card: {
-      image: media('waverunner', 'Friends racing down the Wave Runner slides'),
+      image: media('waverunner-wide.jpg', 'Friends racing down the Wave Runner slides'),
       blurb: 'Tornado Funnel, Thunder Bowl, a wave pool and the new Aqua Drop on six acres.',
       priceLine: '₹700 · ₹630 online',
     },
@@ -55,9 +55,9 @@ export const worlds: World[] = [
     kicker: 'Strike · Bowling & games',
     pitch: 'Lanes, pool and DJ nights',
     lede: 'Bowling, pool, air hockey and more under one roof across 8,000 sq. ft., with music, food, a dance floor and weekend DJ sessions.',
-    hero: media('bowling2', 'Friends bowling at Super Bowl'),
+    hero: media('bowling2-wide.jpg', 'Friends bowling at Super Bowl'),
     card: {
-      image: media('bowling2', 'Friends bowling at Super Bowl'),
+      image: media('bowling2-wide.jpg', 'Friends bowling at Super Bowl'),
       blurb: 'Four lanes, four pool tables, air hockey and weekend DJ sessions under one roof.',
       priceLine: '₹250 a game',
     },
@@ -77,7 +77,7 @@ export const worlds: World[] = [
     kicker: 'Freeze · Snow park',
     pitch: 'Snow slides, climbing and a disco zone',
     lede: 'Kolkata’s largest snow park: an indoor world of snow slides, rock climbing, a Snow Merry-Go-Round and a disco zone, beneath an Aurora Borealis-inspired sky.',
-    hero: media('snowfall', 'Snowfall in Kolkata: Nicco Park’s penguin sledging past an igloo under the northern lights'),
+    hero: media('snowfall-wide.jpg', 'Snowfall in Kolkata: Nicco Park’s penguin sledging past an igloo under the northern lights'),
     card: {
       image: media('snowsled', 'Nicco Park’s penguin sledging through the snow'),
       blurb: 'Snow slides, rock climbing, a Snow Merry-Go-Round and a disco zone, indoors in Kolkata.',
@@ -117,7 +117,7 @@ const r = (
 })
 
 export const rides: Ride[] = [
-  r('dry', 'Cyclone', 'thrill', 'cyclone2', 'India’s biggest wooden roller coaster: 750 m of sharp turns and steep drops.', 'day'),
+  r('dry', 'Cyclone', 'thrill', 'cyclone2-wide.jpg', 'India’s biggest wooden roller coaster: 750 m of sharp turns and steep drops.', 'day'),
   r('dry', 'Skyloop', 'thrill', 'skyloop', 'Kolkata’s first spinning roller coaster: 392 m of twists, inversions and spirals in free-spinning cars.', 'day'),
   r('dry', 'Sky Diver', 'thrill', 'skydiver2', 'A 56-foot tower ride with 16 seats: up for the view, then back down to earth.', 'day'),
   r('dry', 'Moon Raker', 'thrill', 'moon', 'A mini roller coaster with twists, turns and surprises.', 'day'),
@@ -152,7 +152,7 @@ export const rides: Ride[] = [
   r('wet', 'Aqua Curl', 'thrill', 'newrides', 'New: twists all the way down.', 'package'),
   r('wet', 'Crusader Ride', 'thrill', 'crusader', 'A bright orange-and-white slide with twists and a splash finish.', 'package'),
   r('wet', 'Body Slide', 'thrill', 'bodyslide', 'Race down the bright red slide into a burst of water.', 'package'),
-  r('wet', 'Wave Runner', 'thrill', 'waverunner', 'Race your friends down the colourful slides.', 'package'),
+  r('wet', 'Wave Runner', 'thrill', 'waverunner-wide.jpg', 'Race your friends down the colourful slides.', 'package'),
   r('wet', 'Crazy River', 'family', 'crazyriver', 'Grab a tube and a friend and go with the flow.', 'package'),
   r('wet', 'Family Swirl Ride', 'family', 'squirl', 'A twisting flume into a giant funnel, for the whole crew.', 'package'),
   r('wet', 'Tube Slide', 'family', 'raftduo', 'Classic tube twists into a big pool.', 'package'),

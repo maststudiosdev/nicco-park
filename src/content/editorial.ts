@@ -34,13 +34,13 @@ export const crews: Crew[] = [
 
 export const moments: Moment[] = [
   { world: 'wet', image: media('raftduo', 'Two friends on a raft at Wet-O-Wild'), handle: '@riya.and.tia', caption: 'Best friends, one tube', ride: 'Wet-O-Wild', tall: true },
-  { world: 'dry', image: media('cyclone2', 'Front row on the Cyclone'), handle: '@arjun_screams', caption: 'Front row on the Cyclone', ride: 'Cyclone', tall: true },
-  { world: 'bowl', image: media('bowling2', 'Friends bowling at Super Bowl'), handle: '@saltlake_squad', caption: 'Office team night', ride: 'a lane' },
+  { world: 'dry', image: media('cyclone2-wide.jpg', 'Front row on the Cyclone'), handle: '@arjun_screams', caption: 'Front row on the Cyclone', ride: 'Cyclone', tall: true },
+  { world: 'bowl', image: media('bowling2-wide.jpg', 'Friends bowling at Super Bowl'), handle: '@saltlake_squad', caption: 'Office team night', ride: 'a lane' },
   { world: 'wet', image: media('thunderbowl', 'A rider on a tube at Wet-O-Wild'), handle: '@aarav_rides', caption: 'His first big slide', ride: 'Thunder Bowl', tall: true },
   { world: 'dry', image: media('teacups', 'Spinning teacups'), handle: '@mom.of.two.kol', caption: 'Dizzy and delighted', ride: 'Tea Party' },
   { world: 'wet', image: media('piratebay2', 'Friends under the splash bucket at Pirate Bay'), handle: '@little.splashers', caption: 'Pirate Bay crew', ride: 'Pirate Bay' },
   { world: 'dry', image: media('spider2', 'Three friends taking a selfie at the Spider Wheel'), handle: '@kolkata.weekends', caption: 'Selfie at the Spider Wheel', ride: 'Spider Wheel', tall: true },
-  { world: 'wet', image: media('waverunner', 'Friends racing down the Wave Runner slides'), handle: '@the.dasguptas', caption: 'Everyone got soaked', ride: 'Wave Runner' },
+  { world: 'wet', image: media('waverunner-wide.jpg', 'Friends racing down the Wave Runner slides'), handle: '@the.dasguptas', caption: 'Everyone got soaked', ride: 'Wave Runner' },
   { world: 'dry', image: media('rivercave', 'A boat leaving the River Cave'), handle: '@sunday.explorers', caption: 'Out of the River Cave', ride: 'River Cave' },
   { world: 'wet', image: media('splashkid', 'A child splashing at Wet-O-Wild'), handle: '@first.splash', caption: 'First splash of the season', ride: 'Wet-O-Wild', tall: true },
   { world: 'dry', image: media('skydiver2', 'The Sky Diver tower'), handle: '@heightsnotfears', caption: '56 feet, eyes open', ride: 'Sky Diver' },

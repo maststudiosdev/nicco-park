@@ -63,8 +63,9 @@ export default async function WorldPage({ params }: { params: Params }) {
   if (!world) notFound()
   const [all, rides, rates, plans, site] = await Promise.all([getWorlds(lang as Lang), getRides(world.key, lang as Lang), getBowlRates(lang as Lang), getSnowPlans(), getSiteSettings(lang as Lang)])
   const th = THEME[world.key]
-  // A wide banner with its own lettering is shown whole; a photo fills the frame.
-  const banner = !!world.hero?.width && !!world.hero.height && world.hero.width / world.hero.height > 2.1
+  // A wide picture (16:9 or wider, including banners with their own lettering) is shown whole at its
+  // own shape; an older, squarer photo fills the frame.
+  const banner = !!world.hero?.width && !!world.hero.height && world.hero.width / world.hero.height >= 1.7
 
   return (
     <>

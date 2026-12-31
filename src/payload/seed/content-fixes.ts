@@ -118,9 +118,58 @@ async function fixHeroPictures(payload: Payload) {
     }
     layout.push({ ...block, slides })
   }
-  if (!changed) return 0
-  await payload.update({ collection: 'pages', id: home.id, data: { layout, _status: 'published' } as never, context: CTX })
-  return 1
+  let n = 0
+  if (changed) {
+    await payload.update({ collection: 'pages', id: home.id, data: { layout, _status: 'published' } as never, context: CTX })
+    n++
+  }
+  return n + (await fixWidePictures(payload, made))
+}
+
+/** 31 Dec 2026: the same 16:9 pictures everywhere else the old ones were used. */
+const WIDE_FIELDS: { collection: 'worlds' | 'posts' | 'moments'; paths: string[][]; drafts?: boolean }[] = [
+  { collection: 'worlds', paths: [['hero'], ['card', 'image']] },
+  { collection: 'posts', paths: [['hero']], drafts: true },
+  { collection: 'moments', paths: [['image']] },
+]
+
+async function fixWidePictures(payload: Payload, made: Map<string, number | string>) {
+  const names = new Map<number | string, string | null>()
+  const wideFor = async (id: unknown) => {
+    if (id == null || typeof id === 'object') return undefined
+    const key = id as number | string
+    if (!names.has(key)) {
+      const m = (await payload.findByID({ collection: 'media', id: key, depth: 0, disableErrors: true, context: CTX })) as { filename?: string; alt?: string } | null
+      names.set(key, HERO_WIDE.find((n) => m?.filename && new RegExp(`^${n}(-\\d+)?\\.jpg$`).test(m.filename)) ?? null)
+      if (names.get(key) && !made.has(names.get(key)!)) {
+        const file = path.resolve(process.cwd(), `public/images/${names.get(key)}-wide.jpg`)
+        if (fs.existsSync(file)) made.set(names.get(key)!, (await payload.create({ collection: 'media', data: { alt: m?.alt ?? '' }, filePath: file, context: CTX })).id)
+      }
+    }
+    const name = names.get(key)
+    return name ? made.get(name) : undefined
+  }
+  let n = 0
+  for (const { collection, paths, drafts } of WIDE_FIELDS) {
+    const { docs } = await payload.find({ collection, depth: 0, limit: 0, pagination: false, ...(drafts ? { draft: false } : {}), context: CTX })
+    for (const doc of docs as unknown as Row[]) {
+      const data: Row = {}
+      for (const p of paths) {
+        if (p.length === 1) {
+          const next = await wideFor(doc[p[0]])
+          if (next) data[p[0]] = next
+        } else {
+          const group = (doc[p[0]] ?? {}) as Row
+          const next = await wideFor(group[p[1]])
+          if (next) data[p[0]] = { ...group, ...((data[p[0]] as Row) ?? {}), [p[1]]: next }
+        }
+      }
+      if (!Object.keys(data).length) continue
+      await payload.update({ collection, id: doc.id as number | string, data: { ...data, ...(drafts ? { _status: 'published' } : {}) } as never, context: CTX })
+      n++
+    }
+  }
+  return n
 }
 
 export async function applyContentFixes(payload: Payload) {

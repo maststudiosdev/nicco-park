@@ -256,8 +256,11 @@ export default async function PostPage({ params }: Props) {
               </div>
               <ShareButtons title={t(post.title)} className="mt-5" />
             </div>
-            {/* Shown near the photo's real size, so park photos stay sharp. */}
-            <div className="relative mx-auto aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-[24px] border-4 border-white shadow-[0_24px_50px_-24px_rgba(16,20,24,0.6)] md:rotate-1">
+            {/* Shown near the photo's real size and at its own shape, so park photos stay sharp and uncropped. */}
+            <div
+              className="relative mx-auto w-full max-w-[520px] overflow-hidden rounded-[24px] border-4 border-white shadow-[0_24px_50px_-24px_rgba(16,20,24,0.6)] md:rotate-1"
+              style={{ aspectRatio: post.hero.width && post.hero.height ? `${post.hero.width} / ${post.hero.height}` : '4 / 3' }}
+            >
               <Img media={post.hero} fill priority sizes="(min-width: 768px) 520px, 92vw" />
             </div>
           </div>
